@@ -8,6 +8,7 @@
 - `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력(보류 중).
 - `compare.js` / `compare.json` 가격비교 1차 구현. **보류 중**(사용자: 방문자 많아지면 다시 검토). compare.json은 비어 있음.
+- 검색 등록: 구글 서치콘솔·네이버 서치어드바이저 소유확인(index.html head 메타태그, 지우지 말 것)+사이트맵 제출 완료(11-29).
 - 방문자 통계: GoatCounter (`gollagolla.goatcounter.com`). 쿠팡/네이버 버튼 클릭은 이벤트 `click/coupang`, `click/coupang/<상품코드>`.
 
 ## 매주 작업 (월요일 시트 받으면)
@@ -34,6 +35,5 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 
 ## 남은 일
 - [사용자] GoatCounter 가입·집계 작동 확인됨(11-29). 남은 것: 메일 인증, Settings에서 "Allow adding visitor counts on your website" 켜기
-- [사용자] 네이버 서치어드바이저·구글 서치콘솔 등록 (sitemap: https://gollagolla.kr/sitemap.xml)
 - [사용자] 네이버 블로그 이름 '다라온파파' → '골라골라', 인스타 계정 만들기(카드뉴스는 수동 게시부터)
 - [나중] 애드센스, 가격비교 재개(그때 GitHub fine-grained 토큰 필요), 유튜브 영상픽(영상 생기면 노출)
