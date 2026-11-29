@@ -9,7 +9,7 @@
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력(보류 중).
 - `compare.js` / `compare.json` 가격비교 1차 구현. **보류 중**(사용자: 방문자 많아지면 다시 검토). compare.json은 비어 있음.
 - 검색 등록: 구글 서치콘솔·네이버 서치어드바이저 소유확인(index.html head 메타태그, 지우지 말 것)+사이트맵 제출 완료(11-29).
-- 방문자 통계: GoatCounter (`gollagolla.goatcounter.com`). 쿠팡/네이버 버튼 클릭은 이벤트 `click/coupang`, `click/coupang/<상품코드>`.
+- 방문자 통계: GoatCounter (`gollagolla.goatcounter.com`, 메일 인증·방문자 수 공개 설정 완료). 쿠팡/네이버 버튼 클릭은 이벤트 `click/coupang`, `click/coupang/<상품코드>`.
 
 ## 매주 작업 (월요일 시트 받으면)
 ```
@@ -30,10 +30,9 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 - 쿠팡 링크 근처엔 파트너스 대가성 문구 유지.
 
 ## 연결된 것들
-- 네이버 블로그 3번 '골라골라'(ljhljh7150) 자동 발행 예약작업: 매일 10:00/17:00, 글 끝에 쿠팡 링크 1~3개 + 대가성 문구 + "이번 주 할인 품목 더 보기"(홈페이지 링크). Aside 프로필 '골라골라' 사용.
+- 네이버 블로그 3번 'gollagolla'(ljhljh7150, 이름 변경 완료) 자동 발행 예약작업: 매일 10:00/17:00, 글 끝에 쿠팡 링크 1~3개 + 대가성 문구 + "이번 주 할인 품목 더 보기"(홈페이지 링크). Aside 프로필 '골라골라' 사용.
 - 예약작업 문구 수정(gollagolla.kr 링크·상품코드 반영)은 집 PC(JY-20190909IAIS)에서 승인 대기 중.
 
 ## 남은 일
-- [사용자] GoatCounter 가입·집계 작동 확인됨(11-29). 남은 것: 메일 인증, Settings에서 "Allow adding visitor counts on your website" 켜기
-- [사용자] 네이버 블로그 이름 '다라온파파' → '골라골라', 인스타 계정 만들기(카드뉴스는 수동 게시부터)
+- [사용자] 인스타 계정 만들기(카드뉴스는 수동 게시부터)
 - [나중] 애드센스, 가격비교 재개(그때 GitHub fine-grained 토큰 필요), 유튜브 영상픽(영상 생기면 노출)
