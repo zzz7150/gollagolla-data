@@ -33,7 +33,7 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 - 예약작업 문구 수정(gollagolla.kr 링크·상품코드 반영)은 집 PC(JY-20190909IAIS)에서 승인 대기 중.
 
 ## 남은 일
-- [사용자] GoatCounter 가입(코드 `gollagolla`) → Settings에서 "Allow adding visitor counts on your website" 켜기
+- [사용자] GoatCounter 가입·집계 작동 확인됨(11-29). 남은 것: 메일 인증, Settings에서 "Allow adding visitor counts on your website" 켜기
 - [사용자] 네이버 서치어드바이저·구글 서치콘솔 등록 (sitemap: https://gollagolla.kr/sitemap.xml)
 - [사용자] 네이버 블로그 이름 '다라온파파' → '골라골라', 인스타 계정 만들기(카드뉴스는 수동 게시부터)
 - [나중] 애드센스, 가격비교 재개(그때 GitHub fine-grained 토큰 필요), 유튜브 영상픽(영상 생기면 노출)
