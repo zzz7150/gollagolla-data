@@ -22,8 +22,8 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
 <body>
 <header><b>인스타 카드뉴스</b><a href="./">관리자 홈</a></header>
 <main>
-  <div class="row"><select id="day"></select><button id="copy">캡션 복사</button><span id="msg" class="hint"></span></div>
-  <p class="hint">이미지 길게 눌러 저장 → 인스타 새 게시물에서 순서대로 7장 선택 → 캡션 붙여넣기</p>
+  <div class="row"><select id="day"></select><button id="share">한 번에 저장·공유</button><button id="copy">캡션 복사</button><span id="msg" class="hint"></span></div>
+  <p class="hint">폰: "한 번에 저장·공유" → 캡션 자동 복사 + 7장 공유창 → 인스타(또는 "이미지 저장") 선택 → 캡션 붙여넣기</p>
   <div class="imgs" id="imgs"></div>
   <pre id="cap"></pre>
 </main>
@@ -36,6 +36,13 @@ fetch("insta/index.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;
   $("day").innerHTML=D.map((d,i)=>`<option value="${i}">${d.date} · ${d.title}</option>`).join("");show(0)})
  .catch(()=>{$("cap").textContent="아직 만든 카드가 없어요."});
 $("day").onchange=e=>show(+e.target.value);
+let cur=0;$("day").addEventListener("change",e=>cur=+e.target.value);
+$("share").onclick=async()=>{const d=D[cur];if(!d)return;
+  try{await navigator.clipboard.writeText(d.caption)}catch(e){}
+  const files=await Promise.all(d.imgs.map(async f=>new File([await (await fetch(`insta/${d.date}/${f}`)).blob()],`${d.date}_${f}`,{type:"image/png"})));
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});$("msg").textContent="캡션 복사됨"}catch(e){}return}
+  for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();await new Promise(r=>setTimeout(r,300))}
+  $("msg").textContent="7장 다운로드 + 캡션 복사됨"};
 $("copy").onclick=()=>navigator.clipboard.writeText($("cap").textContent).then(()=>{$("msg").textContent="복사됨"});
 </script>
 </body>
