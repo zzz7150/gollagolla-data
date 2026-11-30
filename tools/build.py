@@ -54,7 +54,8 @@ for r in rows[h+1:]:
     if dept in (24, 33, 44) and o - p >= 50000: t.append("블프")
     lim = r[ix["제한수량"]].strip()
     stock = num(r[ix["재고"]]) if "재고" in ix else 0
-    out.append({"_stock":stock,"_dept":dept,"id":r[ix["Item"]].strip() if "Item" in ix else "","n":name,"c":next((c for rx,c in RECAT if re.search(rx,name)), CAT.get(dept,"기타")),"o":o,"p":p,"s":start.isoformat(),"e":end.isoformat(),
+    status = r[ix["상태"]].strip() if "상태" in ix else ""
+    out.append({"q":stock,"ss":status,"_stock":stock,"_dept":dept,"id":r[ix["Item"]].strip() if "Item" in ix else "","n":name,"c":next((c for rx,c in RECAT if re.search(rx,name)), CAT.get(dept,"기타")),"o":o,"p":p,"s":start.isoformat(),"e":end.isoformat(),
                 "t":t,"lim":"" if lim in ("","N") else ("구매제한" if lim=="Y" else f"{lim}개 한정")})
 
 # 추천: 카테고리별 할인율 상위 2개(20% 이상)
