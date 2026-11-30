@@ -17,7 +17,7 @@ RECAT = [(r"사료|애견|애묘|반려|츄르|고양이|(?<!크리스마스)강
          (r"캡슐|원두|커피믹스|티백", "식품"),
          (r"세제|섬유유연|다우니|페브리즈|락스|주방세제", "공구/생활/자동차"),
          (r"비타민|오메가|유산균|홍삼|루테인|영양제", "건강/영양제")]
-WINTER = re.compile("패딩|다운|핫팩|넥워머|스웨터|플리스|기모|가디건|목도리|장갑|히터|가습|곰탕|사골|고구마|감귤|단감|홍삼|유자|스프|수프(?!림)|어묵|떡국|만두|부츠|조끼|퀼팅|이불|울양말|내복|발열")
+WINTER = re.compile("패딩|다운|핫팩|넥워머|스웨터|플리스|기모|가디건|목도리|장갑|히터|가습|곰탕|사골|고구마|감귤|단감|홍삼|유자|스프(?!라이트)|수프(?!림)|어묵|떡국|만두|부츠|조끼|퀼팅|이불|울양말|내복|발열")
 XMAS = re.compile("크리스마스|산타|눈사람|어드벤트|케익|선물세트")
 # 영상 픽: (상품명 일부, 훅, 첫 화면 대표 여부)
 PICKS = [
@@ -146,6 +146,15 @@ prev = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"item
 pcp = {x.get("id"): x.get("cp") for x in prev.get("items", []) if x.get("id") and x.get("cp")}
 for x in out:
     if not x.get("cp") and pcp.get(x.get("id")): x["cp"] = pcp[x["id"]]
+# 새로 들어온 상품 표시(nw): 지난주 목록에 없던 상품코드. 같은 주 다시 빌드하면 이전 표시 유지
+if prev.get("meta", {}).get("today") == meta["today"]:
+    pnw = {x.get("id") for x in prev.get("items", []) if x.get("nw")}
+    for x in out:
+        if x.get("id") in pnw: x["nw"] = 1
+else:
+    pids = {x.get("id") for x in prev.get("items", [])}
+    for x in out:
+        if pids and x.get("id") not in pids: x["nw"] = 1
 json.dump({"meta": meta, "items": out}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(out), "개 →", "deals.json", meta)
 print("기타 카테고리:", sorted({x["n"] for x in out if x["c"]=="기타"})[:10])

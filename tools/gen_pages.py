@@ -58,17 +58,18 @@ def buy(x):
     same = "AFFSDP" in x["cp"]
     return f'<a class="cp" href="{esc(x["cp"])}" target="_blank" rel="noopener sponsored">{"쿠팡 같은 상품 보기" if same else "쿠팡에서 검색"}</a>'
 
+NEWB = lambda x: '<span class="new">NEW</span>' if x.get("nw") else ""
 def row(i, x):
     tg = "".join(f'<span class="tg">#{esc(t)}</span>' for t in tags(x))
     end = f'{md(x["_e"])}까지' if x["_e"] else "온라인 상시"
     was = f'<s>{won(x["o"])}</s> ' if x["o"] > x["p"] else ""
     code = f' · 상품코드 {esc(x["id"])}' if x.get("id") else ""
-    return (f'<li class="it" data-id="{esc(x.get("id",""))}"><span class="no">{i}</span><div class="bd"><h3>{esc(x["n"])}</h3>'
+    return (f'<li class="it" data-id="{esc(x.get("id",""))}"><span class="no">{i}</span><div class="bd"><h3>{NEWB(x)}{esc(x["n"])}</h3>'
             f'<p class="mt">{esc(x["c"])}{code} · {end}</p>{f"<p class=tgs>{tg}</p>" if tg else ""}</div>'
             f'<div class="pr"><span class="sl">코스트코 매장가</span>{was}<b>{won(x["p"])}</b>'
             f'{f"<em>-{x[chr(112)+chr(99)]}%</em>" if x["pc"] else ""}{buy(x)}</div></li>')
 
-CSS = """:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
+CSS = """.new{display:inline-block;vertical-align:2px;margin-right:6px;background:var(--red);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:3px 6px;border-radius:4px}:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 a{color:inherit}.top{background:var(--red);color:#fff;padding:12px max(5vw,16px)}.top a{color:#fff;font-weight:900;font-size:22px;text-decoration:none}
 .disc{background:#ffd400;color:#16110f;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}

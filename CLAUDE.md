@@ -20,6 +20,7 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 ```
 - 쿠팡 키: 클라우드는 환경 `gollagolla-data`의 환경변수(COUPANG_ACCESS_KEY/SECRET_KEY, 새 세션부터 읽힘, api-gateway.coupang.com 허용). 막히면 집 PC에서 `쿠팡링크_실행.bat` 더블클릭(pull→링크→페이지→push, 첫 실행 때 .env 입력).
 - 순위: 기본 점수 + 식품·생활용품 가산점(build.py `s_life`). 신호 데이터는 `tools/data/`.
+- 새 상품: build.py가 지난주 deals.json에 없던 상품코드에 `nw:1` 표시 → 홈 '이번주 새로 들어온 할인' TOP10 + NEW 배지. 같은 주 재빌드해도 유지.
 - 날짜: deals.json은 ISO(YYYY-MM-DD)와 예전 MM-DD 둘 다 읽힘.
 - 배포 후 https://gollagolla.kr 열어 확인(모바일 폭 포함).
 
