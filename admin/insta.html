@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>골라골라 인스타 카드</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Malgun Gothic",system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}header b{font-size:20px}header a{color:#fff}
+main{max-width:900px;margin:0 auto;padding:16px}
+select,button{font:700 16px inherit;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+button{background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.imgs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.imgs a{flex:0 0 min(80%,320px);scroll-snap-align:start}.imgs img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.6 inherit}
+.hint{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><b>인스타 카드뉴스</b><a href="./">관리자 홈</a></header>
+<main>
+  <div class="row"><select id="day"></select><button id="share">한 번에 저장·공유</button><button id="copy">캡션 복사</button><span id="msg" class="hint"></span></div>
+  <p class="hint">폰: "한 번에 저장·공유" → 캡션 자동 복사 + 7장 공유창 → 인스타(또는 "이미지 저장") 선택 → 캡션 붙여넣기</p>
+  <div class="imgs" id="imgs"></div>
+  <pre id="cap"></pre>
+</main>
+<script>
+let D=[];const $=id=>document.getElementById(id);
+function show(i){const d=D[i];if(!d)return;
+  $("imgs").innerHTML=d.imgs.map(f=>`<a href="insta/${d.date}/${f}" download="${d.date}_${f}"><img src="insta/${d.date}/${f}?v=${d.date}" alt="${f}" loading="lazy"></a>`).join("");
+  $("cap").textContent=d.caption}
+fetch("insta/index.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;
+  $("day").innerHTML=D.map((d,i)=>`<option value="${i}">${d.date} · ${d.title}</option>`).join("");show(0)})
+ .catch(()=>{$("cap").textContent="아직 만든 카드가 없어요."});
+$("day").onchange=e=>show(+e.target.value);
+let cur=0;$("day").addEventListener("change",e=>cur=+e.target.value);
+$("share").onclick=async()=>{const d=D[cur];if(!d)return;
+  try{await navigator.clipboard.writeText(d.caption)}catch(e){}
+  const files=await Promise.all(d.imgs.map(async f=>new File([await (await fetch(`insta/${d.date}/${f}`)).blob()],`${d.date}_${f}`,{type:"image/png"})));
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});$("msg").textContent="캡션 복사됨"}catch(e){}return}
+  for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();await new Promise(r=>setTimeout(r,300))}
+  $("msg").textContent="7장 다운로드 + 캡션 복사됨"};
+$("copy").onclick=()=>navigator.clipboard.writeText($("cap").textContent).then(()=>{$("msg").textContent="복사됨"});
+</script>
+</body>
+</html>

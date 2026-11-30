@@ -36,5 +36,7 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 - 네이버 블로그 3번 'gollagolla-'(ljhljh7150, 이름 변경 완료) 자동 발행 예약작업: 매일 10:00/17:00, 글 끝에 쿠팡 링크 1~3개 + 대가성 문구 + "이번 주 할인 품목 더 보기"(홈페이지 링크). Aside 프로필 '골라골라' 사용.
 - 예약작업 문구 수정(gollagolla.kr 링크·상품코드 반영)은 집 PC(JY-20190909IAIS)에서 승인 대기 중.
 
+- 인스타 @gollagollakr: `python3 tools/insta_cards.py [YYYY-MM-DD]` → `admin/insta/<날짜>/` 카드 7장+캡션, `admin/insta.html`에서 저장·캡션 복사 후 수동 게시. 요일별 주제 고정, 주류(시트 DEPT 16) 제외.
+
 ## 남은 일
 - [나중] 애드센스, 가격비교 재개(그때 GitHub fine-grained 토큰 필요), 유튜브 영상픽(영상 생기면 노출)
