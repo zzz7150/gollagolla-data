@@ -7,7 +7,7 @@
 - `index.html` 메인. `deals.json`을 같은 출처에서 불러와 렌더. TOP20은 빌드 때 미리 그려둠(SEO).
 - `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력(보류 중).
-- `compare.js` / `compare.json` 가격비교 1차 구현. **보류 중**(사용자: 방문자 많아지면 다시 검토). compare.json은 비어 있음.
+- `compare.js` / `compare.json` 가격비교 1차 구현. **보류 중**(사용자: 방문자 많아지면 다시 검토. 11-30 쿠팡 API 가격 자동비교·같은상품 매칭 확대도 같이 보류). compare.json은 비어 있음.
 - 검색 등록: 구글 서치콘솔·네이버 서치어드바이저 소유확인(index.html head 메타태그, 지우지 말 것)+사이트맵 제출 완료(11-29).
 - 방문자 통계: GoatCounter (`gollagolla.goatcounter.com`, 메일 인증·방문자 수 공개 설정 완료). 쿠팡/네이버 버튼 클릭은 이벤트 `click/coupang`, `click/coupang/<상품코드>`.
 
