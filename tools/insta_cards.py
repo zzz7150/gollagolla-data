@@ -90,7 +90,7 @@ def base(bg):
     im = Image.new("RGB", (W, H), bg); return im, ImageDraw.Draw(im)
 
 def foot(d, fg, n):
-    d.text((80, H - 110), "골라골라", font=F("Black", 34), fill=fg)
+    d.text((80, H - 110), "@gollagollakr", font=F("Black", 34), fill=fg)
     d.text((W - 80, H - 106), f"{n} / 7", font=F("Bold", 30), fill=fg, anchor="ra")
 
 def unit(x):
@@ -165,7 +165,7 @@ def outro():
     d.text((80, 530), "전부 한 번에 보려면", font=F("Bold", 56), fill="#ffffff")
     d.rounded_rectangle((80, 640, W - 80, 760), 60, fill=YEL)
     d.text((W / 2, 700), "프로필 링크 → gollagolla.kr", font=F("Black", 50), fill=INK, anchor="mm")
-    for k, t in enumerate(["저장해두고 장보러 갈 때 꺼내보기", "매주 월요일 새 전단 업데이트", "매장마다 재고·가격 조금 다를 수 있어요"]):
+    for k, t in enumerate(["@gollagollakr 팔로우하면 매일 5개씩", "저장해두고 장보러 갈 때 꺼내보기", "매장마다 재고·가격 조금 다를 수 있어요"]):
         d.text((80, 860 + k * 70), "·  " + t, font=F("Regular", 40), fill="#cdc3b9")
     foot(d, "#cdc3b9", 7); return im
 
@@ -178,7 +178,7 @@ for n, im in enumerate([cover()] + [card(x, i + 1) for i, x in enumerate(pick)] 
 HT = {0: "#이번주할인", 1: "#코스트코장보기", 2: "#만원의행복", 3: "#생활용품할인", 4: "#홈파티", 5: "#반값할인", 6: "#할인마감임박"}
 lines = [f"{title} 🛒", f"{sub}. 이번 주 코스트코 할인 중 5개만 골랐어요.", ""]
 lines += [f"{i}. {x['n']} {won(x['p'])} (-{x['pc']}%, ~{md(x['_e'])})" for i, x in enumerate(pick, 1)]
-lines += ["", f"이번 주 할인 {len(items)}개 전체는 프로필 링크(gollagolla.kr)에서 볼 수 있어요.", "저장해두고 장보러 갈 때 꺼내보세요 📌",
+lines += ["", f"이번 주 할인 {len(items)}개 전체는 프로필 링크(gollagolla.kr)에서 볼 수 있어요.", "저장해두고 장보러 갈 때 꺼내보세요 📌", "매일 할인 소식은 @gollagollakr 팔로우해두세요.",
           "※ 매장별 재고·가격은 다를 수 있어요.", "",
           f"#코스트코 #코스트코할인 #코스트코추천템 #코스트코장보기 #코스트코할인정보 #장보기리스트 #살림템 {HT[TODAY.weekday()]} #골라골라"]
 cap = "\n".join(lines)
