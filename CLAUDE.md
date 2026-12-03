@@ -5,7 +5,7 @@
 ## 구조
 - 호스팅: GitHub Pages (이 저장소 main 루트) + 도메인 gollagolla.kr (Cafe24 DNS: A 185.199.108.153, www CNAME zzz7150.github.io). `git push` = 배포.
 - `index.html` 메인. `deals.json`을 같은 출처에서 불러와 렌더. TOP20은 빌드 때 미리 그려둠(SEO).
-- `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
+- `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `about/`·`privacy/`·`contact/`(애드센스용 안내, 문의는 인스타 DM 위주+이메일), `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력(보류 중).
 - `compare.js` / `compare.json` 가격비교 1차 구현. **보류 중**(사용자: 방문자 많아지면 다시 검토. 11-30 쿠팡 API 가격 자동비교·같은상품 매칭 확대도 같이 보류). compare.json은 비어 있음.
 - 검색 등록: 구글 서치콘솔·네이버 서치어드바이저 소유확인(index.html head 메타태그, 지우지 말 것)+사이트맵 제출 완료(11-29).

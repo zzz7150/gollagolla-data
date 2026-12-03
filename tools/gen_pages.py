@@ -29,6 +29,10 @@ for x in D["items"]:
 items.sort(key=lambda x: x.get("rk") or 10**9)
 ok = [x for x in items if not x.get("chk")]
 
+# 안내 페이지 링크(사이트 맨 아래)
+MAIL, IG = "zzz7150@gmail.com", "gollagollakr"
+INFO_NAV = [("about/", "소개"), ("privacy/", "개인정보처리방침"), ("contact/", "문의")]
+FOOT_LINKS = " · ".join(f'<a href="/{p}">{t}</a>' for p, t in INFO_NAV)
 esc = lambda s: html.escape(str(s or ""), quote=True)
 won = lambda n: f"{n:,}원"
 md = lambda d: f"{d.month}.{d.day}" if d else ""
@@ -101,7 +105,7 @@ def page(path, title, desc, h1, lead, rows, extra_nav=True):
 <p class="mt">가격은 코스트코 매장 행사가예요. 지점마다 행사·재고가 다를 수 있어요. ‘쿠팡’ 버튼은 제휴 링크이고 쿠팡 가격·용량은 다를 수 있어요.</p>
 <ol>{''.join(row(i+1, x) for i, x in enumerate(rows))}</ol>
 <a class="cta" href="/">이번 주 할인 {len(items)}개 전체 보기 →</a></main>
-<footer>골라골라는 코스트코 공식 사이트가 아니에요 · {TODAY.year}년 {TODAY.month}월 {TODAY.day}일 기준</footer></body></html>"""
+<footer>{FOOT_LINKS}<br>골라골라는 코스트코 공식 사이트가 아니에요 · {TODAY.year}년 {TODAY.month}월 {TODAY.day}일 기준</footer></body></html>"""
     out = os.path.join(ROOT, path, "index.html") if path else None
     if out:
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -123,6 +127,72 @@ for slug, name, cs in CATS:
     page(f"c/{slug}/", f"이번 주 코스트코 {name} 할인 TOP {min(30,len(L))} ({PERIOD}) | 골라골라", f"코스트코 {name} 할인 {len(L)}개 중 인기 상위. 할인가·행사기간·상품코드 정리.",
          f"이번 주 코스트코 {name} 할인", f"{WEEK} · {name} 할인 {len(L)}개 중 인기순", L[:30])
 
+# 안내 페이지(소개·개인정보처리방침·문의): 애드센스 등 심사용, 사이트 맨 아래 링크
+INFO_CSS = "main h2{font-size:20px;margin:28px 0 8px;font-weight:900}main ul{padding-left:20px}main li{margin-bottom:6px}.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.box a{font-weight:900}footer a{color:inherit}"
+def info(path, title, desc, h1, body_html):
+    url = f"{SITE}/{path}"
+    out = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{INFO_CSS}</style></head><body>
+<header class="top"><a href="/">골라골라</a></header><main><h1>{esc(h1)}</h1>
+{body_html}
+<a class="cta" href="/">이번 주 코스트코 할인 보러 가기 →</a></main>
+<footer>{FOOT_LINKS}<br>골라골라는 코스트코 공식 사이트가 아니에요</footer></body></html>"""
+    os.makedirs(os.path.join(ROOT, path), exist_ok=True)
+    open(os.path.join(ROOT, path, "index.html"), "w", encoding="utf-8").write(out)
+    PAGES.append(path)
+
+info("about/", "골라골라 소개 | 코스트코 이번주 할인 모아보기", "골라골라는 매주 코스트코 매장 할인 상품을 한곳에 모아 인기순으로 정리하는 사이트예요.", "골라골라 소개", f"""
+<p class="lead">코스트코 이번 주 할인, 한 번에 골라보는 곳</p>
+<p>골라골라는 매주 바뀌는 코스트코 매장 할인 상품을 한곳에 모아서 보기 쉽게 정리하는 개인 운영 사이트예요. 장보러 가기 전에 "이번 주엔 뭐가 싸지?"를 빠르게 확인할 수 있도록 만들었어요.</p>
+<h2>무엇을 보여주나요</h2>
+<ul><li>이번 주 코스트코 매장 할인 상품 전체 (할인가·정상가·행사 기간·상품코드)</li>
+<li>자주 사는 식품·생활용품 위주의 인기 순위, 이번 주 새로 들어온 할인, 곧 끝나는 할인</li>
+<li>식품·생활용품·주방·건강·의류·가전 분류별 모아보기</li></ul>
+<h2>정보는 어디서 오나요</h2>
+<p>매주 받는 코스트코 매장 할인 리스트를 기준으로 매주 월요일에 업데이트해요. 인기 순위는 검색 추이, 온라인 반응, 가격대, 할인율, 계절성 같은 공개 신호를 합쳐 만든 추정 순위예요. 실제 판매량은 공개되지 않아요.</p>
+<p>지점마다 행사 여부·재고·가격이 다를 수 있으니 구매 전에 매장에서 한 번 더 확인해 주세요. 골라골라는 코스트코와 관련 없는 개인 사이트예요.</p>
+<h2>운영 방식</h2>
+<p>사이트 일부 링크는 쿠팡 파트너스 제휴 링크예요. 이 링크로 구매하면 운영자가 일정액의 수수료를 받을 수 있고, 구매자가 내는 가격은 같아요. 앞으로 사이트 운영을 위해 광고가 붙을 수 있어요.</p>
+<h2>소식 받기</h2>
+<p>인스타그램 <a href="https://www.instagram.com/{IG}/" target="_blank" rel="noopener">@{IG}</a>에 매일 할인 상품을 골라 올려요. 궁금한 점은 <a href="/contact/">문의</a>로 남겨주세요.</p>""")
+
+info("privacy/", "개인정보처리방침 | 골라골라", "골라골라(gollagolla.kr) 개인정보처리방침", "개인정보처리방침", f"""
+<p class="lead">시행일: 2026년 12월 3일</p>
+<p>골라골라(gollagolla.kr, 이하 "사이트")는 이용자의 개인정보를 소중히 다루며 「개인정보 보호법」 등 관련 법령을 지켜요. 사이트는 회원가입·로그인 없이 누구나 이용할 수 있어요.</p>
+<h2>1. 수집하는 정보와 목적</h2>
+<ul><li><b>방문 통계</b>: 방문 페이지, 유입 경로, 브라우저·기기 종류, 대략적인 국가 정보. 사이트 개선을 위해 GoatCounter로 수집하며, 개인을 알아볼 수 있는 정보는 저장하지 않아요.</li>
+<li><b>문의</b>: 이메일·인스타그램 DM으로 문의할 때 보내주신 연락처와 내용. 답변 목적으로만 사용해요.</li></ul>
+<h2>2. 보유 기간</h2>
+<p>문의 내용은 답변을 마친 뒤 1년 안에 지우고, 방문 통계는 서비스 개선 목적이 끝나면 지워요. 법령에서 따로 보관하도록 정한 경우에는 그 기간 동안 보관해요.</p>
+<h2>3. 제3자 제공·처리 위탁</h2>
+<p>이용자의 개인정보를 다른 곳에 팔거나 제공하지 않아요. 다만 사이트 운영을 위해 아래 서비스를 이용해요.</p>
+<ul><li>GitHub Pages: 사이트 호스팅</li><li>GoatCounter: 방문 통계</li><li>Google Fonts: 글꼴 제공</li></ul>
+<h2>4. 쿠키와 광고</h2>
+<ul><li>사이트에는 쿠팡 파트너스 제휴 링크가 있어요. 링크를 눌러 쿠팡으로 이동하면 쿠팡의 개인정보처리방침이 적용돼요.</li>
+<li>사이트에 Google 애드센스 등 제3자 광고가 게재될 수 있어요. Google을 포함한 광고 사업자는 쿠키를 사용해 이용자의 이전 방문 기록을 바탕으로 광고를 보여줄 수 있어요.</li>
+<li>맞춤 광고는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 끌 수 있고, 브라우저 설정에서 쿠키 저장을 거부할 수도 있어요. 자세한 내용은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">Google 광고 정책</a>에서 볼 수 있어요.</li></ul>
+<h2>5. 이용자의 권리</h2>
+<p>이용자는 언제든 자신의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있어요. 아래 연락처로 요청하면 지체 없이 처리할게요.</p>
+<h2>6. 개인정보 보호책임자</h2>
+<div class="box">골라골라 운영자<br>이메일: <a href="mailto:{MAIL}">{MAIL}</a><br>인스타그램: <a href="https://www.instagram.com/{IG}/" target="_blank" rel="noopener">@{IG}</a></div>
+<p>개인정보 침해 신고·상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118)에서도 받을 수 있어요.</p>
+<h2>7. 방침 변경</h2>
+<p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알려드려요.</p>""")
+
+info("contact/", "문의 | 골라골라", "골라골라에 궁금한 점이나 가격 오류를 알려주세요. 인스타그램 DM이나 이메일로 받아요.", "문의하기", f"""
+<p class="lead">궁금한 점, 가격 오류 제보, 제휴 문의 모두 환영해요.</p>
+<div class="box"><b>인스타그램 DM (가장 빨라요)</b><br><a href="https://www.instagram.com/{IG}/" target="_blank" rel="noopener">@{IG}</a> 에 DM 보내주세요.</div>
+<div class="box"><b>이메일</b><br><a href="mailto:{MAIL}">{MAIL}</a></div>
+<h2>이런 걸 알려주시면 좋아요</h2>
+<ul><li>가격·행사 기간이 매장과 다를 때: 상품명(또는 상품코드)과 지점 이름</li>
+<li>링크가 안 열리거나 화면이 깨질 때: 사용하는 기기와 화면 캡처</li>
+<li>보고 싶은 정리 주제나 기능 제안</li></ul>
+<p class="mt">개인 운영이라 답변까지 하루 이틀 걸릴 수 있어요. 코스트코 매장·주문 관련 문의는 코스트코 고객센터로 해주세요.</p>""")
+
 # 홈: TOP20 미리 그리기(검색엔진용, 화면이 열리면 스크립트가 다시 그림)
 idx = os.path.join(ROOT, "index.html"); s = open(idx, encoding="utf-8").read()
 pre = "".join(f'<div class="row"><div class="no">{i+1}</div><div><b>{esc(x["n"])}</b><small>{esc(x["c"])} · {x["pc"]}% 할인 · {md(x["_e"])}까지</small></div><div class="pr"><b>{won(x["p"])}</b></div></div>' for i, x in enumerate(ok[:20]))
@@ -130,6 +200,8 @@ s = re.sub(r'<div class="rank" id="rankList">.*?</div>\s*</div>\s*</section>', f
 s = re.sub(r'<p class="seo-links"[^>]*>.*?</p>\n?', "", s, flags=re.S)
 links = " · ".join(f'<a href="/{p}">{esc(t)}</a>' for p, t in NAV)
 s = s.replace('<footer class="band" id="about">', f'<p class="seo-links" style="text-align:center;font-size:14px;padding:0 16px 20px">{links}</p>\n<footer class="band" id="about">', 1)
+s = re.sub(r'<p class="info-links"[^>]*>.*?</p>\n?', "", s, flags=re.S)
+s = s.replace('<p class="fnote">', f'<p class="info-links" style="font-size:14px;margin:0 0 8px">{FOOT_LINKS}</p>\n    <p class="fnote">', 1)
 open(idx, "w", encoding="utf-8").write(s)
 
 urls = [f"{SITE}/"] + [f"{SITE}/{p}" for p in PAGES]
