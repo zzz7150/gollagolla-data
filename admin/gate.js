@@ -1,7 +1,7 @@
 // 관리자 비밀번호 잠금 (정적 사이트용 가벼운 잠금: 화면만 가림. 비밀 정보는 두지 말 것)
 // HASH가 비어 있으면 '비밀번호 정하기' 화면 → 나온 코드를 HASH에 넣어 배포.
 (function () {
-  var HASH = "";
+  var HASH = "edac7695778122a81805d2d78159be905475abadc7cd476609441c80eff3447f";
   var SALT = "gollagolla-admin-v1", KEY = "gg_admin_ok";
   var css = document.createElement("style");
   css.textContent = "body>*:not(#gg-gate){display:none!important}#gg-gate{position:fixed;inset:0;display:grid;place-items:center;background:#f4f1ea;font:16px system-ui,sans-serif;color:#16110f;padding:16px}#gg-gate form{background:#fff;border:1px solid #e3dbd0;border-radius:12px;padding:20px;width:min(100%,340px)}#gg-gate input,#gg-gate button{width:100%;min-height:44px;font-size:16px;border-radius:8px;margin-top:10px;box-sizing:border-box}#gg-gate input{border:2px solid #e3dbd0;padding:0 10px}#gg-gate button{border:0;background:#d4211a;color:#fff;font-weight:700}#gg-gate p{font-size:14px;color:#4f4741;word-break:break-all}";
