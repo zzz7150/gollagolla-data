@@ -50,7 +50,7 @@ THEMES = {
     0: ("이번주 새로 들어온 할인", "월요일, 새 전단 나왔어요", lambda x: x.get("nw"), None),
     1: ("장바구니 식품 할인 BEST", "먹는 건 이번 주에 사두기", lambda x: x["c"] == "식품", None),
     2: ("만원 이하 득템", "부담 없이 담기 좋은 것만", lambda x: x["p"] <= 10000, None),
-    3: ("생활용품 쟁일 타이밍", "세제·휴지·주방템 할인", lambda x: x["c"] in LIFE, None),
+    3: ("생활용품 쟁일 타이밍", "세제·휴지·주방템 할인", lambda x: x["c"] in LIFE and x["p"] <= 50000, None),
     4: ("주말 간식 쟁이기", "금요일 밤 장보기 리스트", lambda x: re.search(SNACK, x["n"]), None),
     5: ("할인율 높은 순 TOP", "많이 깎아주는 것부터", lambda x: x["pc"] >= 20, lambda x: -x["pc"]),
     6: ("곧 끝나는 할인", "이번 주 일요일까지만", lambda x: (x["_e"] - TODAY).days <= 7, None),
