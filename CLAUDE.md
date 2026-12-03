@@ -39,5 +39,5 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 
 
 ## 남은 일
-- [대기] 인스타 자동 게시(공식 API): 프로페셔널 전환 완료. Meta 개발자 등록이 "새 기기" 보안 제한으로 막힘(11-30) → 풀리면 앱 만들기→토큰(request_credential, graph.instagram.com)→JPG 출력·예약작업에 게시 추가·60일 토큰 갱신.
+- [대기] 인스타 자동 게시(공식 API): 프로페셔널 전환 완료. Meta 개발자 등록이 "새 기기" 보안 제한으로 막힘(11-30) → 풀리면 앱 만들기→토큰을 GitHub 저장소 Secrets에 사용자가 직접 등록→JPG 출력·insta.yml에 게시 단계 추가·60일 토큰 갱신.
 - [나중] 애드센스, 가격비교 재개(그때 GitHub fine-grained 토큰 필요), 유튜브 영상픽(영상 생기면 노출)
