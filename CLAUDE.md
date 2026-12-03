@@ -5,7 +5,7 @@
 ## 구조
 - 호스팅: GitHub Pages (이 저장소 main 루트) + 도메인 gollagolla.kr (Cafe24 DNS: A 185.199.108.153, www CNAME zzz7150.github.io). `git push` = 배포.
 - `index.html` 메인. `deals.json`을 같은 출처에서 불러와 렌더. TOP20은 빌드 때 미리 그려둠(SEO).
-- `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `about/`·`privacy/`·`contact/`(애드센스용 안내, 문의는 인스타 DM 위주+이메일), `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
+- `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `about/`·`privacy/`·`contact/`(애드센스용 안내, 문의는 인스타 DM 위주+이메일), `404.html`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력(보류 중).
 - `compare.js` / `compare.json` 가격비교 1차 구현. **보류 중**(사용자: 방문자 많아지면 다시 검토. 11-30 쿠팡 API 가격 자동비교·같은상품 매칭 확대도 같이 보류). compare.json은 비어 있음.
 - 검색 등록: 구글 서치콘솔·네이버 서치어드바이저 소유확인(index.html head 메타태그, 지우지 말 것)+사이트맵 제출 완료(11-29).
@@ -19,6 +19,7 @@ python3 tools/gen_pages.py                                           # 주제 �
 git add -A && git commit -m "week YYYY-MM-DD" && git push
 ```
 - 쿠팡 키: 클라우드는 환경 `gollagolla-data`의 환경변수(COUPANG_ACCESS_KEY/SECRET_KEY, 새 세션부터 읽힘, api-gateway.coupang.com 허용). 막히면 집 PC에서 `쿠팡링크_실행.bat` 더블클릭(pull→링크→페이지→push, 첫 실행 때 .env 입력).
+- 가격 기록: build.py가 `data/sheets/`의 지난 시트에서 같은 상품코드의 다른 행사 최저가를 `hp`(가격)·`hs`(시작일)로 붙임 → 카드에 "지난 할인보다 N원↓" 등 표시. 시트는 지우지 말고 계속 쌓기.
 - 순위: 기본 점수 + 식품·생활용품 가산점(build.py `s_life`). 신호 데이터는 `tools/data/`.
 - 새 상품: build.py가 지난주 deals.json에 없던 상품코드에 `nw:1` 표시 → 홈 '이번주 새로 들어온 할인' TOP10 + NEW 배지. 같은 주 재빌드해도 유지.
 - 날짜: deals.json은 ISO(YYYY-MM-DD)와 예전 MM-DD 둘 다 읽힘.
