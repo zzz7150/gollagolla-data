@@ -254,7 +254,7 @@ footer li{margin-bottom:4px}
 <p class="seo-links" style="text-align:center;font-size:14px;padding:0 16px 20px"><a href="/this-week/">이번 주 할인 TOP</a> · <a href="/ending/">마감 임박</a> · <a href="/c/food/">식품</a> · <a href="/c/living/">생활용품</a> · <a href="/c/kitchen/">주방·홈</a> · <a href="/c/health/">건강·영양제</a> · <a href="/c/fashion/">의류·잡화</a> · <a href="/c/digital/">가전·디지털</a></p>
 <footer class="band" id="about">
   <div class="wrap">
-    <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
+        <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
     <p class="fnote">골라골라는 코스트코 공식 사이트가 아니에요 · 지점마다 행사·가격이 다를 수 있어요</p>
     <details class="fmore"><summary>출처·순위 기준 보기</summary>
     <ul>
@@ -318,6 +318,7 @@ const pct=x=>x.o>x.p?Math.round((x.o-x.p)/x.o*100):0;
 const endTxt=x=>{if(!x.e)return "온라인 상시";const d=days(x.e);return d<=0?"오늘 마감":d<=5?`D-${d} · ${md(x.e)}까지`:`${md(x.e)}까지`};
 let DATA=[], tag="전체", shown=48;
 const $=id=>document.getElementById(id);
+/* 가격 기록: hp=지난 다른 행사 최저 할인가, hs=그 행사 시작일 */const hist=x=>{if(!x.hp)return "";const g=x.hp-x.p,w=md(x.hs);return g>0?`<span class="tag soon">지난 할인(${esc(w)})보다 ${won(g)} ↓</span>`:g<0?`<span class="tag">지난 할인(${esc(w)}) 땐 ${won(x.hp)}</span>`:`<span class="tag">지난 할인(${esc(w)})과 같은 가격</span>`};
 const isNew=x=>DATA.some(y=>y.nw)?!!x.nw:!!(x.s&&MON&&toD(x.s)>=MON);
 const NEWB=x=>isNew(x)?'<span class="new">NEW</span>':"";
 const prep=a=>a.filter(x=>days(x.e)>=0).map(x=>({...x,pc:pct(x),am:x.o>x.p?x.o-x.p:0}));
@@ -363,7 +364,7 @@ function renderGrid(){
     <div class="head">${thumb(x)}<div><span class="cat">${esc(x.c)}${x.crk&&x.crk<=10?` · <b class="rk">${esc(x.c.split("/")[0])} 인기 ${x.crk}위</b>`:""}</span><div class="nm" style="padding-right:0">${NEWB(x)}${esc(x.n)}</div>${code(x)}</div></div>
     <div class="was">${x.o>x.p?`<s>${won(x.o)}</s>${won(x.am)} 할인`:"온라인 스낵딜 특가"}</div>
     <div class="seller">코스트코 매장가</div><div class="price">${won(x.p)}</div>
-    <div class="meta"><span class="tag ${x.src==="온라인"?"on":""}">${esc(x.src||"매장")}</span>${x.lim?`<span class="tag soon">${esc(x.lim)}</span>`:""}${x.chk?`<span class="tag soon">가격 확인 필요</span>`:""}<span class="tag ${x.e&&d<=5?"soon":""}">${esc(endTxt(x))}</span>${(x.t||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>
+    <div class="meta"><span class="tag ${x.src==="온라인"?"on":""}">${esc(x.src||"매장")}</span>${x.lim?`<span class="tag soon">${esc(x.lim)}</span>`:""}${x.chk?`<span class="tag soon">가격 확인 필요</span>`:""}<span class="tag ${x.e&&d<=5?"soon":""}">${esc(endTxt(x))}</span>${hist(x)}${(x.t||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>
     <div class="cat">${esc(md(x.s))} ~ ${esc(md(x.e))}</div>${buy(x)}</article>`}).join(""):'<div class="empty">조건에 맞는 상품이 없어요</div>';
 }
 /* 가격 비교: compare.json (관리자 페이지에서 저장). 없으면 기존 카드 그대로 */

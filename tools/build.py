@@ -156,6 +156,27 @@ else:
     pids = {x.get("id") for x in prev.get("items", [])}
     for x in out:
         if pids and x.get("id") not in pids: x["nw"] = 1
+# 가격 기록: 지난 시트(data/sheets/sheet_*.csv, 이번 주 이전)에서 같은 상품코드의 '다른 행사' 할인가 중 최저 → hp, 그 행사 시작일 → hs
+import glob
+past = {}
+for f in sorted(glob.glob(os.path.join(ROOT, "data", "sheets", "sheet_*.csv"))):
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(f))
+    if not m or date.fromisoformat(m.group(1)) >= today or os.path.abspath(f) == os.path.abspath(src): continue
+    R = list(csv.reader(open(f, encoding="utf-8-sig")))
+    hh = next((i for i, r in enumerate(R) if "상품" in r and "적용가" in r), None)
+    if hh is None: continue
+    HH = R[hh]; jx = {k: HH.index(k) for k in HH if k}
+    if "Item" not in jx: continue
+    for r in R[hh+1:]:
+        try: pid, pp_, st = r[jx["Item"]].strip(), num(r[jx["적용가"]]), day(r[jx["시작"]]).isoformat()
+        except Exception: continue
+        if pid and pp_: past.setdefault(pid, {})[st] = min(pp_, past.get(pid, {}).get(st, 10**12))
+for x in out:
+    other = {st: v for st, v in past.get(x.get("id"), {}).items() if st != x["s"]}
+    if other:
+        st, v = min(other.items(), key=lambda kv: (kv[1], kv[0]))
+        x["hp"], x["hs"] = v, st
+print("가격 기록 있는 상품:", sum(1 for x in out if "hp" in x), "· 지난번보다 쌈:", sum(1 for x in out if x.get("hp", 0) > x["p"]))
 json.dump({"meta": meta, "items": out}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(out), "개 →", "deals.json", meta)
 print("기타 카테고리:", sorted({x["n"] for x in out if x["c"]=="기타"})[:10])

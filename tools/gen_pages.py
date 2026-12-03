@@ -63,8 +63,13 @@ def buy(x):
     return f'<a class="cp" href="{esc(x["cp"])}" target="_blank" rel="noopener sponsored">{"쿠팡 같은 상품 보기" if same else "쿠팡에서 검색"}</a>'
 
 NEWB = lambda x: '<span class="new">NEW</span>' if x.get("nw") else ""
+def hist(x):  # 가격 기록(build.py hp/hs): 지난 다른 행사 최저 할인가와 비교
+    if not x.get("hp"): return ""
+    g, w = x["hp"] - x["p"], md(to_d(x.get("hs")))
+    if g > 0: return f'<span class="tg">지난 할인({w})보다 {won(g)} ↓</span>'
+    return f'<span class="tg hs">지난 할인({w}) 땐 {won(x["hp"])}</span>' if g < 0 else f'<span class="tg hs">지난 할인({w})과 같은 가격</span>'
 def row(i, x):
-    tg = "".join(f'<span class="tg">#{esc(t)}</span>' for t in tags(x))
+    tg = hist(x) + "".join(f'<span class="tg">#{esc(t)}</span>' for t in tags(x))
     end = f'{md(x["_e"])}까지' if x["_e"] else "온라인 상시"
     was = f'<s>{won(x["o"])}</s> ' if x["o"] > x["p"] else ""
     code = f' · 상품코드 {esc(x["id"])}' if x.get("id") else ""
@@ -81,7 +86,7 @@ main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 40px}h1{font-size:
 .lead{color:var(--mute);margin:0 0 18px}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.nav a{border:2px solid var(--line);border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:15px;background:var(--paper)}
 ol{list-style:none;margin:0;padding:0}.it{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;align-items:start}
 .no{font-weight:900;font-size:20px;text-align:center;background:var(--bg);border-radius:8px;line-height:36px}.it h3{margin:0;font-size:17px;line-height:1.4}.mt{margin:2px 0 0;color:var(--mute);font-size:14px}
-.tgs{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}.tg{font-size:13px;font-weight:700;color:var(--red);background:light-dark(#fdecea,#3a1d1a);padding:2px 8px;border-radius:4px}
+.tgs{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}.tg{font-size:13px;font-weight:700;color:var(--red);background:light-dark(#fdecea,#3a1d1a);padding:2px 8px;border-radius:4px}.tg.hs{color:var(--mute);background:var(--bg)}
 .pr{text-align:right;white-space:nowrap}.sl{display:block;font-size:12px;color:var(--mute);font-weight:700}.pr s{color:var(--mute);font-size:14px}.pr b{display:block;font-weight:900;font-size:21px;color:var(--red)}
 .pr em{font-style:normal;font-weight:900;background:#ffd400;color:#16110f;padding:1px 6px;border-radius:4px;font-size:13px}.cp{display:inline-flex;margin-top:8px;min-height:40px;align-items:center;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:14px}
 .cta{display:block;text-align:center;margin:24px 0;padding:16px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;text-decoration:none;font-size:18px}
@@ -192,6 +197,17 @@ info("contact/", "문의 | 골라골라", "골라골라에 궁금한 점이나 �
 <li>링크가 안 열리거나 화면이 깨질 때: 사용하는 기기와 화면 캡처</li>
 <li>보고 싶은 정리 주제나 기능 제안</li></ul>
 <p class="mt">개인 운영이라 답변까지 하루 이틀 걸릴 수 있어요. 코스트코 매장·주문 관련 문의는 코스트코 고객센터로 해주세요.</p>""")
+
+# 404: 없는 주소로 들어오면 홈·주제 페이지로 안내(GitHub Pages가 /404.html을 자동으로 씀, 사이트맵엔 안 넣음)
+nav404 = "".join(f'<a href="/{p}">{esc(t)}</a>' for p, t in NAV)
+open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페이지를 찾을 수 없어요 | 골라골라</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}</style></head><body>
+<header class="top"><a href="/">골라골라</a></header><main><h1>앗, 없는 페이지예요</h1>
+<p class="lead">주소가 바뀌었거나 지난 행사 페이지일 수 있어요. 이번 주 할인은 아래에서 골라보세요.</p>
+<a class="cta" href="/">이번 주 코스트코 할인 {len(items)}개 보기 →</a><nav class="nav">{nav404}</nav></main>
+<footer>{FOOT_LINKS}<br>골라골라는 코스트코 공식 사이트가 아니에요</footer></body></html>""")
 
 # 홈: TOP20 미리 그리기(검색엔진용, 화면이 열리면 스크립트가 다시 그림)
 idx = os.path.join(ROOT, "index.html"); s = open(idx, encoding="utf-8").read()
