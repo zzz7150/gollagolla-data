@@ -1,0 +1,32 @@
+# 매일 06:37 KST 인스타 카드 생성 → admin/insta 커밋 → Pages 재빌드
+name: insta-cards
+on:
+  schedule:
+    - cron: "37 21 * * *"   # UTC 21:37 = KST 06:37
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: insta-cards
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 tools/insta_cards.py
+      - name: commit
+        run: |
+          git config user.name "gollagolla-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add admin/insta
+          git diff --cached --quiet && exit 0
+          git commit -m "insta $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+      - name: pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

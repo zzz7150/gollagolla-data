@@ -33,7 +33,7 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 
 ## 연결된 것들
 - 유튜브 촬영 리스트: 항목마다 상품코드 필수. deals.json `q`(시트 재고)·`ss`(상태 A/N/P/I) 보고 재고 30개 미만·상태 P/I는 빼기(11-30 촬영 때 재고 1~28개 상품 못 찾음).
-- 인스타 @gollagollakr(11-30 개설): 클라우드 예약작업이 매일 06:37 KST `python3 tools/insta_cards.py` 실행 → `admin/insta/<날짜>/` 카드 7장+캡션 → main push. 사용자는 `gollagolla.kr/admin/insta.html`에서 "한 번에 저장·공유"로 직접 게시(자동 게시는 공식 API 검토 중). 요일별 주제 고정, 주류(시트 DEPT 16) 제외, 캡션 AI 흔적 금지. 프로필 이미지는 `node tools/insta_cards.js <폴더>`(Playwright).
+- 인스타 @gollagollakr(11-30 개설): GitHub Actions(`.github/workflows/insta.yml`)가 매일 06:37 KST `python3 tools/insta_cards.py` 실행(Actions 탭에서 수동 실행도 가능) → `admin/insta/<날짜>/` 카드 7장+캡션 → main push. 사용자는 `gollagolla.kr/admin/insta.html`에서 "한 번에 저장·공유"로 직접 게시(자동 게시는 공식 API 검토 중). 요일별 주제 고정, 주류(시트 DEPT 16) 제외, 캡션 AI 흔적 금지. 프로필 이미지는 `node tools/insta_cards.js <폴더>`(Playwright).
 - 네이버 블로그 3번 'gollagolla-'(ljhljh7150, 이름 변경 완료) 자동 발행 예약작업: 매일 10:00/17:00, 글 끝에 쿠팡 링크 1~3개 + 대가성 문구 + "이번 주 할인 품목 더 보기"(홈페이지 링크). Aside 프로필 '골라골라' 사용.
 - 예약작업 문구 수정(gollagolla.kr 링크·상품코드 반영)은 집 PC(JY-20190909IAIS)에서 승인 대기 중.
 
