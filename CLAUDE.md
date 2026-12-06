@@ -27,7 +27,7 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 
 ## 꼭 지킬 것
 - 쿠팡 파트너스 키는 절대 커밋·웹페이지에 넣지 말 것. 원본은 사용자 집 PC `golla` 폴더. 로컬에서 `.env`에 `COUPANG_ACCESS_KEY=`, `COUPANG_SECRET_KEY=` (gitignore됨).
-- 쿠팡 API 호출 최소화: 1시간 10~20회 이하(30회+면 정지 위험 자료 있음, 추정). 캐시 `tools/data/link_cache.json` 활용.
+- 쿠팡 API 호출 최소화: 1시간 15회 이하(30회+면 정지 위험 자료 있음, 추정). coupang_links.py가 `tools/data/coupang_calls.json`(호출 시각, 커밋함)으로 최근 1시간 합계를 세서 자동으로 줄이고, API 오류 나면 바로 멈춤. 캐시 `tools/data/link_cache.json`·지난주 상품코드 링크 재사용.
 - 비밀번호·토큰·결제 정보는 사용자가 직접 입력.
 - 사용자가 발행할 글(블로그·인스타 등)엔 AI/Claude 작성 흔적 금지. 링크는 원문 URL 말고 짧은 글자에 하이퍼링크.
 - 쿠팡 링크 근처엔 파트너스 대가성 문구 유지.

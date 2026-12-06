@@ -3,7 +3,7 @@
 사용:  COUPANG_ACCESS_KEY=... COUPANG_SECRET_KEY=... python3 tools/coupang_links.py [--max-calls 10]
 키는 절대 저장소에 넣지 말 것(.env는 .gitignore에 있음). 키 원본은 사용자 집 컴퓨터 Documents/golla/coupang_keys.txt.
 
-호출 제한 주의: 공식 확인 전까지 '1시간 30회 이하'로 운영(넘기면 정지될 수 있다는 자료가 있음).
+호출 제한 주의: 공식 확인 전까지 1시간 15회 이하로 운영(30회+면 정지될 수 있다는 자료가 있음, 추정). coupang_calls.json으로 최근 1시간 합계를 세서 자동으로 줄임.
   - 딥링크 1번 호출에 URL 20개씩 묶음 → 기본 최대 10번(=200개)만 부르고 멈춤
   - 같은 검색 주소는 tools/data/link_cache.json에 저장해 다음 주에 재사용(새 상품만 호출)
 """
@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 DEALS = os.path.join(ROOT, "deals.json"); CACHE = os.path.join(HERE, "data", "link_cache.json")
+CALLLOG = os.path.join(HERE, "data", "coupang_calls.json")   # 호출 시각 기록(커밋해서 클라우드·집 PC가 같이 봄)
+HOURLY_CAP = 15                                               # 최근 60분 합계 상한(클라우드+집 PC 합산)
 HOST = "https://api-gateway.coupang.com"; PATH = "/v2/providers/affiliate_open_api/apis/openapi/deeplink"
 
 
@@ -52,16 +54,28 @@ def main():
         else: todo.setdefault(u, []).append(x)
     print(f"캐시로 채움 후 남은 검색 주소 {len(todo)}개")
     urls = list(todo); calls = 0
+    log = json.load(open(CALLLOG, encoding="utf-8")) if os.path.exists(CALLLOG) else []
+    now = time.time(); log = [t for t in log if now - t < 86400]
+    recent = [t for t in log if now - t < 3600]
+    budget = max(0, min(a.max_calls, HOURLY_CAP - len(recent)))
+    print(f"최근 1시간 호출 {len(recent)}번 → 이번에 쓸 수 있는 호출 {budget}번 (시간당 상한 {HOURLY_CAP})")
+    if urls and budget == 0:
+        wait_min = int((3600 - (now - min(recent))) / 60) + 1
+        print(f"지금은 호출 안 함. 약 {wait_min}분 뒤 다시 돌리면 돼요.")
     if urls and not (ak and sk): sys.exit("COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 가 없어요 (.env 또는 환경변수)")
     for i in range(0, len(urls), 20):
-        if calls >= a.max_calls: print(f"호출 {calls}번에서 멈춤(제한 보호). 남은 {len(urls)-i}개는 다음에."); break
-        got = call(urls[i:i + 20], ak, sk); calls += 1
+        if calls >= budget: print(f"호출 {calls}번에서 멈춤(제한 보호). 남은 {len(urls)-i}개는 1시간 뒤 다시 돌리면 돼요."); break
+        log.append(time.time()); calls += 1
+        try: got = call(urls[i:i + 20], ak, sk)
+        except Exception as e:   # 429·403 등: 바로 멈추고 지금까지 받은 링크는 저장
+            print(f"쿠팡 API 오류로 멈춤: {getattr(e, 'code', '')} {type(e).__name__}. 지금까지 받은 링크는 저장해요."); break
         for u, s in got.items():
             cache[u] = s
             for x in todo.get(u, []): x["cp"] = s
         time.sleep(a.wait)
     json.dump(D, open(DEALS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump([round(t) for t in log], open(CALLLOG, "w", encoding="utf-8"))
     print(f"API 호출 {calls}번 · 링크 있는 상품 {sum(1 for x in D['items'] if x.get('cp'))}/{len(D['items'])}")
 
 
