@@ -257,7 +257,7 @@ $("asideCheck").addEventListener("click",()=>{
     const old=CMP.items[key(x)]||{},st=r.store||{},kind=["ea","g","ml"].includes(st.kind)?st.kind:"ea",offers={};
     for(const [k] of OFF){const o=r[k];if(!o||num(o.price)===null||num(o.price)<=0)continue;
       offers[k]={price:num(o.price),ship:o.ship===null||o.ship===undefined||o.ship===""?null:num(o.ship),qty:num(o.qty),per:num(o.per),kind:["ea","g","ml"].includes(o.kind)?o.kind:kind,
-        match:["same","qty","unknown"].includes(o.match)?o.match:"unknown",checkedAt:toISO(o.checkedAt||r.checkedAt),url:String(o.url||"").trim(),aff:k!=="coupang"?!!String(o.url||"").trim():true,
+        match:["same","qty","unknown"].includes(o.match)?o.match:"unknown",checkedAt:toISO(o.checkedAt||r.checkedAt),url:String(o.url||"").trim()||(((old.offers||{})[k]||{}).url||""),aff:true,
         condPrice:num(o.condPrice),cond:String(o.cond||"").trim(),multiOk:false,multiShip:null}}
     if(!Object.keys(offers).length){warn.push(`${esc(x.n)}: 찾은 판매처 없음`);continue}
     items[key(x)]={...old,store:{qty:num(st.qty),per:num(st.per),kind,branch:(old.store||{}).branch||""},offers,updatedAt:new Date().toISOString(),name:x.n};
