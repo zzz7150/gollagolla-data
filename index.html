@@ -59,6 +59,7 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 .front h1{font-size:clamp(34px,5.6vw,58px);line-height:1.15;margin:14px 0 12px;text-wrap:balance}
 .front h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--yel) 58%);padding:0 4px}
 .front p{margin:0 0 18px;max-width:34em}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}.shr{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.shr.kakao{background:#fee500;border-color:#fee500;color:#191919}.shmsg{font-size:14px;font-weight:700;color:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
 .stat{border:2px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
 .stat b{display:block;font-weight:900;font-size:24px;line-height:1.2}
@@ -195,6 +196,7 @@ footer li{margin-bottom:4px}
       <span class="week" id="weekLabel">이번주 전단</span>
       <h1>골라골라, 이번주는<br><em>이거</em>부터 담으세요</h1>
       <p>매주 월요일 업데이트되는 코스트코 할인 전단. 매장 할인 600여 개를 한 장에 모아 카테고리·시즌별로 정리했어요. 지점마다 행사가 다를 수 있으니 방문 전 꼭 확인!</p>
+      <div class="share"><button type="button" class="shr kakao" id="shareBtn">카카오톡·문자로 공유</button><button type="button" class="shr" id="copyBtn">링크 복사</button><span class="shmsg" id="shareMsg" role="status"></span></div>
       <div class="stats" id="stats"></div>
     </div>
     <div class="top3" id="top3"></div>
@@ -216,7 +218,7 @@ footer li{margin-bottom:4px}
     <p class="sub">자주 사는 식품·생활용품 위주로, 지금 많이 찾고 잘 팔리는 할인 상품 순위</p>
     <div class="bar" id="rtabs"></div>
     <p class="aff">가격은 코스트코 매장 행사가예요. ‘쿠팡’ 버튼은 쿠팡 파트너스 제휴 링크이고, 쿠팡 가격·용량은 다를 수 있어요.</p>
-    <div class="rank" id="rankList"><div class="row"><div class="no">1</div><div><b>단감 1 봉 (1.8KG)</b><small>식품 · 32% 할인 · 12.6까지</small></div><div class="pr"><b>6,790원</b></div></div><div class="row"><div class="no">2</div><div><b>햇반 주먹밥</b><small>식품 · 18% 할인 · 12.6까지</small></div><div class="pr"><b>11,490원</b></div></div><div class="row"><div class="no">3</div><div><b>트라이엄프스타킹</b><small>의류/가방/잡화 · 38% 할인 · 12.20까지</small></div><div class="pr"><b>7,990원</b></div></div><div class="row"><div class="no">4</div><div><b>짐빔화이트 1L</b><small>식품 · 29% 할인 · 12.4까지</small></div><div class="pr"><b>25,490원</b></div></div><div class="row"><div class="no">5</div><div><b>하겐다즈샌드위치</b><small>식품 · 33% 할인 · 12.6까지</small></div><div class="pr"><b>19,990원</b></div></div><div class="row"><div class="no">6</div><div><b>대용량핫팩 30 개</b><small>스포츠/헬스/캠핑 · 19% 할인 · 12.13까지</small></div><div class="pr"><b>10,490원</b></div></div><div class="row"><div class="no">7</div><div><b>스팸 클래식</b><small>식품 · 13% 할인 · 12.13까지</small></div><div class="pr"><b>25,990원</b></div></div><div class="row"><div class="no">8</div><div><b>하이네켄논알콜 12</b><small>식품 · 21% 할인 · 12.20까지</small></div><div class="pr"><b>9,990원</b></div></div><div class="row"><div class="no">9</div><div><b>리스테린 1.5LX2CT</b><small>화장품/미용/제지 · 23% 할인 · 12.6까지</small></div><div class="pr"><b>15,490원</b></div></div><div class="row"><div class="no">10</div><div><b>사과주스 3.78LX2</b><small>식품 · 39% 할인 · 12.6까지</small></div><div class="pr"><b>11,490원</b></div></div><div class="row"><div class="no">11</div><div><b>1.9M LED 트리</b><small>홈/키친 · 24% 할인 · 12.6까지</small></div><div class="pr"><b>319,990원</b></div></div><div class="row"><div class="no">12</div><div><b>옐로우테일쉬라즈</b><small>식품 · 23% 할인 · 12.20까지</small></div><div class="pr"><b>9,990원</b></div></div><div class="row"><div class="no">13</div><div><b>남성 다운자켓</b><small>의류/가방/잡화 · 30% 할인 · 12.13까지</small></div><div class="pr"><b>69,970원</b></div></div><div class="row"><div class="no">14</div><div><b>스타벅스캡슐커피</b><small>식품 · 21% 할인 · 12.13까지</small></div><div class="pr"><b>29,490원</b></div></div><div class="row"><div class="no">15</div><div><b>EV 아보카도오일 1L</b><small>식품 · 23% 할인 · 12.6까지</small></div><div class="pr"><b>22,990원</b></div></div><div class="row"><div class="no">16</div><div><b>다우니실내건조</b><small>공구/생활/자동차 · 22% 할인 · 12.6까지</small></div><div class="pr"><b>17,990원</b></div></div><div class="row"><div class="no">17</div><div><b>센소다인 EX100GX5</b><small>화장품/미용/제지 · 24% 할인 · 12.6까지</small></div><div class="pr"><b>15,900원</b></div></div><div class="row"><div class="no">18</div><div><b>페브리즈방향 6C</b><small>공구/생활/자동차 · 27% 할인 · 12.6까지</small></div><div class="pr"><b>11,990원</b></div></div><div class="row"><div class="no">19</div><div><b>GAP 울양말 6PR</b><small>의류/가방/잡화 · 22% 할인 · 12.6까지</small></div><div class="pr"><b>12,490원</b></div></div><div class="row"><div class="no">20</div><div><b>하리보젤리 1050G</b><small>식품 · 20% 할인 · 12.13까지</small></div><div class="pr"><b>15,990원</b></div></div></div>
+    <div class="rank" id="rankList"><div class="row"><div class="no">1</div><div><b>트라이엄프스타킹</b><small>의류/가방/잡화 · 38% 할인 · 12.20까지</small></div><div class="pr"><b>7,990원</b></div></div><div class="row"><div class="no">2</div><div><b>대용량핫팩 30 개</b><small>스포츠/헬스/캠핑 · 19% 할인 · 12.13까지</small></div><div class="pr"><b>10,490원</b></div></div><div class="row"><div class="no">3</div><div><b>스팸 클래식</b><small>식품 · 13% 할인 · 12.13까지</small></div><div class="pr"><b>25,990원</b></div></div><div class="row"><div class="no">4</div><div><b>하이네켄논알콜 12</b><small>식품 · 21% 할인 · 12.20까지</small></div><div class="pr"><b>9,990원</b></div></div><div class="row"><div class="no">5</div><div><b>옐로우테일쉬라즈</b><small>식품 · 23% 할인 · 12.20까지</small></div><div class="pr"><b>9,990원</b></div></div><div class="row"><div class="no">6</div><div><b>남성 다운자켓</b><small>의류/가방/잡화 · 30% 할인 · 12.13까지</small></div><div class="pr"><b>69,970원</b></div></div><div class="row"><div class="no">7</div><div><b>스타벅스캡슐커피</b><small>식품 · 21% 할인 · 12.13까지</small></div><div class="pr"><b>29,490원</b></div></div><div class="row"><div class="no">8</div><div><b>하리보젤리 1050G</b><small>식품 · 20% 할인 · 12.13까지</small></div><div class="pr"><b>15,990원</b></div></div><div class="row"><div class="no">9</div><div><b>HG 다운이불 SG</b><small>가구/침구/인테리어 · 26% 할인 · 12.13까지</small></div><div class="pr"><b>99,990원</b></div></div><div class="row"><div class="no">10</div><div><b>1865 유니크까베</b><small>식품 · 35% 할인 · 12.20까지</small></div><div class="pr"><b>29,990원</b></div></div><div class="row"><div class="no">11</div><div><b>폰불 리슬링</b><small>식품 · 33% 할인 · 12.20까지</small></div><div class="pr"><b>19,990원</b></div></div><div class="row"><div class="no">12</div><div><b>스팸 라이트</b><small>식품 · 13% 할인 · 12.13까지</small></div><div class="pr"><b>26,990원</b></div></div><div class="row"><div class="no">13</div><div><b>게토레이런 600ML</b><small>식품 · 28% 할인 · 12.13까지</small></div><div class="pr"><b>8,990원</b></div></div><div class="row"><div class="no">14</div><div><b>캐시미어가디건</b><small>의류/가방/잡화 · 27% 할인 · 12.13까지</small></div><div class="pr"><b>79,990원</b></div></div><div class="row"><div class="no">15</div><div><b>보노 콘스프</b><small>식품 · 22% 할인 · 12.16까지</small></div><div class="pr"><b>14,690원</b></div></div><div class="row"><div class="no">16</div><div><b>말리부 럼 1L</b><small>식품 · 24% 할인 · 1.3까지</small></div><div class="pr"><b>24,390원</b></div></div><div class="row"><div class="no">17</div><div><b>AMARANTA D&#x27;ABRUZZO</b><small>식품 · 23% 할인 · 12.27까지</small></div><div class="pr"><b>29,990원</b></div></div><div class="row"><div class="no">18</div><div><b>눈사람 장식</b><small>홈/키친 · 50% 할인 · 12.13까지</small></div><div class="pr"><b>7,990원</b></div></div><div class="row"><div class="no">19</div><div><b>필립스 전구세트</b><small>홈/키친 · 58% 할인 · 12.13까지</small></div><div class="pr"><b>4,990원</b></div></div><div class="row"><div class="no">20</div><div><b>반피로사리갈레</b><small>식품 · 22% 할인 · 12.20까지</small></div><div class="pr"><b>17,990원</b></div></div></div>
   </div>
 </section>
 
@@ -256,7 +258,7 @@ footer li{margin-bottom:4px}
 <p class="seo-links" style="text-align:center;font-size:14px;padding:0 16px 20px"><a href="/this-week/">이번 주 할인 TOP</a> · <a href="/ending/">마감 임박</a> · <a href="/c/food/">식품</a> · <a href="/c/living/">생활용품</a> · <a href="/c/kitchen/">주방·홈</a> · <a href="/c/health/">건강·영양제</a> · <a href="/c/fashion/">의류·잡화</a> · <a href="/c/digital/">가전·디지털</a></p>
 <footer class="band" id="about">
   <div class="wrap">
-        <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
+            <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
     <p class="fnote">골라골라는 코스트코 공식 사이트가 아니에요 · 지점마다 행사·가격이 다를 수 있어요</p>
     <details class="fmore"><summary>출처·순위 기준 보기</summary>
     <ul>
@@ -425,5 +427,17 @@ Promise.all([getDeals(),getCmp()]).then(([j])=>{META=j.meta;BASE=DATA=j.items;
 }
 </script>
 <dialog id="cmpDlg" aria-label="가격 비교"><button type="button" class="x" aria-label="닫기">×</button><article id="cmpBody"></article></dialog>
+<script>
+/* 공유: 휴대폰은 공유창(카카오톡·문자 등), 안 되면 링크 복사 */
+(function(){const URL_="https://gollagolla.kr/",TXT="이번 주 코스트코 할인, 인기순으로 한 번에 골라보기 | 골라골라";
+  const msg=t=>{const m=document.getElementById("shareMsg");m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>m.textContent="",2500)};
+  const gc=p=>{try{window.goatcounter&&goatcounter.count({path:"click/share/"+p,event:true})}catch(_){}};
+  const copy=async()=>{try{await navigator.clipboard.writeText(URL_);msg("링크를 복사했어요")}catch(_){const t=document.createElement("textarea");t.value=URL_;document.body.appendChild(t);t.select();try{document.execCommand("copy");msg("링크를 복사했어요")}catch(e){prompt("이 링크를 복사해 주세요",URL_)}t.remove()}};
+  document.getElementById("copyBtn").addEventListener("click",()=>{gc("copy");copy()});
+  document.getElementById("shareBtn").addEventListener("click",async()=>{gc("native");
+    if(navigator.share){try{await navigator.share({title:"골라골라",text:TXT,url:URL_})}catch(e){}return}
+    await copy();msg("링크를 복사했어요. 카카오톡 대화창에 붙여넣어 주세요")});
+})();
+</script>
 </body>
 </html>
