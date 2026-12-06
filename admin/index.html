@@ -6,32 +6,31 @@
 <meta name="robots" content="noindex,nofollow">
 <title>골라골라 관리자</title>
 <script src="gate.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--blue:light-dark(#1747a6,#8fb2ff);--line:light-dark(#e3dbd0,#3d342f)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif}
-header{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header b{font-size:20px;font-weight:900}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+header{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header b{font-size:20px;font-weight:800}
 main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:860px){main{grid-template-columns:1fr}}
 .box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
-h2{font-size:18px;margin:0 0 10px;font-weight:900}h3{font-size:15px;margin:14px 0 6px;font-weight:900}
+h2{font-size:18px;margin:0 0 10px;font-weight:800}h3{font-size:15px;margin:14px 0 6px;font-weight:800}
 label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-top:6px}
-input,select,textarea{font:16px "Noto Sans KR",sans-serif;width:100%;min-height:42px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+input,select,textarea{font:16px "Pretendard Variable",Pretendard,sans-serif;width:100%;min-height:42px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 textarea{min-height:60px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-button{font:700 15px "Noto Sans KR",sans-serif;min-height:42px;padding:0 14px;border-radius:8px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+button{font:700 15px "Pretendard Variable",Pretendard,sans-serif;min-height:42px;padding:0 14px;border-radius:8px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
 button.red{background:var(--red);color:#fff}button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .list{max-height:320px;overflow:auto;margin-top:8px;border-top:1px solid var(--line)}
 .li{padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:8px}.li:hover,.li.on{background:var(--bg)}
 .li small{color:var(--mute)}.pill{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--line)}.pill.ok{background:var(--blue);color:#fff}.pill.warn{background:var(--red);color:#fff}
-fieldset{border:2px solid var(--line);border-radius:10px;padding:8px 12px 12px;margin:10px 0}legend{font-weight:900;padding:0 6px}
+fieldset{border:2px solid var(--line);border-radius:10px;padding:8px 12px 12px;margin:10px 0}legend{font-weight:800;padding:0 6px}
 .chk{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);font-size:14px}.chk input{width:auto;min-height:0}
 #msg{font-weight:700;color:var(--blue);min-height:1.5em}.hint{font-size:13px;color:var(--mute)}
 .prev .card{background:var(--paper);border:2px solid var(--blue);border-radius:12px;padding:14px}
 .prev .nm{font-weight:700;font-size:17px}.mono{font:13px ui-monospace,monospace;word-break:break-all}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}.kpi span{display:block;font-size:13px;color:var(--mute);font-weight:700}.kpi b{font-size:26px;font-weight:900}
+.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}.kpi span{display:block;font-size:13px;color:var(--mute);font-weight:700}.kpi b{font-size:26px;font-weight:800}
 .ptab{width:100%;border-collapse:collapse;font-size:15px}.ptab td{padding:6px 4px;border-bottom:1px solid var(--line)}.ptab td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .btnlink{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:8px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}
 </style>

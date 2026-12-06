@@ -78,18 +78,18 @@ def row(i, x):
             f'<div class="pr"><span class="sl">코스트코 매장가</span>{was}<b>{won(x["p"])}</b>'
             f'{f"<em>-{x[chr(112)+chr(99)]}%</em>" if x["pc"] else ""}{buy(x)}</div></li>')
 
-CSS = """.new{display:inline-block;vertical-align:2px;margin-right:6px;background:var(--red);color:#fff;font-size:11px;font-weight:900;line-height:1;padding:3px 6px;border-radius:4px}:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
-a{color:inherit}.top{background:var(--red);color:#fff;padding:12px max(5vw,16px)}.top a{color:#fff;font-weight:900;font-size:22px;text-decoration:none}
+CSS = """.new{display:inline-block;vertical-align:2px;margin-right:6px;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:4px}:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
+*{box-sizing:border-box;min-width:0}body{margin:0;letter-spacing:-.01em;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:inherit}.top{background:var(--red);color:#fff;padding:12px max(5vw,16px)}.top a{color:#fff;font-weight:800;font-size:22px;text-decoration:none}
 .disc{background:#ffd400;color:#16110f;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
-main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 40px}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 8px;font-weight:900}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 40px}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 8px;font-weight:800}
 .lead{color:var(--mute);margin:0 0 18px}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.nav a{border:2px solid var(--line);border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:15px;background:var(--paper)}
 ol{list-style:none;margin:0;padding:0}.it{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;align-items:start}
-.no{font-weight:900;font-size:20px;text-align:center;background:var(--bg);border-radius:8px;line-height:36px}.it h3{margin:0;font-size:17px;line-height:1.4}.mt{margin:2px 0 0;color:var(--mute);font-size:14px}
+.no{font-weight:800;font-size:20px;text-align:center;background:var(--bg);border-radius:8px;line-height:36px}.it h3{margin:0;font-size:17px;line-height:1.4}.mt{margin:2px 0 0;color:var(--mute);font-size:14px}
 .tgs{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}.tg{font-size:13px;font-weight:700;color:var(--red);background:light-dark(#fdecea,#3a1d1a);padding:2px 8px;border-radius:4px}.tg.hs{color:var(--mute);background:var(--bg)}
-.pr{text-align:right;white-space:nowrap}.sl{display:block;font-size:12px;color:var(--mute);font-weight:700}.pr s{color:var(--mute);font-size:14px}.pr b{display:block;font-weight:900;font-size:21px;color:var(--red)}
-.pr em{font-style:normal;font-weight:900;background:#ffd400;color:#16110f;padding:1px 6px;border-radius:4px;font-size:13px}.cp{display:inline-flex;margin-top:8px;min-height:40px;align-items:center;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:14px}
-.cta{display:block;text-align:center;margin:24px 0;padding:16px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;text-decoration:none;font-size:18px}
+.pr{text-align:right;white-space:nowrap}.sl{display:block;font-size:12px;color:var(--mute);font-weight:700}.pr s{color:var(--mute);font-size:14px}.pr b{display:block;font-weight:800;font-size:21px;color:var(--red)}
+.pr em{font-style:normal;font-weight:800;background:#ffd400;color:#16110f;padding:1px 6px;border-radius:4px;font-size:13px}.cp{display:inline-flex;margin-top:8px;min-height:40px;align-items:center;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:14px}
+.cta{display:block;text-align:center;margin:24px 0;padding:16px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;font-size:18px}
 footer{color:var(--mute);font-size:14px;text-align:center;padding:20px}
 @media(max-width:600px){.it{grid-template-columns:32px minmax(0,1fr)}.pr{grid-column:2;text-align:left;white-space:normal;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.pr .sl{width:100%}.pr b{display:inline}.pr .cp{margin-top:4px}}"""
 
@@ -103,7 +103,7 @@ def page(path, title, desc, h1, lead, rows, extra_nav=True):
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>/* 구매 버튼 클릭 집계(이동은 막지 않음) */document.addEventListener("click",e=>{{const a=e.target.closest("a.cp,a.gbtn");if(!a)return;const card=a.closest("article,.row,.it,.hot,.pick");const code=(card&&(card.dataset.id||(card.querySelector(".code")||{{}}).textContent)||"").replace(/[^\\d]/g,"");const who=a.classList.contains("naver")?"naver":"coupang";try{{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({{path:"click/"+who,event:true}}),window.goatcounter.count({{path:"click/"+who+(code?"/"+code:""),title:(card&&(card.querySelector("b,.nm,h3")||{{}}).textContent||"").trim().slice(0,60),event:true}})}}catch(_){{}}}},true);</script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}</style></head><body>
 <div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
 <header class="top"><a href="/">골라골라</a></header><main><h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p><nav class="nav">{nav}</nav>
@@ -133,14 +133,14 @@ for slug, name, cs in CATS:
          f"이번 주 코스트코 {name} 할인", f"{WEEK} · {name} 할인 {len(L)}개 중 인기순", L[:30])
 
 # 안내 페이지(소개·개인정보처리방침·문의): 애드센스 등 심사용, 사이트 맨 아래 링크
-INFO_CSS = "main h2{font-size:20px;margin:28px 0 8px;font-weight:900}main ul{padding-left:20px}main li{margin-bottom:6px}.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.box a{font-weight:900}footer a{color:inherit}"
+INFO_CSS = "main h2{font-size:20px;margin:28px 0 8px;font-weight:800}main ul{padding-left:20px}main li{margin-bottom:6px}.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.box a{font-weight:800}footer a{color:inherit}"
 def info(path, title, desc, h1, body_html):
     url = f"{SITE}/{path}"
     out = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{INFO_CSS}</style></head><body>
 <header class="top"><a href="/">골라골라</a></header><main><h1>{esc(h1)}</h1>
 {body_html}
@@ -202,7 +202,7 @@ info("contact/", "문의 | 골라골라", "골라골라에 궁금한 점이나 �
 nav404 = "".join(f'<a href="/{p}">{esc(t)}</a>' for p, t in NAV)
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>페이지를 찾을 수 없어요 | 골라골라</title><meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}</style></head><body>
 <header class="top"><a href="/">골라골라</a></header><main><h1>앗, 없는 페이지예요</h1>
 <p class="lead">주소가 바뀌었거나 지난 행사 페이지일 수 있어요. 이번 주 할인은 아래에서 골라보세요.</p>

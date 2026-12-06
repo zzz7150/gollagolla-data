@@ -19,14 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d4211a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4211a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E골%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE: 동네 마트 전단지처럼 눈에 확 들어오지만, 폰에서 편하게 읽히는 가격 안내
    IDEA: 매주 문앞에 꽂히는 종이 전단지 — 빨간 가격, 노란 형광펜, 별딱지
    PICTURE: 첫 화면 = 이번주 TOP3 별딱지 가격표
-   COLOUR and TYPE: 종이 흰색 + 전단 빨강(가격만) + 노랑(할인·포인트만) / Noto Sans KR 400·700·900 한 가족
+   COLOUR and TYPE: 종이 흰색 + 전단 빨강(가격만) + 노랑(할인·포인트만) / Pretendard 400·700·800 한 가족
    LAYOUT: 전단 1면(헤더+TOP3) → 인기 순위 → 영상 픽 → 전체 상품 → 리스트 넣기 → 출처, 폰은 한 줄 세로 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);
@@ -35,18 +33,18 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;letter-spacing:-.01em;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-weight:900;letter-spacing:-.01em}
-.price,.num{font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+h1,h2{font-weight:800;letter-spacing:-.01em}
+.price,.num{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--mute);margin:0 0 20px;font-size:16px}
 mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 2px}
 /* 헤더 */
 .top{background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
 .nav{display:flex;gap:6px 18px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
-.logo{font-weight:900;font-size:24px;display:flex;gap:8px;align-items:center;color:#fff;text-decoration:none;flex:none;white-space:nowrap}
+.logo{font-weight:800;font-size:24px;display:flex;gap:8px;align-items:center;color:#fff;text-decoration:none;flex:none;white-space:nowrap}
 .logo small{font-weight:700;font-size:13px;background:#fff;color:var(--red);padding:2px 8px;border-radius:4px}
 .nav nav{display:flex;gap:2px 14px;overflow-x:auto;scrollbar-width:none}
 .nav nav::-webkit-scrollbar{display:none}
@@ -62,14 +60,14 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}.shr{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.shr.kakao{background:#fee500;border-color:#fee500;color:#191919}.shmsg{font-size:14px;font-weight:700;color:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
 .stat{border:2px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
-.stat b{display:block;font-weight:900;font-size:24px;line-height:1.2}
+.stat b{display:block;font-weight:800;font-size:24px;line-height:1.2}
 .stat:first-child b{color:var(--red)}
 .stat span{font-size:14px;color:var(--mute)}
 .top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .hot{position:relative;background:var(--bg);border-radius:14px;padding:62px 14px 16px;text-align:center;border:2px solid var(--ink)}
 .burst{position:absolute;top:-28px;left:50%;transform:translateX(-50%) rotate(-8deg);width:92px;height:92px}
 .burst svg{display:block;width:100%;height:100%;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.25))}
-.burst b{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:21px;line-height:1;color:#16110f}
+.burst b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:21px;line-height:1;color:#16110f}
 .hot .rk{margin-bottom:2px}
 .hot .nm{font-weight:700;font-size:16px;line-height:1.4;min-height:2.8em}
 .hot .was{color:var(--mute);text-decoration:line-through;font-size:15px;margin-top:6px}
@@ -78,21 +76,21 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 /* 인기 순위 */
 .rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:4px 28px}
 .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
-.row .no{font-weight:900;font-size:22px;line-height:40px;height:40px;text-align:center;border-radius:8px;background:var(--bg)}
+.row .no{font-weight:800;font-size:22px;line-height:40px;height:40px;text-align:center;border-radius:8px;background:var(--bg)}
 .row:nth-child(-n+3) .no{background:var(--yel);color:#16110f}
 .row b{display:block;line-height:1.4;font-size:17px}
 .row small{color:var(--mute);font-size:14px}
 .meter{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ink);opacity:.55}
 .row .pr{text-align:right;white-space:nowrap}
-.row .pr b{font-weight:900;font-size:21px;color:var(--red);font-variant-numeric:tabular-nums}
+.row .pr b{font-weight:800;font-size:21px;color:var(--red);font-variant-numeric:tabular-nums}
 .row .pr small{display:none}
 .code{display:block;font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-top:1px}
 .rk{font-size:14px;font-weight:700;color:var(--blue)}
 .sigs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sigs span{font-size:13px;padding:2px 8px;border-radius:4px;background:var(--bg);color:var(--mute)}.sigs .best{background:var(--yel);color:#16110f;font-weight:700}.sigs .tg{background:light-dark(#fdecea,#3a1d1a);color:var(--red);font-weight:700}
 /* 구매 버튼 */
 .buy{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.cmpb{font:inherit;font-weight:900;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
+.cmpb{font:inherit;font-weight:800;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
 #cmpDlg{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border:0;border-radius:16px;padding:20px 16px 16px;background:var(--paper,#fff);color:var(--ink,#111)}#cmpDlg::backdrop{background:rgba(0,0,0,.55)}#cmpDlg h3{margin:0 40px 4px 0;font-size:18px;line-height:1.35}#cmpDlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:20px;background:var(--bg,#eee);color:inherit;font-size:20px;cursor:pointer}#cmpDlg .sub{margin:0;color:var(--mute,#666);font-size:14px}
 .buy a{font-weight:700;font-size:15px;text-decoration:none;padding:0 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .buy .cp{background:var(--ink);color:var(--paper)}
@@ -105,7 +103,7 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 /* 영상 픽 */
 .picks{counter-reset:k;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .pick{background:var(--paper);border-radius:12px;padding:16px 16px 16px 60px;position:relative;border:1px solid var(--line)}
-.pick::before{counter-increment:k;content:counter(k);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:16px}
+.pick::before{counter-increment:k;content:counter(k);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:16px}
 .pick b{display:block;font-size:17px}
 .pick .hook{font-weight:700;font-size:16px;margin:4px 0}
 .pick .hook span{background:linear-gradient(transparent 55%,var(--hl) 55%)}
@@ -116,18 +114,18 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 #pickSub a{color:var(--blue);font-weight:700}
 /* 필터 */
 .bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.chip{flex:none;font:700 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip{flex:none;font:700 15px "Pretendard Variable",Pretendard,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .chip:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.ctl input,.ctl select{font:16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.ctl input,.ctl select{font:16px "Pretendard Variable",Pretendard,sans-serif;min-height:48px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
 .ctl input{flex:1 1 220px}
 .ctl select{flex:1 1 150px}
 .count{color:var(--mute);font-size:15px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{background:var(--paper);border-radius:12px;padding:16px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;position:relative}
 .card .head{display:flex;gap:10px;align-items:center;padding-right:60px}
-.card .pct{position:absolute;top:12px;right:12px;background:var(--yel);color:#16110f;font-weight:900;font-size:17px;padding:3px 9px;border-radius:6px;transform:rotate(3deg)}
+.card .pct{position:absolute;top:12px;right:12px;background:var(--yel);color:#16110f;font-weight:800;font-size:17px;padding:3px 9px;border-radius:6px;transform:rotate(3deg)}
 .card .cat{font-size:14px;color:var(--mute)}
 .card .nm{font-weight:700;font-size:17px;line-height:1.4}
 .card .was{color:var(--mute);font-size:15px;margin-top:auto;padding-top:6px}
@@ -137,13 +135,13 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 .tag{padding:2px 8px;border-radius:4px;background:var(--bg);color:var(--mute);font-weight:500}
 .tag.on{background:var(--blue);color:#fff}
 .tag.soon{background:var(--red);color:#fff;font-weight:700}
-.new{display:inline-block;vertical-align:2px;margin-right:6px;background:var(--red);color:#fff;font:900 11px/1 "Noto Sans KR",sans-serif;padding:3px 6px;border-radius:4px;letter-spacing:.5px}
+.new{display:inline-block;vertical-align:2px;margin-right:6px;background:var(--red);color:#fff;font:800 11px/1 "Pretendard Variable",Pretendard,sans-serif;padding:3px 6px;border-radius:4px;letter-spacing:.5px}
 .empty{padding:40px;text-align:center;color:var(--mute);background:var(--paper);border-radius:12px}
 /* 리스트 넣기 */
 .box{background:var(--paper);border-radius:12px;padding:clamp(16px,3vw,28px);border:2px dashed var(--line)}
 .box textarea{width:100%;min-height:160px;font:15px/1.5 ui-monospace,monospace;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.btn{font:700 16px "Noto Sans KR",sans-serif;min-height:48px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.btn{font:700 16px "Pretendard Variable",Pretendard,sans-serif;min-height:48px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
 .btn.g{background:var(--ink);color:var(--paper)}
 #msg{font-size:15px;margin-top:8px;color:var(--blue);font-weight:700}
 code{background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
@@ -258,7 +256,7 @@ footer li{margin-bottom:4px}
 <p class="seo-links" style="text-align:center;font-size:14px;padding:0 16px 20px"><a href="/this-week/">이번 주 할인 TOP</a> · <a href="/ending/">마감 임박</a> · <a href="/c/food/">식품</a> · <a href="/c/living/">생활용품</a> · <a href="/c/kitchen/">주방·홈</a> · <a href="/c/health/">건강·영양제</a> · <a href="/c/fashion/">의류·잡화</a> · <a href="/c/digital/">가전·디지털</a></p>
 <footer class="band" id="about">
   <div class="wrap">
-            <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
+                <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
     <p class="fnote">골라골라는 코스트코 공식 사이트가 아니에요 · 지점마다 행사·가격이 다를 수 있어요</p>
     <details class="fmore"><summary>출처·순위 기준 보기</summary>
     <ul>
