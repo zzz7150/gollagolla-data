@@ -1,1 +1,34 @@
-{"settings":{"staleHours":72},"items":{}}
+{
+ "settings": {
+  "staleHours": 72
+ },
+ "items": {
+  "788894": {
+   "store": {
+    "qty": 3,
+    "per": null,
+    "kind": "ea",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 17900,
+     "ship": 0,
+     "qty": 3,
+     "per": null,
+     "kind": "ea",
+     "match": "same",
+     "checkedAt": "2026-12-06T17:33:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-06T17:34:03.599Z",
+   "name": "트라이엄프스타킹"
+  }
+ }
+}
