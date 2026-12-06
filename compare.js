@@ -1,13 +1,14 @@
 /* 골라골라 가격 비교 계산·표시 (사이트와 관리자 페이지가 같이 씀)
    데이터: compare.json = {settings:{staleHours}, items:{ "<상품코드>": 항목 }}
    항목 = {store:{qty,per,kind,branch,note}, hook, memo, updatedAt,
-          offers:{coupang:판매처, naver:판매처}}
+          offers:{coupang:판매처, naver:판매처, toss:판매처}}
    판매처 = {price, ship(숫자|null: null=미확인, 0=무료), qty, per, kind('ea'|'g'|'ml'), checkedAt(ISO),
             url, aff(true=제휴), match('same'|'qty'|'unknown'), cond, condPrice, multiOk, multiShip}
    원칙: 계산·비교는 반올림 전 값, 화면에만 원 단위 반올림. 제휴 여부·수수료·비교 결과는 순위에 안 씀. */
 (function (G) {
   "use strict";
-  const SELLER = { store: "코스트코 매장", coupang: "쿠팡", naver: "네이버" };
+  const SELLER = { store: "코스트코 매장", coupang: "쿠팡", naver: "네이버", toss: "토스쇼핑" };
+  const ONLINE = ["coupang", "naver", "toss"];
   const KIND = { ea: { label: "개당", base: 1, unit: "개" }, g: { label: "100g당", base: 100, unit: "g" }, ml: { label: "100mL당", base: 100, unit: "mL" } };
   const isNum = v => typeof v === "number" && isFinite(v);
   const n = v => (v === "" || v === null || v === undefined) ? null : (isFinite(+v) ? +v : null);
@@ -52,7 +53,7 @@
     };
     const sellers = [];
     const offers = (e && e.offers) || {};
-    for (const k of ["coupang", "naver"]) {
+    for (const k of ONLINE) {
       const o = offers[k];
       if (!o || n(o.price) === null) continue;
       const price = n(o.price), ship = n(o.ship), shipKnown = ship !== null;
@@ -205,8 +206,8 @@
 .gcond{grid-column:1/-1;font-size:12px;color:var(--ink,#111)}.gcond em{font-style:normal;color:var(--mute,#666)}
 .gmemo{font-size:13px;color:var(--mute,#666);margin:6px 0 0}
 .gbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gbtn{font-weight:700;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;color:#fff}
-.gbtn.coupang{background:#16110f}.gbtn.naver{background:#03a94d}
+.gbtn.coupang{background:#16110f}.gbtn.naver{background:#03a94d}.gbtn.toss{background:#0064ff}
 .gaff{font-size:12px;color:var(--mute,#666);margin:6px 0 0}`;
 
-  G.GC = { compute, html, CSS, keyOf, amount, unitPrice, packLabel, won, KIND, SELLER };
+  G.GC = { compute, html, CSS, keyOf, amount, unitPrice, packLabel, won, KIND, SELLER, ONLINE };
 })(typeof window !== "undefined" ? window : globalThis);

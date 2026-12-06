@@ -6,8 +6,8 @@
 - 호스팅: GitHub Pages (이 저장소 main 루트) + 도메인 gollagolla.kr (Cafe24 DNS: A 185.199.108.153, www CNAME zzz7150.github.io). `git push` = 배포.
 - `index.html` 메인. `deals.json`을 같은 출처에서 불러와 렌더. TOP20은 빌드 때 미리 그려둠(SEO).
 - `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `about/`·`privacy/`·`contact/`(애드센스용 안내, 문의는 인스타 DM 위주+이메일), `404.html`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
-- `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력(보류 중).
-- `compare.js` / `compare.json` 가격비교 1차 구현. **보류 중**(사용자: 방문자 많아지면 다시 검토. 11-30 쿠팡 API 가격 자동비교·같은상품 매칭 확대도 같이 보류). compare.json은 비어 있음.
+- `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력.
+- `compare.js` / `compare.json` 가격비교(12-06 재개): 인기 1~20위만, 카드의 "쿠팡·네이버·토스 가격 비교" 버튼 → 비교 창(코스트코·쿠팡·네이버 쇼핑커넥트·토스쇼핑). 입력은 admin "어사이드로 상위 20개 한꺼번에"(작업 지시 복사→어사이드 결과 JSON 붙여넣기→저장, 저장엔 GitHub 토큰 필요=사용자 직접 입력, 없으면 결과를 Claude에게 주면 커밋). 쿠팡 url 비우면 deals.json cp(파트너스) 사용. 온라인 가격 72시간 지나면 자동으로 비교 보류.
 - 검색 등록: 구글 서치콘솔·네이버 서치어드바이저 소유확인(index.html head 메타태그, 지우지 말 것)+사이트맵 제출 완료(11-29).
 - 방문자 통계: GoatCounter (`gollagolla.goatcounter.com`, 메일 인증·방문자 수 공개 설정 완료). 쿠팡/네이버 버튼 클릭은 이벤트 `click/coupang`, `click/coupang/<상품코드>`.
 
@@ -41,4 +41,4 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 
 ## 남은 일
 - [대기] 인스타 자동 게시(공식 API): 프로페셔널 전환 완료. Meta 개발자 등록이 "새 기기" 보안 제한으로 막힘(11-30) → 풀리면 앱 만들기→토큰을 GitHub 저장소 Secrets에 사용자가 직접 등록→JPG 출력·insta.yml에 게시 단계 추가·60일 토큰 갱신.
-- [나중] 애드센스, 가격비교 재개(그때 GitHub fine-grained 토큰 필요), 유튜브 영상픽(영상 생기면 노출), 상품별 개별 페이지(방문자 늘면. 전부 말고 인기 상위 50개만, 행사 끝나도 페이지 유지·할인 이력 페이지로)
+- [나중] 애드센스, 유튜브 영상픽(영상 생기면 노출), 상품별 개별 페이지(방문자 늘면. 전부 말고 인기 상위 50개만, 행사 끝나도 페이지 유지·할인 이력 페이지로)

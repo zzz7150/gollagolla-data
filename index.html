@@ -91,6 +91,8 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 .sigs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sigs span{font-size:13px;padding:2px 8px;border-radius:4px;background:var(--bg);color:var(--mute)}.sigs .best{background:var(--yel);color:#16110f;font-weight:700}.sigs .tg{background:light-dark(#fdecea,#3a1d1a);color:var(--red);font-weight:700}
 /* 구매 버튼 */
 .buy{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cmpb{font:inherit;font-weight:900;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
+#cmpDlg{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border:0;border-radius:16px;padding:20px 16px 16px;background:var(--paper,#fff);color:var(--ink,#111)}#cmpDlg::backdrop{background:rgba(0,0,0,.55)}#cmpDlg h3{margin:0 40px 4px 0;font-size:18px;line-height:1.35}#cmpDlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:20px;background:var(--bg,#eee);color:inherit;font-size:20px;cursor:pointer}#cmpDlg .sub{margin:0;color:var(--mute,#666);font-size:14px}
 .buy a{font-weight:700;font-size:15px;text-decoration:none;padding:0 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .buy .cp{background:var(--ink);color:var(--paper)}
 .hb .buy{justify-content:center}
@@ -307,7 +309,7 @@ function renderPicks(L){
 }
 const code=x=>x.id?`<span class="code">상품코드 ${esc(x.id)}</span>`:"";
 const qname=n=>n.replace(/\s\d.*$/,"").replace(/[()#*]/g," ").replace(/\s+/g," ").trim()||n;
-const buy=x=>{const q=encodeURIComponent(qname(x.n));const cp=x.cp||`https://www.coupang.com/np/search?q=${q}`;const same=/AFFSDP/.test(x.cp||"");return `<div class="buy"><a class="cp" href="${esc(cp)}" target="_blank" rel="noopener sponsored">${same?"쿠팡 같은 상품 보기":"쿠팡에서 검색"}</a></div>`};
+const buy=x=>{const q=encodeURIComponent(qname(x.n));const cp=x.cp||`https://www.coupang.com/np/search?q=${q}`;const same=/AFFSDP/.test(x.cp||"");return `<div class="buy">${cmpOf(x)?`<button type="button" class="cmpb" data-k="${esc(GC.keyOf(x))}">쿠팡·네이버·토스 가격 비교</button>`:""}<a class="cp" href="${esc(cp)}" target="_blank" rel="noopener sponsored">${same?"쿠팡 같은 상품 보기":"쿠팡에서 검색"}</a></div>`};
 const DEPT={12:"과자·간식",13:"가공식품",14:"생활·음료",16:"주류",17:"냉장식품",18:"냉동식품",19:"치즈·델리",20:"뷰티·위생",23:"생활·공구",24:"가전·디지털",25:"자동차용품",26:"스포츠·레저",27:"원예·시즌",28:"크리스마스·시즌",31:"의류·잡화",35:"의류·잡화",39:"의류·잡화",32:"주방용품",33:"주방가전·커피",34:"침구",38:"가구·인테리어",44:"가구·인테리어",61:"정육",62:"베이커리",63:"델리·간편식",64:"수산·건어물",65:"과일·채소",93:"건강식품"};
 let BASE=[], META={};
 const TAGS=["전체","가격 비교","새로 들어옴","마감임박","겨울","연말","블프","인기","추천","매장","온라인"];
@@ -360,7 +362,7 @@ function renderGrid(){
   L.sort(f);
   $("count").textContent=`${L.length}개 상품`; const all=L.length; L=L.slice(0,shown);
   $("more").hidden=shown>=all; $("more").textContent=`더 보기 (${all-L.length}개 남음)`;
-  $("grid").innerHTML=L.length?L.map(x=>{const d=days(x.e);const cm=cmpRes(x);if(cm&&cm.has)return cmpCard(x,cm);return `<article class="card">${x.pc?`<span class="pct">-${x.pc}%</span>`:""}
+  $("grid").innerHTML=L.length?L.map(x=>{const d=days(x.e);const cm=cmpRes(x);return `<article class="card">${x.pc?`<span class="pct">-${x.pc}%</span>`:""}
     <div class="head">${thumb(x)}<div><span class="cat">${esc(x.c)}${x.crk&&x.crk<=10?` · <b class="rk">${esc(x.c.split("/")[0])} 인기 ${x.crk}위</b>`:""}</span><div class="nm" style="padding-right:0">${NEWB(x)}${esc(x.n)}</div>${code(x)}</div></div>
     <div class="was">${x.o>x.p?`<s>${won(x.o)}</s>${won(x.am)} 할인`:"온라인 스낵딜 특가"}</div>
     <div class="seller">코스트코 매장가</div><div class="price">${won(x.p)}</div>
@@ -369,8 +371,8 @@ function renderGrid(){
 }
 /* 가격 비교: compare.json (관리자 페이지에서 저장). 없으면 기존 카드 그대로 */
 let CMP={settings:{staleHours:72},items:{}};
-const cmpOf=x=>{if(!window.GC)return null;const e=CMP.items[GC.keyOf(x)];return e&&e.offers&&Object.values(e.offers).some(o=>o&&o.price!==null&&o.price!==""&&o.price!==undefined)?e:null};
-const cmpRes=x=>{const e=cmpOf(x);if(!e)return null;return GC.compute(x,e,{now:new Date(),daysLeft:x.e?days(x.e):null,staleHours:CMP.settings&&CMP.settings.staleHours})};
+const cmpOf=x=>{if(!window.GC||!x.rk||x.rk>20)return null;const e=CMP.items[GC.keyOf(x)];return e&&e.offers&&Object.values(e.offers).some(o=>o&&o.price!==null&&o.price!==""&&o.price!==undefined)?e:null};
+const cmpRes=x=>{let e=cmpOf(x);if(!e)return null;const c=e.offers.coupang;if(c&&!c.url&&x.cp)e={...e,offers:{...e.offers,coupang:{...c,url:x.cp,aff:true}}};return GC.compute(x,e,{now:new Date(),daysLeft:x.e?days(x.e):null,staleHours:CMP.settings&&CMP.settings.staleHours})};
 function cmpCard(x,r){const hasCp=r.sellers.some(s=>s.key==="coupang"&&s.url);
   return `<article class="card cmp">${x.pc?`<span class="pct">-${x.pc}%</span>`:""}
     <div class="head"><div><span class="cat">${esc(x.c)}${x.rk?` · <b class="rk">인기 ${x.rk}위</b>`:""}</span><div class="nm" style="padding-right:0">${NEWB(x)}${esc(x.n)}</div>${code(x)}</div></div>
@@ -414,7 +416,14 @@ Promise.all([getDeals(),getCmp()]).then(([j])=>{META=j.meta;BASE=DATA=j.items;
   const f=x=>`${x.getMonth()+1}.${x.getDate()}`;MON=mon;
   $("weekLabel").textContent=`${META.week||"이번주"} · ${f(mon)}(월) ~ ${f(sun)}(일)`;all()})
 .catch(()=>{$("grid").innerHTML='<div class="empty">할인 리스트를 불러오지 못했어요. 새로고침 해주세요.</div>'});
+/* 상위 20개 가격 비교 창 */document.addEventListener("click",e=>{const b=e.target.closest(".cmpb"),d=document.getElementById("cmpDlg");
+  if(b){const x=DATA.find(y=>GC.keyOf(y)===b.dataset.k);const r=x&&cmpRes(x);if(!r||!r.has)return;
+    const body=document.getElementById("cmpBody");body.dataset.id=x.id||"";
+    body.innerHTML=`<h3>${esc(x.n)}</h3><p class="sub">인기 ${x.rk}위 · 코스트코 매장 할인 ${md(x.s)}~${md(x.e)}${x.id?` · 상품코드 ${esc(x.id)}`:""}</p>${GC.html(r,{now:new Date(),period:`${md(x.s)}~${md(x.e)}`})}<p class="sub" style="margin-top:8px;font-size:12px">온라인 가격은 확인 시각 기준이라 지금은 다를 수 있어요.</p>`;
+    d.showModal?d.showModal():d.setAttribute("open","");try{window.goatcounter&&goatcounter.count({path:"click/compare/"+(x.id||""),event:true})}catch(_){}return}
+  if(e.target.closest("#cmpDlg .x")||e.target===d)d.close?d.close():d.removeAttribute("open")});
 }
 </script>
+<dialog id="cmpDlg" aria-label="가격 비교"><button type="button" class="x" aria-label="닫기">×</button><article id="cmpBody"></article></dialog>
 </body>
 </html>

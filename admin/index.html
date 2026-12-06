@@ -50,12 +50,21 @@ fieldset{border:2px solid var(--line);border-radius:10px;padding:8px 12px 12px;m
     <p class="hint" id="statMsg"></p>
   </section>
   <section class="box" style="grid-column:1/-1">
-    <h2>가격 비교 · 저장 연결 <span class="hint">(나중에 쓸 기능)</span></h2>
+    <h2>가격 비교 · 저장 연결</h2>
     <p class="hint">저장하면 깃허브의 compare.json이 바뀌고 1~2분 뒤 사이트에 반영돼요. 깃허브에서 만든 <b>저장용 토큰</b>을 이 기기에만 보관해요(다른 사람에게 보내지 마세요).</p>
     <div class="row"><input id="tok" type="password" placeholder="깃허브 토큰 (github_pat_...)" style="flex:1 1 280px" autocomplete="off">
       <button id="tokSave">이 기기에 저장</button><button class="ghost" id="tokDel">토큰 지우기</button></div>
     <div class="row"><label style="margin:0">온라인 가격 유효 시간(시간)</label><input id="stale" type="number" min="1" style="width:110px"><span class="hint">이 시간이 지나면 ‘가격 재확인 필요’로 바뀌고 비교에서 빠져요</span></div>
     <div id="msg"></div>
+  </section>
+
+  <section class="box" style="grid-column:1/-1">
+    <h2>어사이드로 상위 20개 한꺼번에</h2>
+    <p class="hint">① 작업 지시를 복사해서 어사이드에 붙여넣기 → ② 어사이드가 준 결과(JSON)를 아래에 붙여넣기 → ③ 확인 → ④ 저장. 사이트에는 인기 1~20위에만 ‘가격 비교’ 버튼이 떠요. 쿠팡 링크를 비워두면 기존 파트너스 링크를 써요.</p>
+    <div class="row"><button class="red" id="asideCopy">① 어사이드 작업 지시 복사</button></div>
+    <textarea id="asideIn" placeholder="② 어사이드 결과를 여기에 붙여넣기" style="min-height:140px"></textarea>
+    <div class="row"><button class="ghost" id="asideCheck">③ 확인</button><button class="red" id="asideSave" disabled>④ 한꺼번에 저장</button></div>
+    <div id="asideOut" class="hint"></div>
   </section>
 
   <section class="box">
@@ -135,7 +144,7 @@ function render(){
   $("list").innerHTML=L.slice(0,150).map(x=>`<div class="li ${cur&&key(cur)===key(x)?"on":""}" data-k="${esc(key(x))}"><span>${esc(x.n)}<br><small>${x.id?"상품코드 "+esc(x.id)+" · ":""}${won(x.p)} · ~${md(x.e)}${x.rk?` · 인기 ${x.rk}위`:""}</small></span>${status(x)}</div>`).join("")||'<p class="hint">없어요</p>';
   $("hooks").value=DEALS.filter(hasCmp).map(x=>{const e=CMP.items[key(x)];return e.hook?`${x.n}: ${e.hook}`:null}).filter(Boolean).join("\n");
 }
-const OFF=[["coupang","쿠팡"],["naver","네이버 (쇼핑 커넥트)"]];
+const OFF=[["coupang","쿠팡"],["naver","네이버 (쇼핑 커넥트)"],["toss","토스쇼핑 (공유 링크)"]];
 $("offers").innerHTML=OFF.map(([k,n])=>`<fieldset><legend>${n} <span class="hint">(선택 입력)</span></legend>
   <div class="g2"><div><label>상품가(원)</label><input name="${k}_price" type="number" min="0"></div>
     <div><label>배송비</label><div class="g2"><select name="${k}_shipMode"><option value="unk">미확인</option><option value="free">무료배송(0원)</option><option value="num">금액 입력</option></select><input name="${k}_ship" type="number" min="0" placeholder="원"></div></div></div>
@@ -144,7 +153,7 @@ $("offers").innerHTML=OFF.map(([k,n])=>`<fieldset><legend>${n} <span class="hint
   <label>상품 일치 여부</label><select name="${k}_match"><option value="same">동일 제품·동일 구성</option><option value="qty">동일 제품·수량만 다름</option><option value="unknown">비교 조건 미확인</option></select>
   <div class="g2"><div><label>가격 확인 시각</label><input name="${k}_checked" type="datetime-local"></div><div><label>&nbsp;</label><button type="button" class="ghost" data-now="${k}">지금 시각으로</button></div></div>
   <label>구매 URL</label><input name="${k}_url" type="url" placeholder="https://">
-  <label>링크 구분</label><select name="${k}_aff"><option value="1">제휴 링크 (파트너스·쇼핑 커넥트)</option><option value="0">일반 링크</option></select>
+  <label>링크 구분</label><select name="${k}_aff"><option value="1">제휴 링크 (파트너스·쇼핑 커넥트·토스 공유)</option><option value="0">일반 링크</option></select>
   <div class="g2"><div><label>조건부 가격(원, 선택)</label><input name="${k}_condPrice" type="number" min="0"></div><div><label>조건 (회원가·카드·쿠폰)</label><input name="${k}_cond"></div></div>
   <label class="chk"><input type="checkbox" name="${k}_multiOk"> 여러 묶음을 실제로 살 수 있고 합산 배송비를 확인했어요</label>
   <label>매장 수량만큼 살 때 합산 배송비(원)</label><input name="${k}_multiShip" type="number" min="0">
@@ -179,7 +188,7 @@ function preview(){
   if(!cur){return}const e=collect();
   const r=GC.compute(cur,e,{now:new Date(),daysLeft:daysLeft(cur),staleHours:num($("stale").value)||72});
   $("prev").innerHTML=r.has?`<div class="card"><div class="nm">${esc(cur.n)}</div>${GC.html(r,{now:new Date(),period:`${md(cur.s)}~${md(cur.e)}`})}</div>`
-    :'<p class="hint">쿠팡이나 네이버 상품가를 하나 이상 넣으면 비교 카드가 생겨요. 없으면 사이트에는 기존 카드로 보여요.</p>';
+    :'<p class="hint">쿠팡·네이버·토스 상품가를 하나 이상 넣으면 비교 카드가 생겨요. 없으면 사이트에는 기존 카드로 보여요.</p>';
 }
 async function save(next){
   if(!tok()){msg("토큰이 없어서 저장할 수 없어요. ‘compare.json 복사’로 내용을 복사할 수 있어요.");return false}
@@ -204,7 +213,7 @@ $("onlyCmp").addEventListener("click",()=>{onlyCmp=!onlyCmp;$("onlyCmp").textCon
 $("f").addEventListener("input",preview);$("f").addEventListener("change",preview);$("stale").addEventListener("input",preview);
 $("f").addEventListener("click",ev=>{const b=ev.target.closest("[data-now]");if(!b)return;F()[b.dataset.now+"_checked"].value=localDT(new Date().toISOString());preview()});
 $("f").addEventListener("submit",async ev=>{ev.preventDefault();if(!cur)return;CMP.items=CMP.items||{};const e=collect();
-  if(!Object.keys(e.offers).length&&!e.hook&&!e.memo){msg("쿠팡·네이버 가격이나 추천 문구 중 하나는 넣어주세요");return}
+  if(!Object.keys(e.offers).length&&!e.hook&&!e.memo){msg("쿠팡·네이버·토스 가격이나 추천 문구 중 하나는 넣어주세요");return}
   CMP.items[key(cur)]=e;await save()});
 $("del").addEventListener("click",async()=>{if(!cur||!CMP.items[key(cur)])return;delete CMP.items[key(cur)];await save();fill(cur)});
 $("tokSave").addEventListener("click",async()=>{const t=$("tok").value.trim();if(!t)return;store.set("gc_token",t);$("tok").value="";msg("이 기기에 저장했어요");await loadCmp();render()});
@@ -213,6 +222,60 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);msg("복사했�
 $("copyHook").addEventListener("click",()=>copy(v("hook")));
 $("copyHooks").addEventListener("click",()=>copy($("hooks").value));
 $("dl").addEventListener("click",()=>{if(cur){const e=collect();if(Object.keys(e.offers).length)CMP.items[key(cur)]=e}copy(JSON.stringify(CMP,null,1))});
+
+/* 어사이드 일괄 입력: 인기 1~20위 */
+const TOP=()=>DEALS.filter(x=>x.rk&&x.rk<=20&&!x.chk).sort((a,b)=>a.rk-b.rk);
+$("asideCopy").addEventListener("click",()=>{
+  const L=TOP().map(x=>`- ${x.rk}위 | 상품코드 ${x.id} | ${x.n} | 코스트코 매장 할인가 ${won(x.p)} (${md(x.s)}~${md(x.e)})`).join("\n");
+  copy(`아래 코스트코 상품 ${TOP().length}개를 쿠팡, 네이버쇼핑, 토스쇼핑에서 찾아서 가격을 확인해줘.
+
+규칙
+1. 브랜드·제품명·용량·구성이 같은 상품만 골라. 비슷한 다른 상품이면 그 판매처는 빼고, 추측해서 채우지 마.
+2. 용량은 같은데 묶음 개수만 다르면 match를 "qty"로, 완전히 같으면 "same"으로 적어.
+3. price는 누구나 살 수 있는 판매가(쿠폰·카드할인·멤버십 전용가 말고). 그런 조건부 가격은 cond(설명)와 condPrice에 따로 적어.
+4. ship은 배송비(무료면 0, 모르면 null).
+5. qty는 판매 묶음 개수, per는 1개당 용량(g이나 mL, 개수 상품이면 null), kind는 "ea"·"g"·"ml" 중 하나.
+6. url: 쿠팡은 빈 칸("")으로 둬. 네이버는 쇼핑 커넥트로 만든 내 링크, 토스는 토스쇼핑 공유 링크. 제휴 링크를 못 만들면 상품 주소를 그대로 적어.
+7. checkedAt은 확인한 시각(예: 2026-12-06T10:30).
+8. 결과는 설명 없이 아래 모양의 JSON 배열 하나로만 줘. 못 찾은 판매처는 아예 빼.
+
+[{"id":"상품코드","store":{"qty":1,"per":null,"kind":"ea"},"checkedAt":"2026-12-06T10:30",
+  "coupang":{"price":0,"ship":0,"qty":1,"per":null,"kind":"ea","match":"same","url":""},
+  "naver":{"price":0,"ship":0,"qty":1,"per":null,"kind":"ea","match":"same","url":"","cond":"","condPrice":null},
+  "toss":{"price":0,"ship":0,"qty":1,"per":null,"kind":"ea","match":"same","url":""}}]
+(store는 코스트코 매장 상품의 구성: 묶음 개수·1개당 용량)
+
+상품 목록
+${L}`)});
+let ASIDE=null;
+const toISO=t=>{if(!t)return new Date().toISOString();const d=/[zZ]|[+-]\d\d:?\d\d$/.test(t)?new Date(t):new Date(t.length<=16?t+":00+09:00":t+"+09:00");return isNaN(d)?new Date().toISOString():d.toISOString()};
+$("asideCheck").addEventListener("click",()=>{
+  ASIDE=null;$("asideSave").disabled=true;const raw=$("asideIn").value;const a=raw.indexOf("["),b=raw.lastIndexOf("]");
+  let arr;try{arr=JSON.parse(raw.slice(a,b+1))}catch(e){$("asideOut").textContent="JSON을 못 읽었어요. 어사이드 결과에서 [ 로 시작하는 부분을 통째로 붙여넣어 주세요.";return}
+  const top=new Map(TOP().map(x=>[String(x.id),x])),items={},lines=[],warn=[];
+  for(const r of arr){const x=top.get(String(r&&r.id||""));if(!x){warn.push(`상위 20위가 아니거나 없는 상품코드: ${esc(r&&r.id)}`);continue}
+    const old=CMP.items[key(x)]||{},st=r.store||{},kind=["ea","g","ml"].includes(st.kind)?st.kind:"ea",offers={};
+    for(const [k] of OFF){const o=r[k];if(!o||num(o.price)===null||num(o.price)<=0)continue;
+      offers[k]={price:num(o.price),ship:o.ship===null||o.ship===undefined||o.ship===""?null:num(o.ship),qty:num(o.qty),per:num(o.per),kind:["ea","g","ml"].includes(o.kind)?o.kind:kind,
+        match:["same","qty","unknown"].includes(o.match)?o.match:"unknown",checkedAt:toISO(o.checkedAt||r.checkedAt),url:String(o.url||"").trim(),aff:k!=="coupang"?!!String(o.url||"").trim():true,
+        condPrice:num(o.condPrice),cond:String(o.cond||"").trim(),multiOk:false,multiShip:null}}
+    if(!Object.keys(offers).length){warn.push(`${esc(x.n)}: 찾은 판매처 없음`);continue}
+    items[key(x)]={...old,store:{qty:num(st.qty),per:num(st.per),kind,branch:(old.store||{}).branch||""},offers,updatedAt:new Date().toISOString(),name:x.n};
+    const r2=GC.compute(x,items[key(x)],{now:new Date(),daysLeft:daysLeft(x),staleHours:CMP.settings.staleHours||72});
+    lines.push(`<li>${x.rk}위 ${esc(x.n)} — ${Object.keys(offers).map(k=>GC.SELLER[k]+" "+won(offers[k].price)).join(" · ")}<br><small>${esc(r2.verdict||r2.hold||"")}</small></li>`)}
+  ASIDE=items;$("asideSave").disabled=!lines.length;
+  $("asideOut").innerHTML=`<b>${lines.length}개 상품 읽음</b><ul>${lines.join("")}</ul>${warn.length?`<p>확인 필요:<br>${warn.join("<br>")}</p>`:""}`});
+$("asideSave").addEventListener("click",async()=>{
+  if(!ASIDE)return;if(!tok()){$("asideOut").insertAdjacentHTML("beforeend","<p><b>토큰이 없어서 저장 못 했어요.</b> 위 ‘저장 연결’에 토큰을 넣거나, 결과를 Claude에게 보내주세요.</p>");return}
+  $("asideSave").disabled=true;msg("저장 중…");
+  try{const g=await fetch(API+"?ref=main",{headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},cache:"no-cache"});
+    let remote=CMP;if(g.ok){const j=await g.json();SHA=j.sha;remote=JSON.parse(b64d(j.content))}
+    CMP={...remote,settings:{...(remote.settings||{}),staleHours:num($("stale").value)||72},items:{...(remote.items||{}),...ASIDE}};
+    const r=await fetch(API,{method:"PUT",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json","Content-Type":"application/json"},
+      body:JSON.stringify({message:`가격 비교 일괄 입력(어사이드) ${Object.keys(ASIDE).length}개`,content:b64e(JSON.stringify(CMP,null,1)),sha:SHA||undefined,branch:"main"})});
+    if(!r.ok){msg("저장 실패 ("+r.status+"). 토큰 권한(Contents 읽기·쓰기)을 확인해 주세요.");$("asideSave").disabled=false;return}
+    SHA=(await r.json()).content.sha;msg(`${Object.keys(ASIDE).length}개 저장했어요. 1~2분 뒤 사이트에 반영돼요.`);ASIDE=null;render()}
+  catch(e){msg("저장 중 오류가 났어요. 인터넷 연결을 확인해 주세요.");$("asideSave").disabled=false}});
 load();
 
 /* 방문자: GoatCounter 공개 카운터(설정에서 'visitor counts' 허용 필요). 이벤트 click/coupang 합계 포함 */
