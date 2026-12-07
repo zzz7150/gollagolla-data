@@ -6,7 +6,7 @@
 - 호스팅: GitHub Pages (이 저장소 main 루트) + 도메인 gollagolla.kr (Cafe24 DNS: A 185.199.108.153, www CNAME zzz7150.github.io). `git push` = 배포.
 - `index.html` 메인. `deals.json`을 같은 출처에서 불러와 렌더. TOP20은 빌드 때 미리 그려둠(SEO).
 - `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `about/`·`privacy/`·`contact/`(애드센스용 안내, 문의는 인스타 DM 위주+이메일), `404.html`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
-- 매장 탭(메인·코스트코 페이지·이케아 페이지 맨 위): 코스트코 / 이마트(준비 중) / 이케아. 메인 탭은 index.html에 직접, 나머지는 gen_pages.py `stores()`.
+- 매장 탭(메인·코스트코 페이지·이케아 페이지 맨 위): 코스트코 / 이케아(이마트 탭은 12-07 뺌). 메인 탭은 index.html에 직접, 나머지는 gen_pages.py `stores()`.
 - 이케아 `/ikea/`: `tools/ikea.py`가 이케아 검색 주소(sik.search.blue.cdtapps.com)에서 기간 한정 할인+가격 인하 상품을 받아 `ikea.json` → gen_pages.py가 `/ikea/` 생성(앞 40개 미리 그림, 필터·검색·더보기는 화면에서). GitHub Actions `ikea.yml`이 매일 05:43 KST 자동 갱신. 상품 사진은 안 씀(링크만), 이케아 링크는 제휴 아님.
 - 이마트: 전단이 앱 내부 API(api-eapp.emart.com)로만 나옴 → 보류(12-07). 클라우드 환경 허용 주소: api-gateway.coupang.com, www.ikea.com, eapp.emart.com, eappfront.emart.com, sik.search.blue.cdtapps.com.
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력.

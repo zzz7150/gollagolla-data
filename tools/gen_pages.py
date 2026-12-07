@@ -93,8 +93,8 @@ ol{list-style:none;margin:0;padding:0}.it{display:grid;grid-template-columns:36p
 footer{color:var(--mute);font-size:14px;text-align:center;padding:20px}
 @media(max-width:600px){.it{grid-template-columns:32px minmax(0,1fr)}.pr{grid-column:2;text-align:left;white-space:normal;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.pr .sl{width:100%}.pr b{display:inline}.pr .cp{margin-top:4px}}"""
 
-# 매장 탭: 메인·코스트코 페이지·이케아 페이지 맨 위 (이마트는 준비 중)
-STORES = [("", "코스트코"), ("emart/", "이마트"), ("ikea/", "이케아")]
+# 매장 탭: 메인·코스트코 페이지·이케아 페이지 맨 위
+STORES = [("", "코스트코"), ("ikea/", "이케아")]  # 이마트는 보류(12-07)
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
         f'<span class="st off" title="준비 중">{t}<small>준비 중</small></span>' if p == "emart/" else
