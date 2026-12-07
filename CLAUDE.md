@@ -6,7 +6,7 @@
 - 호스팅: GitHub Pages (이 저장소 main 루트) + 도메인 gollagolla.kr (Cafe24 DNS: A 185.199.108.153, www CNAME zzz7150.github.io). `git push` = 배포.
 - `index.html` 메인. `deals.json`을 같은 출처에서 불러와 렌더. TOP20은 빌드 때 미리 그려둠(SEO).
 - `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `about/`·`privacy/`·`contact/`(애드센스용 안내, 문의는 인스타 DM 위주+이메일), `404.html`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
-- 매장 탭(메인·코스트코 페이지·이케아 페이지 맨 위): 코스트코 / 이마트(emart.json에 행사 중 상품 있을 때만) / 이케아. 메인 탭은 index.html에 직접, 나머지는 gen_pages.py `stores()`.
+- 매장 탭(메인·코스트코 페이지·이케아 페이지 맨 위): 코스트코 / 이마트(emart.json에 행사 중 상품 있을 때만) / 이케아 / ▶ 영상(유튜브 @golla_golla 채널 링크, 새 창, 클릭 이벤트 `click/youtube` — 12-07 메인 영상 칸 대신 이걸로). 메인 탭은 index.html에 직접, 나머지는 gen_pages.py `stores()`.
 - 이케아 `/ikea/`: `tools/ikea.py`가 이케아 검색 주소(sik.search.blue.cdtapps.com)에서 기간 한정 할인+가격 인하 상품을 받아 `ikea.json`(추천순 sc: 주방·욕실·세탁 등 생활용품·소모품·싼 물건 위, 큰 가구 아래 — 12-07 사용자 요청. 이케아 식품은 할인 목록에 없음) → gen_pages.py가 `/ikea/` 생성(앞 40개 미리 그림, 필터·검색·더보기는 화면에서). GitHub Actions `ikea.yml`이 매일 05:43 KST 자동 갱신. 상품 사진은 안 씀(링크만), 이케아 링크는 제휴 아님.
 - 이마트 `/emart/`: Aside 세션이 이마트 앱 전단 웹화면(eapp.emart.com/webapp/product/flyer)을 읽어 admin '이마트 전단 저장'으로 `emart.json` 저장 → Actions `ikea.yml`(emart.json push 시에도 실행)이 gen_pages로 `/emart/`·탭 생성. 행사 중 상품이 없으면 이마트 탭 자동으로 숨김. 이마트 순위(추천순 sc, gen_pages): 코스트코와 같은 기준(`tools/scoring.py` 공용 — 소모품 +8·주류 -8·지난 전단에도 있던 상품 -18/새 상품 +8) + 싼 가격·할인율. 지난 전단 비교용으로 `data/emart/<시작일>.json`에 쌓고, 화면은 점수 붙은 `emart/data.json`을 읽음. Aside 작업 지시문: `tools/aside_emart.md`. SSG 이마트몰은 자동 접속 차단(403, 우회 금지). 클라우드 환경 허용 주소: api-gateway.coupang.com, www.ikea.com, sik.search.blue.cdtapps.com (+ 안 쓰는 eapp.emart.com, eappfront.emart.com, emart.ssg.com).
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력.

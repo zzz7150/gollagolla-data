@@ -116,9 +116,10 @@ for x in em:
 STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [("ikea/", "이케아")]  # 이마트는 emart.json(Aside 수집)에 행사 중 상품 있을 때만
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
-        f'<a class="st{" on" if p == active else ""}" href="/{p}"{" aria-current=page" if p == active else ""}>{t}</a>' for p, t in STORES) + "</nav>"
+        f'<a class="st{" on" if p == active else ""}" href="/{p}"{" aria-current=page" if p == active else ""}>{t}</a>' for p, t in STORES) + \
+        '<a class="st yt" href="https://www.youtube.com/@golla_golla" target="_blank" rel="noopener" onclick="try{goatcounter.count({path:\'click/youtube\',event:true})}catch(_){}">▶ 영상</a></nav>'  # 유튜브 채널(12-07 사용자 요청: 탭 옆 버튼)
 CSS += "@media(max-width:600px){.cp,.st,.nav a,.more,.cta{font-size:19px!important;font-weight:800;min-height:52px}.cp{padding:0 18px}.nav a{padding:10px 16px}.mt,.tg,.sl,.lead,.pr s,.ctl select,.ctl input{font-size:17px!important}}"  # 폰에서 글씨·버튼 크게(12-07)
-CSS += ".stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:12px;font-weight:700}"
+CSS += ".stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:12px;font-weight:700}.st.yt{border-color:#ff0033;color:#ff0033}@media(max-width:600px){.stores{gap:6px;overflow:visible}.stores .st{flex:1 1 0;justify-content:center;padding:0 4px!important;font-size:17px!important;white-space:nowrap}}"
 
 PAGES = []  # (path, title)
 def page(path, title, desc, h1, lead, rows, extra_nav=True):
