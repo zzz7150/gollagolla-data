@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>화면 확인 | 골라골라</title>
+<style>body{margin:0;padding:16px;font:400 17px/1.5 system-ui,sans-serif;background:#fff;color:#111}h1{font-size:24px;margin:0 0 12px}table{border-collapse:collapse;width:100%}td{border:1px solid #ccc;padding:8px;font-size:17px;vertical-align:top}td:first-child{font-weight:700;width:42%}.box{display:inline-flex;align-items:center;height:52px;padding:0 16px;border:2px solid #111;border-radius:26px;font-size:19px;font-weight:800;margin:12px 0}#probe{position:absolute;visibility:hidden;font-size:100px;line-height:1;white-space:nowrap}</style></head><body>
+<h1>화면 확인용 페이지</h1>
+<p>이 화면을 캡처해서 보내주세요.</p>
+<div class="box">글씨 19px · 버튼 52px</div>
+<table id="t"></table>
+<span id="probe">가나다라마</span>
+<script>
+var p=document.getElementById("probe"),r=p.getBoundingClientRect(),cs=getComputedStyle(p);
+var rows=[["화면 가로(CSS px)",innerWidth+" × "+innerHeight],["기기 배율(DPR)",devicePixelRatio],["100px 글씨 계산값",cs.fontSize],["100px 글씨 실제 높이",r.height.toFixed(1)+"px"],
+["글씨 배율 추정",(r.height/100).toFixed(2)+" (1.00이 정상)"],["확대 배율(visualViewport)",window.visualViewport?visualViewport.scale.toFixed(2):"-"],["브라우저",navigator.userAgent]];
+document.getElementById("t").innerHTML=rows.map(function(x){return"<tr><td>"+x[0]+"</td><td>"+x[1]+"</td></tr>"}).join("");
+</script></body></html>
