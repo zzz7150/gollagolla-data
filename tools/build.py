@@ -113,9 +113,7 @@ else:
     _pk = {(y.get("id"), y.get("s")) for y in _prev.get("items", [])}; _pid = {y.get("id") for y in _prev.get("items", [])}
     NEW_IDS = {x["id"] for x in out if _pid and x["id"] not in _pid}
     CARRY_IDS = {x["id"] for x in out if (x["id"], x["s"]) in _pk}
-CONS = re.compile(r"화장지|휴지|키친타월|타월|물티슈|티슈|크리넥스|세제|유연제|다우니|락스|샴푸|린스|컨디셔너|바디워시|비누|치약|칫솔|가글|리스테린|기저귀|생리대|면도|마스크|랩|호일|지퍼백|위생백|봉투|수세미|건전지|핫팩|"
-                  r"생수|탄산수|우유|두유|요거트|계란|달걀|쌀|햇반|즉석밥|라면|컵라면|커피|캡슐|원두|믹스|차|햄|스팸|소시지|베이컨|참치|김|견과|아몬드|과자|칩|젤리|초콜릿|시리얼|빵|식빵|"
-                  r"고기|삼겹|목살|돈육|돼지|소고기|한우|갈비|닭|만두|교자|냉동|피자|치즈|버터|과일|사과|귤|딸기|바나나|단감|채소|양파|감자|고구마|주스|음료|소스|오일|기름|설탕|소금")
+from scoring import CONS
 pp = pr([min(1-x["p"]/max(x["o"],1), .5) for x in out]); pa = pr([x["o"]-x["p"] for x in out])
 gmax = math.log1p(max(G.values() or [1])); rmax = math.log1p(max([s.get("r",0) for s in SIG] or [1]))
 for x in out:

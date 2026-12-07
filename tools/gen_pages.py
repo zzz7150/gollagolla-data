@@ -97,6 +97,22 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:20px}
 EM_PATH = os.path.join(ROOT, "emart.json")
 EMD = json.load(open(EM_PATH, encoding="utf-8")) if os.path.exists(EM_PATH) else {"meta": {}, "items": []}
 em = [x for x in EMD.get("items", []) if not x.get("e") or to_d(x["e"]) >= TODAY]
+# 이마트 순위(코스트코와 같은 기준): 지난 전단에도 있던 상품은 뒤로, 새 상품·소모품 앞으로, 주류 뒤로. 전단은 data/emart/<시작일>.json에 쌓아 비교
+from scoring import CONS, LIQUOR, NEW_PT, CARRY_PT, CONS_PT, LIQUOR_PT
+_es = EMD.get("meta", {}).get("s", "")
+_hd = os.path.join(ROOT, "data", "emart"); os.makedirs(_hd, exist_ok=True)
+if _es and EMD.get("items"):
+    _hp = os.path.join(_hd, f"{_es}.json")
+    if not os.path.exists(_hp): json.dump(EMD, open(_hp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+_prevf = sorted(f for f in os.listdir(_hd) if f.endswith(".json") and f[:-5] < _es)
+_key = lambda n: re.sub(r"\s+|\(.*?\)", "", n)
+_prevn = {_key(y["n"]) for y in json.load(open(os.path.join(_hd, _prevf[-1]), encoding="utf-8")).get("items", [])} if _prevf else set()
+for x in em:
+    pc = (x["o"] - x["p"]) / x["o"] * 100 if x.get("o") else 0
+    s_new = (CARRY_PT if _key(x["n"]) in _prevn else NEW_PT) if _prevn else 0
+    s_cons = LIQUOR_PT if LIQUOR.search(x["n"]) else (CONS_PT if CONS.search(x["n"]) else 0)
+    s_price = 4 if x["p"] <= 10000 else 2 if x["p"] <= 30000 else -3 if x["p"] > 100000 else 0
+    x["sc"] = round(s_new + s_cons + s_price + min(pc, 50) / 5 + (2 if x.get("o") else 0), 1)
 STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [("ikea/", "이케아")]  # 이마트는 emart.json(Aside 수집)에 행사 중 상품 있을 때만
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
@@ -280,7 +296,7 @@ if em:
         return (f'<li class="it"><span class="no">{i}</span><div class="bd"><h3>{esc(x["n"])}</h3><p class="mt">{" · ".join(t for t in [esc(x.get("c","")), end] if t)}</p>'
                 f'{f"<p class=tgs><span class=tg>{esc(x[chr(99)+chr(111)+chr(110)+chr(100)])}</span></p>" if x.get("cond") else ""}</div>'
                 f'<div class="pr"><span class="sl">이마트 전단가</span>{f"<s>{won(x[chr(111)])}</s> " if x.get("o") else ""}<b>{won(x["p"])}</b>{f"<em>-{pc}%</em>" if pc else ""}</div></li>')
-    em.sort(key=lambda x: -((x["o"] - x["p"]) / x["o"] if x.get("o") else 0))
+    em.sort(key=lambda x: -x["sc"])
     per = f'{md(to_d(emm["s"]))}~{md(to_d(emm["e"]))}' if emm.get("s") and emm.get("e") else ""
     ecats = sorted({x.get("c", "") for x in em if x.get("c")}, key=lambda c: -sum(1 for x in em if x.get("c") == c))
     title = f"이번 주 이마트 전단 할인 {len(em)}개 ({per}) | 골라골라"
@@ -291,12 +307,12 @@ md=function(e){return e?(+e.slice(5,7))+"."+(+e.slice(8,10)):""},pc=function(x){
 function row(i,x){var m=[esc(x.c),x.e?md(x.e)+"까지":""].filter(Boolean).join(" · ");return '<li class="it"><span class="no">'+i+'</span><div class="bd"><h3>'+esc(x.n)+'</h3><p class="mt">'+m+'</p>'+(x.cond?'<p class="tgs"><span class="tg">'+esc(x.cond)+'</span></p>':'')+'</div><div class="pr"><span class="sl">이마트 전단가</span>'+(x.o?'<s>'+won(x.o)+'</s> ':'')+'<b>'+won(x.p)+'</b>'+(pc(x)?'<em>-'+pc(x)+'%</em>':'')+'</div></li>'}
 function draw(){var c=$("em_c").value,q=$("em_q").value.trim().toLowerCase(),so=$("em_s").value,today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 var L=D.filter(function(x){return(!x.e||x.e>=today)&&(!c||x.c===c)&&(!q||x.n.toLowerCase().indexOf(q)>=0)});
-var f={pc:function(a,b){return pc(b)-pc(a)},amt:function(a,b){return((b.o||b.p)-b.p)-((a.o||a.p)-a.p)},low:function(a,b){return a.p-b.p}}[so];L.sort(f);
+var f={sc:function(a,b){return(b.sc||0)-(a.sc||0)},pc:function(a,b){return pc(b)-pc(a)},amt:function(a,b){return((b.o||b.p)-b.p)-((a.o||a.p)-a.p)},low:function(a,b){return a.p-b.p}}[so];L.sort(f);
 $("em_n").textContent=L.length+"개";$("em_list").innerHTML=L.slice(0,shown).map(function(x,i){return row(i+1,x)}).join("")||'<li class="mt">조건에 맞는 상품이 없어요</li>';$("em_more").hidden=shown>=L.length}
 ["em_c","em_s","em_q"].forEach(function(i){$(i).addEventListener("input",function(){shown=60;draw()})});$("em_more").addEventListener("click",function(){shown+=60;draw()});
-fetch("/emart.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return r.json()}).then(function(j){D=j.items;var m=j.meta||{};if(m.s&&m.e)$("em_per").textContent=md(m.s)+"~"+md(m.e)+" 전단 · "+(m.updated||"")+" 확인";draw()}).catch(function(){})})();</script>"""
+fetch("/emart/data.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return r.json()}).then(function(j){D=j.items;var m=j.meta||{};if(m.s&&m.e)$("em_per").textContent=md(m.s)+"~"+md(m.e)+" 전단 · "+(m.updated||"")+" 확인";draw()}).catch(function(){})})();</script>"""
     ctl = (f'<div class="ctl"><select id="em_c"><option value="">카테고리 전체</option>{"".join(f"<option>{esc(c)}</option>" for c in ecats)}</select>'
-           '<select id="em_s"><option value="pc">할인율 높은 순</option><option value="amt">할인 금액 큰 순</option><option value="low">낮은 가격 순</option></select>'
+           '<select id="em_s"><option value="sc">추천순 (생활 소모품·새 행사 먼저)</option><option value="pc">할인율 높은 순</option><option value="amt">할인 금액 큰 순</option><option value="low">낮은 가격 순</option></select>'
            '<input id="em_q" type="search" placeholder="상품 이름 검색"><span class="mt" id="em_n"></span></div>')
     url = f"{SITE}/emart/"
     html_ = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -311,6 +327,7 @@ fetch("/emart.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return r.jso
 <a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
 <footer>{FOOT_LINKS}<br>골라골라는 이마트 공식 사이트가 아니에요</footer>{EM_JS}</body></html>"""
     os.makedirs(os.path.join(ROOT, "emart"), exist_ok=True)
+    json.dump({"meta": emm, "items": em}, open(os.path.join(ROOT, "emart", "data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(ROOT, "emart", "index.html"), "w", encoding="utf-8").write(html_)
     PAGES.append("emart/")
 
