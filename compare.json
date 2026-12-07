@@ -3,6 +3,183 @@
   "staleHours": 72
  },
  "items": {
+  "590011": {
+   "store": {
+    "qty": 6,
+    "per": 340,
+    "kind": "g",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 22300,
+     "ship": 0,
+     "qty": 6,
+     "per": 340,
+     "kind": "g",
+     "match": "same",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    },
+    "naver": {
+     "price": 41300,
+     "ship": null,
+     "qty": 9,
+     "per": 340,
+     "kind": "g",
+     "match": "qty",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "https://naver.me/xZKgmYyb",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-07T07:56:18.280Z",
+   "name": "스팸 클래식"
+  },
+  "633636": {
+   "store": {
+    "qty": 9,
+    "per": 150,
+    "kind": "g",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 12490,
+     "ship": 3000,
+     "qty": 9,
+     "per": 150,
+     "kind": "g",
+     "match": "same",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-07T07:56:18.281Z",
+   "name": "상하양송이스프"
+  },
+  "636994": {
+   "store": {
+    "qty": 24,
+    "per": 25,
+    "kind": "g",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 13370,
+     "ship": 0,
+     "qty": 24,
+     "per": 25,
+     "kind": "g",
+     "match": "same",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-07T07:56:18.281Z",
+   "name": "락토조이 젤리"
+  },
+  "663973": {
+   "store": {
+    "qty": 1,
+    "per": 400,
+    "kind": "g",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 11640,
+     "ship": 0,
+     "qty": 1,
+     "per": 400,
+     "kind": "g",
+     "match": "same",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-07T07:56:18.280Z",
+   "name": "갓 튀김 어포"
+  },
+  "720986": {
+   "store": {
+    "qty": 100,
+    "per": null,
+    "kind": "ea",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 20500,
+     "ship": 0,
+     "qty": 100,
+     "per": null,
+     "kind": "ea",
+     "match": "same",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-07T07:56:18.280Z",
+   "name": "크리넥스위생행주"
+  },
+  "745471": {
+   "store": {
+    "qty": 1,
+    "per": 1000,
+    "kind": "g",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 18770,
+     "ship": 0,
+     "qty": 1,
+     "per": 1000,
+     "kind": "g",
+     "match": "same",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-07T07:56:18.280Z",
+   "name": "파미데이즈고구마"
+  },
   "788894": {
    "store": {
     "qty": 3,
@@ -29,6 +206,33 @@
    },
    "updatedAt": "2026-12-06T17:34:03.599Z",
    "name": "트라이엄프스타킹"
+  },
+  "796389": {
+   "store": {
+    "qty": 3,
+    "per": 410,
+    "kind": "ml",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 18720,
+     "ship": 0,
+     "qty": 3,
+     "per": 410,
+     "kind": "ml",
+     "match": "same",
+     "checkedAt": "2026-12-07T07:56:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-07T07:56:18.280Z",
+   "name": "랩신항균스프레이"
   }
  }
 }
