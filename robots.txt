@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://gollagolla.kr/sitemap.xml
 Disallow: /check/
+Sitemap: https://gollagolla.kr/sitemap.xml
