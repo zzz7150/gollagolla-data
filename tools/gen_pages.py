@@ -148,6 +148,7 @@ IK_PATH = os.path.join(ROOT, "ikea.json")
 if os.path.exists(IK_PATH):
     IK = json.load(open(IK_PATH, encoding="utf-8")); ik = IK["items"]; ikm = IK.get("meta", {})
     ik = [x for x in ik if not x.get("e") or to_d(x["e"]) >= TODAY]
+    ik.sort(key=lambda x: -(x.get("sc") or 0))
     def irow(i, x):
         end = f'{md(to_d(x["e"]))}까지' if x.get("e") else "상시 인하"
         tg = "".join(f'<span class="tg{c}">{esc(t)}</span>' for t, c in [(x["k"], ""), ("마지막 기회", "") if x.get("lc") else (None, None)] if t)
@@ -168,14 +169,14 @@ md=function(e){return e?(+e.slice(5,7))+"."+(+e.slice(8,10)):""};
 function row(i,x){var end=x.e?md(x.e)+"까지":"상시 인하";return '<li class="it"><span class="no">'+i+'</span><div class="bd"><h3>'+esc(x.n)+'</h3><p class="mt">'+esc(x.d)+' · '+esc(x.c)+' · '+end+'</p><p class="tgs"><span class="tg">'+esc(x.k)+'</span>'+(x.lc?'<span class="tg">마지막 기회</span>':'')+'</p></div><div class="pr"><span class="sl">이케아 가격</span><s>'+won(x.o)+'</s> <b>'+won(x.p)+'</b><em>-'+x.pc+'%</em><a class="cp" href="'+esc(x.url)+'" target="_blank" rel="noopener">이케아에서 보기</a></div></li>'}
 function draw(){var k=$("ik_k").value,c=$("ik_c").value,q=$("ik_q").value.trim().toLowerCase(),so=$("ik_s").value,today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 var L=D.filter(function(x){return(!x.e||x.e>=today)&&(!k||x.k===k)&&(!c||x.c===c)&&(!q||(x.n+" "+x.d).toLowerCase().indexOf(q)>=0)});
-var f={pc:function(a,b){return b.pc-a.pc||b.rc-a.rc},amt:function(a,b){return(b.o-b.p)-(a.o-a.p)},low:function(a,b){return a.p-b.p},rev:function(a,b){return b.rc-a.rc},end:function(a,b){return(a.e||"9")<(b.e||"9")?-1:1}}[so];L.sort(f);
+var f={sc:function(a,b){return(b.sc||0)-(a.sc||0)},pc:function(a,b){return b.pc-a.pc||b.rc-a.rc},amt:function(a,b){return(b.o-b.p)-(a.o-a.p)},low:function(a,b){return a.p-b.p},rev:function(a,b){return b.rc-a.rc},end:function(a,b){return(a.e||"9")<(b.e||"9")?-1:1}}[so];L.sort(f);
 $("ik_n").textContent=L.length+"개";$("ik_list").innerHTML=L.slice(0,shown).map(function(x,i){return row(i+1,x)}).join("")||'<li class="mt">조건에 맞는 상품이 없어요</li>';$("ik_more").hidden=shown>=L.length}
 ["ik_k","ik_c","ik_s","ik_q"].forEach(function(i){$(i).addEventListener("input",function(){shown=40;draw()})});$("ik_more").addEventListener("click",function(){shown+=40;draw()});
 fetch("/ikea.json?v="+Math.floor(Date.now()/36e5)).then(function(r){return r.json()}).then(function(j){D=j.items;draw()}).catch(function(){});
 document.addEventListener("click",function(e){var a=e.target.closest("a.cp");if(!a)return;try{window.goatcounter&&goatcounter.count({path:"click/ikea",event:true})}catch(_){}},true)})();</script>"""
     ctl = ('<div class="ctl"><select id="ik_k"><option value="">할인 전체</option><option>기간 한정</option><option>가격 인하</option></select>'
            f'<select id="ik_c"><option value="">카테고리 전체</option>{"".join(f"<option>{esc(c)}</option>" for c in cats)}</select>'
-           '<select id="ik_s"><option value="pc">할인율 높은 순</option><option value="amt">할인 금액 큰 순</option><option value="rev">리뷰 많은 순</option><option value="low">낮은 가격 순</option><option value="end">마감 임박 순</option></select>'
+           '<select id="ik_s"><option value="sc">추천순 (생활용품·소모품 먼저)</option><option value="pc">할인율 높은 순</option><option value="amt">할인 금액 큰 순</option><option value="rev">리뷰 많은 순</option><option value="low">낮은 가격 순</option><option value="end">마감 임박 순</option></select>'
            '<input id="ik_q" type="search" placeholder="상품 이름 검색 (예: 러그, 수납)"><span class="mt" id="ik_n"></span></div>')
     url = f"{SITE}/ikea/"
     html_ = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
