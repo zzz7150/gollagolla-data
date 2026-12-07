@@ -11,7 +11,7 @@ CAT = {12:"식품",13:"식품",14:"식품",16:"식품",17:"식품",18:"식품",1
  28:"홈/키친",31:"의류/가방/잡화",35:"의류/가방/잡화",39:"의류/가방/잡화",32:"홈/키친",33:"대형/생활가전",34:"가구/침구/인테리어",
  38:"가구/침구/인테리어",44:"가구/침구/인테리어",93:"건강/영양제"}
 # 상품명으로 세부 조정 (부서 번호만으론 섞이는 것들)
-RECAT = [(r"사료|애견|애묘|반려|츄르|고양이|(?<!크리스마스)강아지", "유아동/완구/반려동물용품"),
+RECAT = [(r"사료|애견|애묘|반려|츄르|고양이|(?<!크리스마스)강아지|파미데이즈", "유아동/완구/반려동물용품"),
          (r"레고|완구|장난감|퍼즐", "유아동/완구/반려동물용품"),
          (r"크리넥스(?!마스크)|화장지|키친타월|티슈|물티슈|미용티슈", "화장품/미용/제지"),
          (r"캡슐|원두|커피믹스|티백", "식품"),
@@ -75,7 +75,8 @@ import math, os
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 J = lambda f: (lambda q: json.load(open(q, encoding="utf-8")) if os.path.exists(q) else {})(os.path.join(HERE, "data", f))
 G = J("google.json")                         # 상품 키워드별 구글 검색지수(최근 30일, 프링글스=100)
-SIG = J("signals.json").get("rows", [])      # 코스트코 리뷰 수·공식 베스트
+SIG = J("signals.json").get("rows", [])      # 코스트코 리뷰 수·공식 베스트(손으로 정리한 50개)
+REV = J("costco_reviews.json")               # 코스트코 온라인 리뷰 수(tools/costco_reviews.py, 전 상품 자동)
 TERMS = J("gt/terms.json").get("map", {})
 def termscore(lst):                          # 구글 '코스트코' 관련 검색어 → {검색어: 0~100}
     out = {}
@@ -115,7 +116,7 @@ else:
     CARRY_IDS = {x["id"] for x in out if (x["id"], x["s"]) in _pk}
 from scoring import CONS
 pp = pr([min(1-x["p"]/max(x["o"],1), .5) for x in out]); pa = pr([x["o"]-x["p"] for x in out])
-gmax = math.log1p(max(G.values() or [1])); rmax = math.log1p(max([s.get("r",0) for s in SIG] or [1]))
+gmax = math.log1p(max(G.values() or [1])); rmax = math.log1p(max([s.get("r",0) for s in SIG] + [v.get("r",0) for v in REV.values()] or [1]))
 for x in out:
     pct = 1 - x["p"]/max(x["o"],1)
     ly, lyw = listhit(x, LY); ty, tyw = listhit(x, TY)
@@ -124,20 +125,21 @@ for x in out:
     # 사용자 피드백: 상품별 검색·판매 신호가 더 정확, 비싼 가전은 사는 사람이 적으니 낮게
     s_ty = 30*max(.6*ty, gk)/100                      # 지금 관심(상품 검색지수 우선)
     s_ly = 10*ly/100                                  # 작년 이맘때 인기(보너스)
-    s_sell = (15*math.log1p(sig.get("r",0))/rmax + (5 if sig.get("best") else 0)) if sig else 0
+    rv = max(sig.get("r", 0) if sig else 0, (REV.get(x["id"]) or {}).get("r", 0))   # 리뷰 수: 정리 목록·자동 수집 중 큰 값
+    s_sell = 15*math.log1p(rv)/rmax + (5 if sig and sig.get("best") else 0)
     s_deal = 9*pp(min(pct,.5)) + 6*pa(x["o"]-x["p"])
     s_season = 10 if set(x["t"]) & {"겨울","연말","블프"} else 0
     s_mass = 15*min(1, max(0, (math.log(500000)-math.log(max(x["p"],1)))/(math.log(500000)-math.log(10000))))   # 대중성: 1만원 이하 만점, 50만원 이상 0
     # 사용자 요청(11/25): 자주 사는 식품·생활용품에 가산점 — 기존 점수 90% + 생활소비 10점
     s_life = LIFE.get(x["c"], 3)
     # 사용자 요청(12/07): 지난주부터 이어진 행사는 뒤로, 이번 주 새 행사·자주 쓰고 금방 떨어지는 소모품은 앞으로
-    steady = bool(sig and (sig.get("best") or sig.get("r", 0) >= 100))   # 코스트코 공식 베스트·리뷰 많은 스테디셀러는 이어진 행사여도 안 깎음
+    steady = bool((sig and sig.get("best")) or rv >= 100)   # 코스트코 공식 베스트·리뷰 많은 스테디셀러는 이어진 행사여도 안 깎음
     s_new = 8 if x["id"] in NEW_IDS else (-18 if x["id"] in CARRY_IDS and not steady else 0)
     s_cons = (8 if CONS.search(x["n"]) else 0) if x["_dept"] != 16 else -8   # 주류(DEPT 16)는 생활 소모품이 아니라 살짝 뒤로
     sc = .9*(s_ty + s_ly + s_sell + s_deal + s_season + s_mass) + s_life + s_new + s_cons
     if sig: x["_grp"] = sig["match"]
     elif lyw or tyw: x["_grp"] = "t:" + (tyw or lyw)
-    x["sig"] = {"ly": lyw, "ty": tyw, "g": G.get(sig.get("g")) if sig else None, "r": sig.get("r",0) if sig else 0, "best": bool(sig and sig.get("best")),
+    x["sig"] = {"ly": lyw, "ty": tyw, "g": G.get(sig.get("g")) if sig else None, "r": rv, "best": bool(sig and sig.get("best")),
                 "pt": [round(s_ty), round(s_ly), round(s_sell), round(s_deal), s_season, round(s_mass), s_life, s_new, s_cons]}
     if pct > .6: x["chk"] = 1; sc *= .5
     x["sc"] = round(sc)

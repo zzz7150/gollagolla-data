@@ -17,13 +17,16 @@
 ## 매주 작업 (월요일 시트 받으면)
 ```
 python3 tools/build.py data/sheets/sheet_YYYY-MM-DD.csv YYYY-MM-DD   # deals.json 생성(이전 쿠팡 링크 상품코드로 이어붙임)
+python3 tools/costco_reviews.py                                      # 코스트코 온라인 리뷰 수(새 상품·28일 지난 것만, 약 10분)
+python3 tools/build.py data/sheets/sheet_YYYY-MM-DD.csv YYYY-MM-DD   # 리뷰 수 반영해서 한 번 더(같은 주 재빌드라 링크·NEW 표시 유지)
 python3 tools/coupang_links.py --max-calls 10                        # 링크 없는 새 상품만 딥링크 (키는 .env)
 python3 tools/gen_pages.py                                           # 주제 페이지·TOP20·sitemap
 git add -A && git commit -m "week YYYY-MM-DD" && git push
 ```
 - 쿠팡 키: 클라우드는 환경 `gollagolla-data`의 환경변수(COUPANG_ACCESS_KEY/SECRET_KEY, 새 세션부터 읽힘, api-gateway.coupang.com 허용). 막히면 집 PC에서 `쿠팡링크_실행.bat` 더블클릭(pull→링크→페이지→push, 첫 실행 때 .env 입력).
 - 가격 기록: build.py가 `data/sheets/`의 지난 시트에서 같은 상품코드의 다른 행사 최저가를 `hp`(가격)·`hs`(시작일)로 붙임 → 카드에 "지난 할인보다 N원↓" 등 표시. 시트는 지우지 말고 계속 쌓기.
-- 순위: 기본 점수 + 식품·생활용품 가산점(build.py `s_life`) + 이번 주 새 행사 +8 / 지난주부터 이어진 행사 -18(`s_new`, 단 signals.json의 공식 베스트·리뷰 100+ 스테디셀러는 감점 없음) + 소모품 키워드 +8·주류(DEPT 16) -8(`s_cons`) — 12-07 사용자 요청. 신호 데이터는 `tools/data/`.
+- 리뷰 수: `tools/costco_reviews.py`가 상품코드로(온라인 상품) 또는 이름 검색으로(매장 전용) 코스트코 온라인 리뷰 수·별점을 `tools/data/costco_reviews.json`에 저장 → build.py 판매 신호(s_sell)·스테디셀러(리뷰 100+ 감점 없음)에 씀. 클라우드 허용 주소 www.costco.co.kr.
+- 순위: 기본 점수 + 식품·생활용품 가산점(build.py `s_life`) + 이번 주 새 행사 +8 / 지난주부터 이어진 행사 -18(`s_new`, 단 공식 베스트·리뷰 100+ 스테디셀러는 감점 없음) + 소모품 키워드 +8·주류(DEPT 16) -8(`s_cons`) — 12-07 사용자 요청. 신호 데이터는 `tools/data/`.
 - 새 상품: build.py가 지난주 deals.json에 없던 상품코드에 `nw:1` 표시 → 홈 '이번주 새로 들어온 할인' TOP10 + NEW 배지. 같은 주 재빌드해도 유지.
 - 날짜: deals.json은 ISO(YYYY-MM-DD)와 예전 MM-DD 둘 다 읽힘.
 - 배포 후 https://gollagolla.kr 열어 확인(모바일 폭 포함).
