@@ -57,6 +57,7 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 .front h1{font-size:clamp(34px,5.6vw,58px);line-height:1.15;margin:14px 0 12px;text-wrap:balance}
 .front h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--yel) 58%);padding:0 4px}
 .front p{margin:0 0 18px;max-width:34em}
+.stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:11px;font-weight:700}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}.shr{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.shr.kakao{background:#fee500;border-color:#fee500;color:#191919}.shmsg{font-size:14px;font-weight:700;color:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
 .stat{border:2px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
@@ -187,6 +188,7 @@ footer li{margin-bottom:4px}
     <nav><a href="#fresh" id="freshNav" hidden>새로 나온</a><a href="#rank">인기 순위</a><a href="#picks" id="pickNav" hidden>영상 픽</a><a href="#deals">전체 할인</a><a href="#about">출처</a></nav>
   </div>
 </header>
+<nav class="stores" aria-label="매장"><a class="st on" href="/" aria-current="page">코스트코</a><span class="st off" title="준비 중">이마트<small>준비 중</small></span><a class="st" href="/ikea/">이케아</a></nav>
 
 <section class="band front" id="top">
   <div class="wrap fgrid">
@@ -256,7 +258,7 @@ footer li{margin-bottom:4px}
 <p class="seo-links" style="text-align:center;font-size:14px;padding:0 16px 20px"><a href="/this-week/">이번 주 할인 TOP</a> · <a href="/ending/">마감 임박</a> · <a href="/c/food/">식품</a> · <a href="/c/living/">생활용품</a> · <a href="/c/kitchen/">주방·홈</a> · <a href="/c/health/">건강·영양제</a> · <a href="/c/fashion/">의류·잡화</a> · <a href="/c/digital/">가전·디지털</a></p>
 <footer class="band" id="about">
   <div class="wrap">
-                    <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
+                            <p class="info-links" style="font-size:14px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
     <p class="fnote">골라골라는 코스트코 공식 사이트가 아니에요 · 지점마다 행사·가격이 다를 수 있어요</p>
     <details class="fmore"><summary>출처·순위 기준 보기</summary>
     <ul>

@@ -6,6 +6,9 @@
 - 호스팅: GitHub Pages (이 저장소 main 루트) + 도메인 gollagolla.kr (Cafe24 DNS: A 185.199.108.153, www CNAME zzz7150.github.io). `git push` = 배포.
 - `index.html` 메인. `deals.json`을 같은 출처에서 불러와 렌더. TOP20은 빌드 때 미리 그려둠(SEO).
 - `this-week/`, `ending/`, `c/{food,living,kitchen,health,fashion,digital}/`, `about/`·`privacy/`·`contact/`(애드센스용 안내, 문의는 인스타 DM 위주+이메일), `404.html`, `sitemap.xml` — `tools/gen_pages.py`가 생성(직접 고치지 말 것).
+- 매장 탭(메인·코스트코 페이지·이케아 페이지 맨 위): 코스트코 / 이마트(준비 중) / 이케아. 메인 탭은 index.html에 직접, 나머지는 gen_pages.py `stores()`.
+- 이케아 `/ikea/`: `tools/ikea.py`가 이케아 검색 주소(sik.search.blue.cdtapps.com)에서 기간 한정 할인+가격 인하 상품을 받아 `ikea.json` → gen_pages.py가 `/ikea/` 생성(앞 40개 미리 그림, 필터·검색·더보기는 화면에서). GitHub Actions `ikea.yml`이 매일 05:43 KST 자동 갱신. 상품 사진은 안 씀(링크만), 이케아 링크는 제휴 아님.
+- 이마트: 전단이 앱 내부 API(api-eapp.emart.com)로만 나옴 → 보류(12-07). 클라우드 환경 허용 주소: api-gateway.coupang.com, www.ikea.com, eapp.emart.com, eappfront.emart.com, sik.search.blue.cdtapps.com.
 - `admin/` 관리자(noindex, robots Disallow): 방문자 현황 + 가격비교 입력.
 - `compare.js` / `compare.json` 가격비교(12-06 재개): 인기 1~20위만, 카드의 "쿠팡·네이버·토스 가격 비교" 버튼 → 비교 창(코스트코·쿠팡·네이버 쇼핑커넥트·토스쇼핑). 입력은 admin "어사이드로 상위 20개 한꺼번에"(작업 지시 복사→어사이드 결과 JSON 붙여넣기→저장, 저장엔 GitHub 토큰 필요=사용자 직접 입력, 없으면 결과를 Claude에게 주면 커밋). 쿠팡 url 비우면 deals.json cp(파트너스) 사용. 온라인 가격 72시간 지나면 자동으로 비교 보류.
 - 검색 등록: 구글 서치콘솔·네이버 서치어드바이저 소유확인(index.html head 메타태그, 지우지 말 것)+사이트맵 제출 완료(11-29).
