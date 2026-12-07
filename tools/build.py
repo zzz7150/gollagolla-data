@@ -131,7 +131,8 @@ for x in out:
     # 사용자 요청(11/25): 자주 사는 식품·생활용품에 가산점 — 기존 점수 90% + 생활소비 10점
     s_life = LIFE.get(x["c"], 3)
     # 사용자 요청(12/07): 지난주부터 이어진 행사는 뒤로, 이번 주 새 행사·자주 쓰고 금방 떨어지는 소모품은 앞으로
-    s_new = 8 if x["id"] in NEW_IDS else (-18 if x["id"] in CARRY_IDS else 0)
+    steady = bool(sig and (sig.get("best") or sig.get("r", 0) >= 100))   # 코스트코 공식 베스트·리뷰 많은 스테디셀러는 이어진 행사여도 안 깎음
+    s_new = 8 if x["id"] in NEW_IDS else (-18 if x["id"] in CARRY_IDS and not steady else 0)
     s_cons = (8 if CONS.search(x["n"]) else 0) if x["_dept"] != 16 else -8   # 주류(DEPT 16)는 생활 소모품이 아니라 살짝 뒤로
     sc = .9*(s_ty + s_ly + s_sell + s_deal + s_season + s_mass) + s_life + s_new + s_cons
     if sig: x["_grp"] = sig["match"]
