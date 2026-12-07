@@ -94,10 +94,12 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:20px}
 @media(max-width:600px){.it{grid-template-columns:32px minmax(0,1fr)}.pr{grid-column:2;text-align:left;white-space:normal;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.pr .sl{width:100%}.pr b{display:inline}.pr .cp{margin-top:4px}}"""
 
 # 매장 탭: 메인·코스트코 페이지·이케아 페이지 맨 위
-STORES = [("", "코스트코"), ("ikea/", "이케아")]  # 이마트는 보류(12-07)
+EM_PATH = os.path.join(ROOT, "emart.json")
+EMD = json.load(open(EM_PATH, encoding="utf-8")) if os.path.exists(EM_PATH) else {"meta": {}, "items": []}
+em = [x for x in EMD.get("items", []) if not x.get("e") or to_d(x["e"]) >= TODAY]
+STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [("ikea/", "이케아")]  # 이마트는 emart.json(Aside 수집)에 행사 중 상품 있을 때만
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
-        f'<span class="st off" title="준비 중">{t}<small>준비 중</small></span>' if p == "emart/" else
         f'<a class="st{" on" if p == active else ""}" href="/{p}"{" aria-current=page" if p == active else ""}>{t}</a>' for p, t in STORES) + "</nav>"
 CSS += ".stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:11px;font-weight:700}"
 
@@ -140,6 +142,7 @@ for slug, name, cs in CATS:
     page(f"c/{slug}/", f"이번 주 코스트코 {name} 할인 TOP {min(30,len(L))} ({PERIOD}) | 골라골라", f"코스트코 {name} 할인 {len(L)}개 중 인기 상위. 할인가·행사기간·상품코드 정리.",
          f"이번 주 코스트코 {name} 할인", f"{WEEK} · {name} 할인 {len(L)}개 중 인기순", L[:30])
 
+IK_CSS_ALL = ".ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.ctl select,.ctl input{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.ctl input{flex:1 1 200px}.more{display:block;width:100%;font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;margin-top:6px}"
 # 이케아 할인: ikea.json(tools/ikea.py) → /ikea/ (앞 40개는 미리 그리고, 나머지·필터는 화면에서)
 IK_PATH = os.path.join(ROOT, "ikea.json")
 if os.path.exists(IK_PATH):
@@ -174,14 +177,13 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.cp");if(
            f'<select id="ik_c"><option value="">카테고리 전체</option>{"".join(f"<option>{esc(c)}</option>" for c in cats)}</select>'
            '<select id="ik_s"><option value="pc">할인율 높은 순</option><option value="amt">할인 금액 큰 순</option><option value="rev">리뷰 많은 순</option><option value="low">낮은 가격 순</option><option value="end">마감 임박 순</option></select>'
            '<input id="ik_q" type="search" placeholder="상품 이름 검색 (예: 러그, 수납)"><span class="mt" id="ik_n"></span></div>')
-    IK_CSS = ".ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.ctl select,.ctl input{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.ctl input{flex:1 1 200px}.more{display:block;width:100%;font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;margin-top:6px}"
     url = f"{SITE}/ikea/"
     html_ = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}{IK_CSS}</style></head><body>
+<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}{IK_CSS_ALL}</style></head><body>
 <header class="top"><a href="/">골라골라</a></header>{stores("ikea/")}<main><h1>이케아 할인 모아보기</h1><p class="lead">{esc(lead)}</p>
 <p class="mt">이케아 코리아 온라인 기준 가격이에요. 매장·재고에 따라 다를 수 있고, 기간 한정 할인은 재고 소진 시 일찍 끝날 수 있어요.</p>
 {ctl}<ol id="ik_list">{''.join(irow(i+1, x) for i, x in enumerate(ik[:40]))}</ol><button type="button" class="more" id="ik_more">더 보기</button>
@@ -267,6 +269,54 @@ open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE 
 <p class="lead">주소가 바뀌었거나 지난 행사 페이지일 수 있어요. 이번 주 할인은 아래에서 골라보세요.</p>
 <a class="cta" href="/">이번 주 코스트코 할인 {len(items)}개 보기 →</a><nav class="nav">{nav404}</nav></main>
 <footer>{FOOT_LINKS}<br>골라골라는 코스트코 공식 사이트가 아니에요</footer></body></html>""")
+
+# 이마트 전단: emart.json(Aside가 이마트 앱 전단에서 읽어 관리자 페이지로 저장) → /emart/
+if em:
+    emm = EMD.get("meta", {})
+    def erow(i, x):
+        pc = round((x["o"] - x["p"]) / x["o"] * 100) if x.get("o") else 0
+        end = f'{md(to_d(x["e"]))}까지' if x.get("e") else ""
+        return (f'<li class="it"><span class="no">{i}</span><div class="bd"><h3>{esc(x["n"])}</h3><p class="mt">{" · ".join(t for t in [esc(x.get("c","")), end] if t)}</p>'
+                f'{f"<p class=tgs><span class=tg>{esc(x[chr(99)+chr(111)+chr(110)+chr(100)])}</span></p>" if x.get("cond") else ""}</div>'
+                f'<div class="pr"><span class="sl">이마트 전단가</span>{f"<s>{won(x[chr(111)])}</s> " if x.get("o") else ""}<b>{won(x["p"])}</b>{f"<em>-{pc}%</em>" if pc else ""}</div></li>')
+    em.sort(key=lambda x: -((x["o"] - x["p"]) / x["o"] if x.get("o") else 0))
+    per = f'{md(to_d(emm["s"]))}~{md(to_d(emm["e"]))}' if emm.get("s") and emm.get("e") else ""
+    ecats = sorted({x.get("c", "") for x in em if x.get("c")}, key=lambda c: -sum(1 for x in em if x.get("c") == c))
+    title = f"이번 주 이마트 전단 할인 {len(em)}개 ({per}) | 골라골라"
+    desc = f"이마트 이번 주 전단 행사 상품 {len(em)}개를 할인율순으로 정리. 행사가·정상가·행사 조건·기간."
+    EM_JS = """<script>(function(){var $=function(i){return document.getElementById(i)},D=[],shown=60,
+won=function(n){return Number(n).toLocaleString("ko-KR")+"원"},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})},
+md=function(e){return e?(+e.slice(5,7))+"."+(+e.slice(8,10)):""},pc=function(x){return x.o?Math.round((x.o-x.p)/x.o*100):0};
+function row(i,x){var m=[esc(x.c),x.e?md(x.e)+"까지":""].filter(Boolean).join(" · ");return '<li class="it"><span class="no">'+i+'</span><div class="bd"><h3>'+esc(x.n)+'</h3><p class="mt">'+m+'</p>'+(x.cond?'<p class="tgs"><span class="tg">'+esc(x.cond)+'</span></p>':'')+'</div><div class="pr"><span class="sl">이마트 전단가</span>'+(x.o?'<s>'+won(x.o)+'</s> ':'')+'<b>'+won(x.p)+'</b>'+(pc(x)?'<em>-'+pc(x)+'%</em>':'')+'</div></li>'}
+function draw(){var c=$("em_c").value,q=$("em_q").value.trim().toLowerCase(),so=$("em_s").value,today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+var L=D.filter(function(x){return(!x.e||x.e>=today)&&(!c||x.c===c)&&(!q||x.n.toLowerCase().indexOf(q)>=0)});
+var f={pc:function(a,b){return pc(b)-pc(a)},amt:function(a,b){return((b.o||b.p)-b.p)-((a.o||a.p)-a.p)},low:function(a,b){return a.p-b.p}}[so];L.sort(f);
+$("em_n").textContent=L.length+"개";$("em_list").innerHTML=L.slice(0,shown).map(function(x,i){return row(i+1,x)}).join("")||'<li class="mt">조건에 맞는 상품이 없어요</li>';$("em_more").hidden=shown>=L.length}
+["em_c","em_s","em_q"].forEach(function(i){$(i).addEventListener("input",function(){shown=60;draw()})});$("em_more").addEventListener("click",function(){shown+=60;draw()});
+fetch("/emart.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return r.json()}).then(function(j){D=j.items;var m=j.meta||{};if(m.s&&m.e)$("em_per").textContent=md(m.s)+"~"+md(m.e)+" 전단 · "+(m.updated||"")+" 확인";draw()}).catch(function(){})})();</script>"""
+    ctl = (f'<div class="ctl"><select id="em_c"><option value="">카테고리 전체</option>{"".join(f"<option>{esc(c)}</option>" for c in ecats)}</select>'
+           '<select id="em_s"><option value="pc">할인율 높은 순</option><option value="amt">할인 금액 큰 순</option><option value="low">낮은 가격 순</option></select>'
+           '<input id="em_q" type="search" placeholder="상품 이름 검색"><span class="mt" id="em_n"></span></div>')
+    url = f"{SITE}/emart/"
+    html_ = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{IK_CSS_ALL}</style></head><body>
+<header class="top"><a href="/">골라골라</a></header>{stores("emart/")}<main><h1>이번 주 이마트 전단 할인</h1><p class="lead" id="em_per">{esc(per)} 전단 · {esc(emm.get('updated',''))} 확인</p>
+<p class="mt">이마트 앱 전단 기준이에요. 지점마다 행사·재고가 다를 수 있고, 카드·포인트 같은 조건이 붙은 가격은 조건을 같이 적었어요.</p>
+{ctl}<ol id="em_list">{''.join(erow(i+1, x) for i, x in enumerate(em[:60]))}</ol><button type="button" class="more" id="em_more">더 보기</button>
+<a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
+<footer>{FOOT_LINKS}<br>골라골라는 이마트 공식 사이트가 아니에요</footer>{EM_JS}</body></html>"""
+    os.makedirs(os.path.join(ROOT, "emart"), exist_ok=True)
+    open(os.path.join(ROOT, "emart", "index.html"), "w", encoding="utf-8").write(html_)
+    PAGES.append("emart/")
+
+# 홈 매장 탭도 같은 목록으로 맞추기
+_idx = os.path.join(ROOT, "index.html"); _s = open(_idx, encoding="utf-8").read()
+_s = re.sub(r'<nav class="stores" aria-label="매장">.*?</nav>', stores(""), _s, count=1, flags=re.S)
+open(_idx, "w", encoding="utf-8").write(_s)
 
 # 홈: TOP20 미리 그리기(검색엔진용, 화면이 열리면 스크립트가 다시 그림)
 idx = os.path.join(ROOT, "index.html"); s = open(idx, encoding="utf-8").read()
