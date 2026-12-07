@@ -207,7 +207,8 @@
 .gmemo{font-size:15px;color:var(--mute,#666);margin:6px 0 0}
 .gbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gbtn{font-weight:700;font-size:16px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;color:#fff}
 .gbtn.coupang{background:#16110f}.gbtn.naver{background:#03a94d}.gbtn.toss{background:#0064ff}
-.gaff{font-size:13px;color:var(--mute,#666);margin:6px 0 0}`;
+.gaff{font-size:13px;color:var(--mute,#666);margin:6px 0 0}
+@media(max-width:600px){.gbtn{font-size:18px;font-weight:800;min-height:50px}.gm,.gn span,.gp>span,.gcond,.gaff,.gnotes{font-size:16px}.gn b{font-size:17px}}`;
 
   G.GC = { compute, html, CSS, keyOf, amount, unitPrice, packLabel, won, KIND, SELLER, ONLINE };
 })(typeof window !== "undefined" ? window : globalThis);

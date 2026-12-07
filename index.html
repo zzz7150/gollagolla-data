@@ -176,6 +176,15 @@ footer li{margin-bottom:4px}
   .card .price{font-size:32px}
 }
 @media(prefers-reduced-motion:no-preference){.chip,.buy a{transition:background .15s}}
+
+/* 폰에서 글씨·버튼 크게(12-07 사용자: 작은 글씨·버튼 글씨가 안 보임) */
+@media(max-width:600px){
+  .shr,.buy a,.cmpb,.chip,.st,.ysub{font-size:19px!important;font-weight:800;min-height:52px;padding:0 20px}
+  .shr{border-radius:26px}.buy{gap:8px}
+  .code,.cat,.meta,.tag,.seller,.was,.sub,.row small,.rk,.ctl select,.ctl input{font-size:17px!important}
+  .nav nav a{font-size:18px}
+  .st small{font-size:13px}
+}
 </style>
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>/* 구매 버튼 클릭 집계(이동은 막지 않음) */document.addEventListener("click",e=>{const a=e.target.closest("a.cp,a.gbtn");if(!a)return;const card=a.closest("article,.row,.it,.hot,.pick");const code=(card&&(card.dataset.id||(card.querySelector(".code")||{}).textContent)||"").replace(/[^\d]/g,"");const who=a.classList.contains("naver")?"naver":"coupang";try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"click/"+who,event:true}),window.goatcounter.count({path:"click/"+who+(code?"/"+code:""),title:(card&&(card.querySelector("b,.nm,h3")||{}).textContent||"").trim().slice(0,60),event:true})}catch(_){}},true);</script>
@@ -258,7 +267,7 @@ footer li{margin-bottom:4px}
 <p class="seo-links" style="text-align:center;font-size:16px;padding:0 16px 20px"><a href="/this-week/">이번 주 할인 TOP</a> · <a href="/ending/">마감 임박</a> · <a href="/c/food/">식품</a> · <a href="/c/living/">생활용품</a> · <a href="/c/kitchen/">주방·홈</a> · <a href="/c/health/">건강·영양제</a> · <a href="/c/fashion/">의류·잡화</a> · <a href="/c/digital/">가전·디지털</a></p>
 <footer class="band" id="about">
   <div class="wrap">
-                                                                    <p class="info-links" style="font-size:16px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
+                                                                            <p class="info-links" style="font-size:16px;margin:0 0 8px"><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/contact/">문의</a></p>
     <p class="fnote">골라골라는 코스트코 공식 사이트가 아니에요 · 지점마다 행사·가격이 다를 수 있어요</p>
     <details class="fmore"><summary>출처·순위 기준 보기</summary>
     <ul>

@@ -117,6 +117,7 @@ STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [(
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
         f'<a class="st{" on" if p == active else ""}" href="/{p}"{" aria-current=page" if p == active else ""}>{t}</a>' for p, t in STORES) + "</nav>"
+CSS += "@media(max-width:600px){.cp,.st,.nav a,.more,.cta{font-size:19px!important;font-weight:800;min-height:52px}.cp{padding:0 18px}.nav a{padding:10px 16px}.mt,.tg,.sl,.lead,.pr s,.ctl select,.ctl input{font-size:17px!important}}"  # 폰에서 글씨·버튼 크게(12-07)
 CSS += ".stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:12px;font-weight:700}"
 
 PAGES = []  # (path, title)
