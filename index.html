@@ -76,14 +76,14 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 .hot .end{font-size:14px;margin-top:4px;font-weight:700}
 /* 인기 순위 */
 .rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:4px 28px}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
 .row .no{font-weight:800;font-size:22px;line-height:40px;height:40px;text-align:center;border-radius:8px;background:var(--bg)}
 .row:nth-child(-n+3) .no{background:var(--yel);color:#16110f}
 .row b{display:block;line-height:1.4;font-size:17px}
 .row small{color:var(--mute);font-size:14px}
 .meter{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ink);opacity:.55}
-.row .pr{text-align:right;white-space:nowrap}
+.row .pr{grid-column:2;text-align:left;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.row .pr br{display:none}.row .pr .buy{margin-top:0}
 .row .pr b{font-weight:800;font-size:21px;color:var(--red);font-variant-numeric:tabular-nums}
 .row .pr small{display:none}
 .code{display:block;font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-top:1px}
