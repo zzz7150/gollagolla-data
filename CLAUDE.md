@@ -30,6 +30,7 @@ git add -A && git commit -m "week YYYY-MM-DD" && git push
 - 새 상품: build.py가 지난주 deals.json에 없던 상품코드에 `nw:1` 표시 → 홈 '이번주 새로 들어온 할인' TOP10 + NEW 배지. 같은 주 재빌드해도 유지.
 - 날짜: deals.json은 ISO(YYYY-MM-DD)와 예전 MM-DD 둘 다 읽힘.
 - 배포 후 https://gollagolla.kr 열어 확인(모바일 폭 포함).
+- 폰 글씨: 폰(≤600px)은 버튼 19px·높이 52px, 작은 글씨 17px(12-07). 카톡 브라우저 "가가"(글씨 크기) 설정이 작으면 글씨만 줄어 보임(12-07 사용자 폰에서 확인, 설정 바꾸니 해결). 확인용 페이지 `/check/`(noindex, robots Disallow): 글씨 배율·화면 폭 표시.
 
 ## 꼭 지킬 것
 - 쿠팡 파트너스 키는 절대 커밋·웹페이지에 넣지 말 것. 원본은 사용자 집 PC `golla` 폴더. 로컬에서 `.env`에 `COUPANG_ACCESS_KEY=`, `COUPANG_SECRET_KEY=` (gitignore됨).
