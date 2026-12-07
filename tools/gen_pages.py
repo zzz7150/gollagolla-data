@@ -78,19 +78,19 @@ def row(i, x):
             f'<div class="pr"><span class="sl">코스트코 매장가</span>{was}<b>{won(x["p"])}</b>'
             f'{f"<em>-{x[chr(112)+chr(99)]}%</em>" if x["pc"] else ""}{buy(x)}</div></li>')
 
-CSS = """.new{display:inline-block;vertical-align:2px;margin-right:6px;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:4px}:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
+CSS = """.new{display:inline-block;vertical-align:2px;margin-right:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;line-height:1;padding:3px 6px;border-radius:4px}:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
 *{box-sizing:border-box;min-width:0}body{margin:0;letter-spacing:-.01em;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 a{color:inherit}.top{background:var(--red);color:#fff;padding:12px max(5vw,16px)}.top a{color:#fff;font-weight:800;font-size:22px;text-decoration:none}
-.disc{background:#ffd400;color:#16110f;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
+.disc{background:#ffd400;color:#16110f;font-size:15px;font-weight:700;text-align:center;padding:6px 12px}
 main{max-width:980px;margin:0 auto;padding:28px max(4vw,16px) 40px}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 8px;font-weight:800}
-.lead{color:var(--mute);margin:0 0 18px}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.nav a{border:2px solid var(--line);border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:15px;background:var(--paper)}
+.lead{color:var(--mute);margin:0 0 18px}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.nav a{border:2px solid var(--line);border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:16px;background:var(--paper)}
 ol{list-style:none;margin:0;padding:0}.it{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;align-items:start}
-.no{font-weight:800;font-size:20px;text-align:center;background:var(--bg);border-radius:8px;line-height:36px}.it h3{margin:0;font-size:17px;line-height:1.4}.mt{margin:2px 0 0;color:var(--mute);font-size:14px}
-.tgs{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}.tg{font-size:13px;font-weight:700;color:var(--red);background:light-dark(#fdecea,#3a1d1a);padding:2px 8px;border-radius:4px}.tg.hs{color:var(--mute);background:var(--bg)}
-.pr{text-align:right;white-space:nowrap}.sl{display:block;font-size:12px;color:var(--mute);font-weight:700}.pr s{color:var(--mute);font-size:14px}.pr b{display:block;font-weight:800;font-size:21px;color:var(--red)}
-.pr em{font-style:normal;font-weight:800;background:#ffd400;color:#16110f;padding:1px 6px;border-radius:4px;font-size:13px}.cp{display:inline-flex;margin-top:8px;min-height:40px;align-items:center;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:14px}
+.no{font-weight:800;font-size:20px;text-align:center;background:var(--bg);border-radius:8px;line-height:36px}.it h3{margin:0;font-size:17px;line-height:1.4}.mt{margin:2px 0 0;color:var(--mute);font-size:16px}
+.tgs{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}.tg{font-size:15px;font-weight:700;color:var(--red);background:light-dark(#fdecea,#3a1d1a);padding:2px 8px;border-radius:4px}.tg.hs{color:var(--mute);background:var(--bg)}
+.pr{text-align:right;white-space:nowrap}.sl{display:block;font-size:13px;color:var(--mute);font-weight:700}.pr s{color:var(--mute);font-size:16px}.pr b{display:block;font-weight:800;font-size:21px;color:var(--red)}
+.pr em{font-style:normal;font-weight:800;background:#ffd400;color:#16110f;padding:1px 6px;border-radius:4px;font-size:15px}.cp{display:inline-flex;margin-top:8px;min-height:40px;align-items:center;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:16px}
 .cta{display:block;text-align:center;margin:24px 0;padding:16px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;font-size:18px}
-footer{color:var(--mute);font-size:14px;text-align:center;padding:20px}
+footer{color:var(--mute);font-size:16px;text-align:center;padding:20px}
 @media(max-width:600px){.it{grid-template-columns:32px minmax(0,1fr)}.pr{grid-column:2;text-align:left;white-space:normal;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.pr .sl{width:100%}.pr b{display:inline}.pr .cp{margin-top:4px}}"""
 
 # 매장 탭: 메인·코스트코 페이지·이케아 페이지 맨 위
@@ -117,7 +117,7 @@ STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [(
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
         f'<a class="st{" on" if p == active else ""}" href="/{p}"{" aria-current=page" if p == active else ""}>{t}</a>' for p, t in STORES) + "</nav>"
-CSS += ".stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:11px;font-weight:700}"
+CSS += ".stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:12px;font-weight:700}"
 
 PAGES = []  # (path, title)
 def page(path, title, desc, h1, lead, rows, extra_nav=True):
@@ -158,7 +158,7 @@ for slug, name, cs in CATS:
     page(f"c/{slug}/", f"이번 주 코스트코 {name} 할인 TOP {min(30,len(L))} ({PERIOD}) | 골라골라", f"코스트코 {name} 할인 {len(L)}개 중 인기 상위. 할인가·행사기간·상품코드 정리.",
          f"이번 주 코스트코 {name} 할인", f"{WEEK} · {name} 할인 {len(L)}개 중 인기순", L[:30])
 
-IK_CSS_ALL = ".ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.ctl select,.ctl input{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.ctl input{flex:1 1 200px}.more{display:block;width:100%;font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;margin-top:6px}"
+IK_CSS_ALL = ".ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.ctl select,.ctl input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.ctl input{flex:1 1 200px}.more{display:block;width:100%;font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;margin-top:6px}"
 # 이케아 할인: ikea.json(tools/ikea.py) → /ikea/ (앞 40개는 미리 그리고, 나머지·필터는 화면에서)
 IK_PATH = os.path.join(ROOT, "ikea.json")
 if os.path.exists(IK_PATH):
@@ -342,9 +342,9 @@ pre = "".join(f'<div class="row"><div class="no">{i+1}</div><div><b>{esc(x["n"])
 s = re.sub(r'<div class="rank" id="rankList">.*?</div>\s*</div>\s*</section>', f'<div class="rank" id="rankList">{pre}</div>\n  </div>\n</section>', s, count=1, flags=re.S)
 s = re.sub(r'<p class="seo-links"[^>]*>.*?</p>\n?', "", s, flags=re.S)
 links = " · ".join(f'<a href="/{p}">{esc(t)}</a>' for p, t in NAV)
-s = s.replace('<footer class="band" id="about">', f'<p class="seo-links" style="text-align:center;font-size:14px;padding:0 16px 20px">{links}</p>\n<footer class="band" id="about">', 1)
+s = s.replace('<footer class="band" id="about">', f'<p class="seo-links" style="text-align:center;font-size:16px;padding:0 16px 20px">{links}</p>\n<footer class="band" id="about">', 1)
 s = re.sub(r'<p class="info-links"[^>]*>.*?</p>\n?', "", s, flags=re.S)
-s = s.replace('<p class="fnote">', f'<p class="info-links" style="font-size:14px;margin:0 0 8px">{FOOT_LINKS}</p>\n    <p class="fnote">', 1)
+s = s.replace('<p class="fnote">', f'<p class="info-links" style="font-size:16px;margin:0 0 8px">{FOOT_LINKS}</p>\n    <p class="fnote">', 1)
 open(idx, "w", encoding="utf-8").write(s)
 
 urls = [f"{SITE}/"] + [f"{SITE}/{p}" for p in PAGES]
