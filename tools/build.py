@@ -114,7 +114,7 @@ else:
     _pk = {(y.get("id"), y.get("s")) for y in _prev.get("items", [])}; _pid = {y.get("id") for y in _prev.get("items", [])}
     NEW_IDS = {x["id"] for x in out if _pid and x["id"] not in _pid}
     CARRY_IDS = {x["id"] for x in out if (x["id"], x["s"]) in _pk}
-from scoring import CONS
+from scoring import CONS, NEW_PT, CARRY_PT
 pp = pr([min(1-x["p"]/max(x["o"],1), .5) for x in out]); pa = pr([x["o"]-x["p"] for x in out])
 gmax = math.log1p(max(G.values() or [1])); rmax = math.log1p(max([s.get("r",0) for s in SIG] + [v.get("r",0) for v in REV.values()] or [1]))
 for x in out:
@@ -134,7 +134,7 @@ for x in out:
     s_life = LIFE.get(x["c"], 3)
     # 사용자 요청(12/07): 지난주부터 이어진 행사는 뒤로, 이번 주 새 행사·자주 쓰고 금방 떨어지는 소모품은 앞으로
     steady = bool((sig and sig.get("best")) or rv >= 100)   # 코스트코 공식 베스트·리뷰 많은 스테디셀러는 이어진 행사여도 안 깎음
-    s_new = 8 if x["id"] in NEW_IDS else (-18 if x["id"] in CARRY_IDS and not steady else 0)
+    s_new = NEW_PT if x["id"] in NEW_IDS else (CARRY_PT if x["id"] in CARRY_IDS and not steady else 0)
     s_cons = (8 if CONS.search(x["n"]) else 0) if x["_dept"] != 16 else -8   # 주류(DEPT 16)는 생활 소모품이 아니라 살짝 뒤로
     sc = .9*(s_ty + s_ly + s_sell + s_deal + s_season + s_mass) + s_life + s_new + s_cons
     if sig: x["_grp"] = sig["match"]
