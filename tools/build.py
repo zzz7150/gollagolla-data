@@ -15,7 +15,7 @@ RECAT = [(r"사료|애견|애묘|반려|츄르|고양이|(?<!크리스마스)강
          (r"레고|완구|장난감|퍼즐", "유아동/완구/반려동물용품"),
          (r"크리넥스(?!마스크)|화장지|키친타월|티슈|물티슈|미용티슈", "화장품/미용/제지"),
          (r"캡슐|원두|커피믹스|티백", "식품"),
-         (r"세제|섬유유연|다우니|페브리즈|락스|주방세제", "공구/생활/자동차"),
+         (r"세제|섬유유연|유연제|다우니|페브리즈|락스|주방세제|랩신|항균스프레이", "공구/생활/자동차"),
          (r"비타민|오메가|유산균|홍삼|루테인|영양제", "건강/영양제")]
 WINTER = re.compile("패딩|다운|핫팩|넥워머|스웨터|플리스|기모|가디건|목도리|장갑|히터|가습|곰탕|사골|고구마|감귤|단감|홍삼|유자|스프(?!라이트)|수프(?!림)|어묵|떡국|만두|부츠|조끼|퀼팅|이불|울양말|내복|발열")
 XMAS = re.compile("크리스마스|산타|눈사람|어드벤트|케익|선물세트")
@@ -104,6 +104,18 @@ LIFE = {"식품":10, "화장품/미용/제지":10, "공구/생활/자동차":8, 
 def pr(vals):
     srt = sorted(vals); n = len(srt) - 1 or 1
     return lambda v: sum(1 for x in srt if x < v) / n
+# 새 행사(지난 deals.json에 없던 상품코드) / 이어진 행사(지난주에도 같은 시작일로 있던 상품). 같은 주 재빌드면 그때 표시(nw) 유지
+_prev = json.load(open(os.path.join(ROOT, "deals.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "deals.json")) else {"items": []}
+if _prev.get("meta", {}).get("today") == today.isoformat():
+    NEW_IDS = {y.get("id") for y in _prev["items"] if y.get("nw")}
+    CARRY_IDS = {y.get("id") for y in _prev["items"] if not y.get("nw")}
+else:
+    _pk = {(y.get("id"), y.get("s")) for y in _prev.get("items", [])}; _pid = {y.get("id") for y in _prev.get("items", [])}
+    NEW_IDS = {x["id"] for x in out if _pid and x["id"] not in _pid}
+    CARRY_IDS = {x["id"] for x in out if (x["id"], x["s"]) in _pk}
+CONS = re.compile(r"화장지|휴지|키친타월|타월|물티슈|티슈|크리넥스|세제|유연제|다우니|락스|샴푸|린스|컨디셔너|바디워시|비누|치약|칫솔|가글|리스테린|기저귀|생리대|면도|마스크|랩|호일|지퍼백|위생백|봉투|수세미|건전지|핫팩|"
+                  r"생수|탄산수|우유|두유|요거트|계란|달걀|쌀|햇반|즉석밥|라면|컵라면|커피|캡슐|원두|믹스|차|햄|스팸|소시지|베이컨|참치|김|견과|아몬드|과자|칩|젤리|초콜릿|시리얼|빵|식빵|"
+                  r"고기|삼겹|목살|돈육|돼지|소고기|한우|갈비|닭|만두|교자|냉동|피자|치즈|버터|과일|사과|귤|딸기|바나나|단감|채소|양파|감자|고구마|주스|음료|소스|오일|기름|설탕|소금")
 pp = pr([min(1-x["p"]/max(x["o"],1), .5) for x in out]); pa = pr([x["o"]-x["p"] for x in out])
 gmax = math.log1p(max(G.values() or [1])); rmax = math.log1p(max([s.get("r",0) for s in SIG] or [1]))
 for x in out:
@@ -120,11 +132,14 @@ for x in out:
     s_mass = 15*min(1, max(0, (math.log(500000)-math.log(max(x["p"],1)))/(math.log(500000)-math.log(10000))))   # 대중성: 1만원 이하 만점, 50만원 이상 0
     # 사용자 요청(11/25): 자주 사는 식품·생활용품에 가산점 — 기존 점수 90% + 생활소비 10점
     s_life = LIFE.get(x["c"], 3)
-    sc = .9*(s_ty + s_ly + s_sell + s_deal + s_season + s_mass) + s_life
+    # 사용자 요청(12/07): 지난주부터 이어진 행사는 뒤로, 이번 주 새 행사·자주 쓰고 금방 떨어지는 소모품은 앞으로
+    s_new = 8 if x["id"] in NEW_IDS else (-18 if x["id"] in CARRY_IDS else 0)
+    s_cons = (8 if CONS.search(x["n"]) else 0) if x["_dept"] != 16 else -8   # 주류(DEPT 16)는 생활 소모품이 아니라 살짝 뒤로
+    sc = .9*(s_ty + s_ly + s_sell + s_deal + s_season + s_mass) + s_life + s_new + s_cons
     if sig: x["_grp"] = sig["match"]
     elif lyw or tyw: x["_grp"] = "t:" + (tyw or lyw)
     x["sig"] = {"ly": lyw, "ty": tyw, "g": G.get(sig.get("g")) if sig else None, "r": sig.get("r",0) if sig else 0, "best": bool(sig and sig.get("best")),
-                "pt": [round(s_ty), round(s_ly), round(s_sell), round(s_deal), s_season, round(s_mass), s_life]}
+                "pt": [round(s_ty), round(s_ly), round(s_sell), round(s_deal), s_season, round(s_mass), s_life, s_new, s_cons]}
     if pct > .6: x["chk"] = 1; sc *= .5
     x["sc"] = round(sc)
 out.sort(key=lambda x: -x["sc"])
