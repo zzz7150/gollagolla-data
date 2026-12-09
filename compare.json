@@ -12,13 +12,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 22410,
+     "price": 24210,
      "ship": 0,
      "qty": 6,
      "per": 340,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -33,7 +33,7 @@
      "per": 340,
      "kind": "g",
      "match": "qty",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "https://naver.me/xZKgmYyb",
      "aff": true,
      "condPrice": null,
@@ -42,8 +42,35 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.825Z",
+   "updatedAt": "2026-12-09T03:06:33.878Z",
    "name": "스팸 클래식"
+  },
+  "617031": {
+   "store": {
+    "qty": 1,
+    "per": 5700,
+    "kind": "ml",
+    "branch": ""
+   },
+   "offers": {
+    "coupang": {
+     "price": 15900,
+     "ship": 3500,
+     "qty": 1,
+     "per": 5700,
+     "kind": "ml",
+     "match": "same",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    }
+   },
+   "updatedAt": "2026-12-09T03:06:33.879Z",
+   "name": "꽃담초유연제 5.7L"
   },
   "633636": {
    "store": {
@@ -54,13 +81,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 12010,
+     "price": 14010,
      "ship": 3000,
      "qty": 9,
      "per": 150,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -69,7 +96,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.880Z",
    "name": "상하양송이스프"
   },
   "635945": {
@@ -87,7 +114,7 @@
      "per": 200,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -96,7 +123,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.879Z",
    "name": "보태니컬 비누"
   },
   "636994": {
@@ -108,13 +135,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 13510,
+     "price": 14970,
      "ship": 0,
      "qty": 24,
      "per": 25,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -123,7 +150,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.879Z",
    "name": "락토조이 젤리"
   },
   "663973": {
@@ -163,12 +190,12 @@
    "offers": {
     "coupang": {
      "price": 18830,
-     "ship": null,
+     "ship": 0,
      "qty": 1,
      "per": 1925,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -177,7 +204,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.879Z",
    "name": "비비고왕교자 1925"
   },
   "688221": {
@@ -189,13 +216,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 33990,
+     "price": 24980,
      "ship": 0,
      "qty": 1,
      "per": 1050,
      "kind": "ml",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -204,7 +231,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.879Z",
    "name": "블랙포레 샴푸"
   },
   "698835": {
@@ -217,21 +244,36 @@
    "offers": {
     "coupang": {
      "price": 30140,
-     "ship": 0,
+     "ship": null,
      "qty": 60,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
      "cond": "",
      "multiOk": false,
      "multiShip": null
+    },
+    "naver": {
+     "price": 32680,
+     "ship": 0,
+     "qty": 60,
+     "per": null,
+     "kind": "ea",
+     "match": "same",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
+     "url": "https://naver.me/5nhUQxAg",
+     "aff": true,
+     "condPrice": 32580,
+     "cond": "쿠폰",
+     "multiOk": false,
+     "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.880Z",
    "name": "퍼실캡슐세제 60PC"
   },
   "713160": {
@@ -242,6 +284,21 @@
     "branch": ""
    },
    "offers": {
+    "coupang": {
+     "price": 40990,
+     "ship": 5000,
+     "qty": 72,
+     "per": null,
+     "kind": "ea",
+     "match": "qty",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
+     "url": "",
+     "aff": true,
+     "condPrice": null,
+     "cond": "",
+     "multiOk": false,
+     "multiShip": null
+    },
     "naver": {
      "price": 31000,
      "ship": 2500,
@@ -249,7 +306,7 @@
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "https://naver.me/5dhLKBNj",
      "aff": true,
      "condPrice": null,
@@ -258,7 +315,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.828Z",
+   "updatedAt": "2026-12-09T03:06:33.881Z",
    "name": "KS 노랑타월 36CT"
   },
   "720800": {
@@ -270,13 +327,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 10110,
+     "price": 12110,
      "ship": 3500,
      "qty": 1,
      "per": 1000,
      "kind": "ml",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -285,7 +342,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.881Z",
    "name": "아비노바디워시 1L"
   },
   "720986": {
@@ -297,13 +354,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 25900,
+     "price": 22500,
      "ship": 0,
      "qty": 100,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -312,7 +369,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.878Z",
    "name": "크리넥스위생행주"
   },
   "745471": {
@@ -324,13 +381,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 23770,
+     "price": 20650,
      "ship": 0,
      "qty": 1,
      "per": 1000,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -339,7 +396,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.827Z",
+   "updatedAt": "2026-12-09T03:06:33.880Z",
    "name": "파미데이즈고구마"
   },
   "788894": {
@@ -357,7 +414,7 @@
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-08T21:30:00.000Z",
+     "checkedAt": "2026-12-09T03:06:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -366,7 +423,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-08T21:30:39.826Z",
+   "updatedAt": "2026-12-09T03:06:33.878Z",
    "name": "트라이엄프스타킹"
   },
   "796389": {
