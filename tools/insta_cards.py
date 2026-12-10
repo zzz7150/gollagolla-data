@@ -7,6 +7,8 @@
 import csv, glob, json, os, re, sys, shutil, subprocess, tempfile
 from datetime import date, datetime, timedelta, timezone
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from insta_icons import icon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "admin", "insta")
@@ -91,6 +93,15 @@ def wrap(d, text, font, maxw, maxl):
 def base(bg, h=H):
     im = Image.new("RGB", (W, h), bg); return im, ImageDraw.Draw(im)
 
+def put_icon(im, d, x, cx, cy, size, ring=None):
+    if ring: d.ellipse((cx - size * 0.62, cy - size * 0.62, cx + size * 0.62, cy + size * 0.62), fill=ring)
+    ic = icon(x, size); im.paste(ic, (int(cx - size / 2), int(cy - size / 2)), ic)
+
+def costco(d, x, y, big, small, col=RED):
+    d.text((x, y), "코스트코", font=F("Black", big), fill=col)
+    w = d.textlength("코스트코", font=F("Black", big))
+    d.text((x + w + big * 0.18, y + big * 0.98), "이번주 할인", font=F("Black", small), fill=INK, anchor="ls")
+
 def foot(d, fg, n):
     d.text((80, H - 110), "@gollagollakr", font=F("Black", 34), fill=fg)
     d.text((W - 80, H - 106), f"{n} / 7", font=F("Bold", 30), fill=fg, anchor="ra")
@@ -118,42 +129,48 @@ def tags(x):
 
 def cover():
     im, d = base(YEL)
-    d.rounded_rectangle((80, 120, 520, 190), 35, fill=INK)
-    d.text((300, 155), "코스트코 이번주 할인", font=F("Bold", 34), fill=YEL, anchor="mm")
-    y = 300
-    for ln in wrap(d, title, F("Black", 118), W - 160, 3):
-        d.text((76, y), ln, font=F("Black", 118), fill=INK); y += 150
-    d.text((80, y + 30), sub, font=F("Bold", 46), fill=INK)
-    d.text((80, y + 100), f"{md(TODAY)} 기준 · 5개 골라봤어요", font=F("Regular", 38), fill="#5a4a00")
+    d.text((72, 90), "코스트코", font=F("Black", 190), fill=RED)
+    d.text((80, 320), "이번주 할인", font=F("Black", 92), fill=INK)
+    y = 470
+    for ln in wrap(d, title, F("Black", 78), W - 160, 2):
+        d.text((80, y), ln, font=F("Black", 78), fill=INK); y += 98
+    d.text((80, y + 14), f"{sub} · {md(TODAY)} 기준", font=F("Bold", 40), fill="#5a4a00")
+    gap = (W - 160 - 5 * 160) / 4
+    for i, x in enumerate(pick):
+        cx = 80 + 80 + i * (160 + gap)
+        d.rounded_rectangle((cx - 80, 820, cx + 80, 980), 36, fill="#ffffff")
+        put_icon(im, d, x, cx, 900, 128)
     d.rectangle((80, H - 260, W - 80, H - 256), fill=INK)
     d.text((80, H - 220), "옆으로 넘겨보세요  →", font=F("Bold", 44), fill=INK)
     foot(d, INK, 1); return im
 
 def card(x, i):
     im, d = base(CREAM)
-    d.text((80, 110), f"{i:02d}", font=F("Black", 110), fill=YEL, stroke_width=3, stroke_fill=INK)
+    costco(d, 80, 80, 64, 40)
     chip = CAT.get(x["c"], x["c"])
     tw = d.textlength(chip, font=F("Bold", 32))
-    d.rounded_rectangle((W - 80 - tw - 56, 135, W - 80, 195), 30, fill=INK)
-    d.text((W - 80 - (tw + 56) / 2, 165), chip, font=F("Bold", 32), fill="#ffffff", anchor="mm")
-    y = 300
-    for ln in wrap(d, x["n"], F("Black", 76), W - 160, 3):
-        d.text((80, y), ln, font=F("Black", 76), fill=INK); y += 98
+    d.rounded_rectangle((W - 80 - tw - 56, 92, W - 80, 152), 30, fill=INK)
+    d.text((W - 80 - (tw + 56) / 2, 122), chip, font=F("Bold", 32), fill="#ffffff", anchor="mm")
+    d.text((80, 190), f"{i:02d}", font=F("Black", 96), fill=YEL, stroke_width=3, stroke_fill=INK)
+    put_icon(im, d, x, W - 80 - 150, 370, 270, ring="#ffffff")
+    y = 330
+    for ln in wrap(d, x["n"], F("Black", 70), 560, 2):
+        d.text((80, y), ln, font=F("Black", 70), fill=INK); y += 90
     tx = 80
-    for t in tags(x):
+    for t in tags(x)[:2]:
         tw = d.textlength(t, font=F("Bold", 34)); bg = RED if t in ("NEW", "곧 마감") else YEL
         d.rounded_rectangle((tx, y + 20, tx + tw + 44, y + 84), 32, fill=bg)
         d.text((tx + (tw + 44) / 2, y + 52), t, font=F("Bold", 34), fill="#ffffff" if bg == RED else INK, anchor="mm"); tx += tw + 60
-    y = max(y + 150, 640)
+    y = max(y + 150, 660)
     d.rounded_rectangle((80, y, 80 + 250, y + 110), 22, fill=RED)
     d.text((205, y + 55), f"-{x['pc']}%", font=F("Black", 64), fill="#ffffff", anchor="mm")
     ot = won(x["o"]); d.text((370, y + 30), ot, font=F("Regular", 48), fill=GRAY)
     ow = d.textlength(ot, font=F("Regular", 48)); d.line((370, y + 58, 370 + ow, y + 58), fill=GRAY, width=4)
-    y += 150
-    d.text((76, y), f"{x['p']:,}", font=F("Black", 150), fill=INK)
-    pw = d.textlength(f"{x['p']:,}", font=F("Black", 150))
-    d.text((90 + pw, y + 72), "원", font=F("Black", 70), fill=INK)
-    y += 200
+    y += 140
+    d.text((76, y), f"{x['p']:,}", font=F("Black", 140), fill=INK)
+    pw = d.textlength(f"{x['p']:,}", font=F("Black", 140))
+    d.text((90 + pw, y + 66), "원", font=F("Black", 66), fill=INK)
+    y += 180
     d.text((80, y), f"{won(x['o'] - x['p'])} 할인" + (f"  ·  {unit(x)}" if unit(x) else ""), font=F("Bold", 40), fill=RED)
     d.rectangle((80, H - 230, W - 80, H - 228), fill=LINE)
     d.text((80, H - 200), f"할인 기간  ~{md(x['_e'])}까지", font=F("Bold", 38), fill=INK)
@@ -162,7 +179,7 @@ def card(x, i):
 
 def outro():
     im, d = base(INK)
-    d.text((80, 220), "이번주 할인", font=F("Bold", 56), fill="#ffffff")
+    d.text((80, 220), "이번주 코스트코 할인", font=F("Bold", 56), fill="#ffffff")
     d.text((76, 300), f"{len(items)}개", font=F("Black", 190), fill=YEL)
     d.text((80, 530), "전부 한 번에 보려면", font=F("Bold", 56), fill="#ffffff")
     d.rounded_rectangle((80, 640, W - 80, 760), 60, fill=YEL)
@@ -204,33 +221,39 @@ def price_block(d, x, y, big=170):
 
 def r_hook():
     im, d = base(YEL, VH)
-    d.rounded_rectangle((80, 480, 560, 560), 40, fill=INK)
-    d.text((320, 520), "코스트코 이번주 할인", font=F("Bold", 38), fill=YEL, anchor="mm")
-    y = 650
-    for ln in wrap(d, title, F("Black", 132), W - 160, 3):
-        d.text((76, y), ln, font=F("Black", 132), fill=INK); y += 165
-    d.text((80, y + 40), "딱 5개만 골랐어요", font=F("Bold", 60), fill=INK)
-    d.text((80, y + 130), f"{md(TODAY)} 기준 · 끝까지 보세요", font=F("Regular", 44), fill="#5a4a00")
+    d.text((70, 360), "코스트코", font=F("Black", 210), fill=RED)
+    d.text((80, 610), "이번주 할인", font=F("Black", 104), fill=INK)
+    y = 790
+    for ln in wrap(d, title, F("Black", 88), W - 160, 2):
+        d.text((80, y), ln, font=F("Black", 88), fill=INK); y += 110
+    d.text((80, y + 20), f"딱 5개만 골랐어요 · {md(TODAY)} 기준", font=F("Bold", 46), fill="#5a4a00")
+    gap = (W - 160 - 5 * 170) / 4
+    for i, x in enumerate(pick):
+        cx = 80 + 85 + i * (170 + gap)
+        d.rounded_rectangle((cx - 85, 1230, cx + 85, 1400), 40, fill="#ffffff")
+        put_icon(im, d, x, cx, 1315, 136)
     return im
 
 def r_item(x, i):
     im, d = base(CREAM, VH)
+    costco(d, 80, 280, 70, 44)
     d.text((80, 400), f"{i} / 5", font=F("Black", 80), fill=YEL, stroke_width=3, stroke_fill=INK)
-    y = 560
-    for ln in wrap(d, x["n"], F("Black", 92), W - 160, 3):
+    put_icon(im, d, x, W - 80 - 170, 500, 300, ring="#ffffff")
+    y = 720
+    for ln in wrap(d, x["n"], F("Black", 92), W - 160, 2):
         d.text((80, y), ln, font=F("Black", 92), fill=INK); y += 118
     tx = 80
-    for t in tags(x):
+    for t in tags(x)[:3]:
         tw = d.textlength(t, font=F("Bold", 38)); bg = RED if t in ("NEW", "곧 마감") else YEL
         d.rounded_rectangle((tx, y + 20, tx + tw + 48, y + 90), 35, fill=bg)
         d.text((tx + (tw + 48) / 2, y + 55), t, font=F("Bold", 38), fill="#ffffff" if bg == RED else INK, anchor="mm"); tx += tw + 64
-    y = price_block(d, x, max(y + 170, 1000))
+    y = price_block(d, x, max(y + 130, 1060), big=160)
     d.text((80, y), f"~{md(x['_e'])}까지  ·  상품번호 {x['id']}", font=F("Bold", 42), fill=GRAY)
     return im
 
 def r_outro():
     im, d = base(INK, VH)
-    d.text((80, 520), "이번주 할인", font=F("Bold", 64), fill="#ffffff")
+    d.text((80, 520), "이번주 코스트코 할인", font=F("Bold", 64), fill="#ffffff")
     d.text((76, 610), f"{len(items)}개", font=F("Black", 220), fill=YEL)
     d.text((80, 890), "전체는 프로필 링크에서", font=F("Bold", 64), fill="#ffffff")
     d.rounded_rectangle((80, 1020, W - 80, 1150), 65, fill=YEL)
@@ -261,19 +284,18 @@ def make_reel(path):
 
 def s_list():
     im, d = base(YEL, VH)
-    d.text((80, 300), f"{md(TODAY)} 코스트코 할인", font=F("Bold", 48), fill=INK)
-    y = 380
-    for ln in wrap(d, title, F("Black", 100), W - 160, 2):
-        d.text((76, y), ln, font=F("Black", 100), fill=INK); y += 125
-    y += 40
+    d.text((70, 230), "코스트코", font=F("Black", 150), fill=RED)
+    d.text((80, 420), f"{md(TODAY)} {title}", font=F("Black", 64), fill=INK)
+    y = 560
     for i, x in enumerate(pick, 1):
-        d.rounded_rectangle((60, y, W - 60, y + 170), 28, fill="#ffffff")
-        nm = wrap(d, x["n"], F("Bold", 46), 560, 1)[0]
-        d.text((100, y + 40), f"{i}. {nm}", font=F("Bold", 46), fill=INK)
-        d.text((100, y + 105), f"~{md(x['_e'])}까지", font=F("Regular", 34), fill=GRAY)
-        d.text((W - 100, y + 30), f"{x['p']:,}원", font=F("Black", 56), fill=INK, anchor="ra")
-        d.text((W - 100, y + 105), f"-{x['pc']}%", font=F("Black", 40), fill=RED, anchor="ra")
-        y += 195
+        d.rounded_rectangle((60, y, W - 60, y + 180), 30, fill="#ffffff")
+        put_icon(im, d, x, 150, y + 90, 120)
+        nm = wrap(d, x["n"], F("Bold", 44), 470, 1)[0]
+        d.text((240, y + 40), nm, font=F("Bold", 44), fill=INK)
+        d.text((240, y + 108), f"~{md(x['_e'])}까지", font=F("Regular", 34), fill=GRAY)
+        d.text((W - 100, y + 32), f"{x['p']:,}원", font=F("Black", 54), fill=INK, anchor="ra")
+        d.text((W - 100, y + 108), f"-{x['pc']}%", font=F("Black", 40), fill=RED, anchor="ra")
+        y += 205
     return im
 
 quiz = pick[0]
@@ -284,22 +306,23 @@ def quiz_opts(x):
     return o[:4] if x["p"] in o[:4] else sorted(o[:3] + [x["p"]])
 def s_quiz():
     im, d = base(CREAM, VH)
-    d.rounded_rectangle((80, 300, 470, 380), 40, fill=RED)
-    d.text((275, 340), "할인가 맞히기", font=F("Black", 44), fill="#ffffff", anchor="mm")
-    y = 450
-    for ln in wrap(d, quiz["n"], F("Black", 96), W - 160, 3):
-        d.text((80, y), ln, font=F("Black", 96), fill=INK); y += 122
-    y += 30
-    ot = f"정상가 {won(quiz['o'])}"; d.text((80, y), ot, font=F("Bold", 54), fill=GRAY)
-    d.text((80, y + 100), "이번 주 할인가는?", font=F("Black", 80), fill=INK)
-    d.text((80, y + 220), "↓ 아래 퀴즈에서 골라보세요", font=F("Bold", 44), fill=RED)
+    costco(d, 80, 260, 70, 44)
+    d.rounded_rectangle((80, 380, 470, 460), 40, fill=RED)
+    d.text((275, 420), "할인가 맞히기", font=F("Black", 44), fill="#ffffff", anchor="mm")
+    put_icon(im, d, quiz, W / 2, 700, 340, ring="#ffffff")
+    y = 960
+    for ln in wrap(d, quiz["n"], F("Black", 88), W - 160, 2):
+        d.text((80, y), ln, font=F("Black", 88), fill=INK); y += 110
+    d.text((80, y + 10), f"정상가 {won(quiz['o'])}", font=F("Bold", 52), fill=GRAY)
+    d.text((80, y + 100), "이번 주 할인가는?", font=F("Black", 78), fill=INK)
+    d.text((80, y + 210), "↓ 아래 퀴즈에서 골라보세요", font=F("Bold", 44), fill=RED)
     return im
 
 def s_link():
     im, d = base(INK, VH)
     d.text((80, 420), "오늘 고른 5개 말고도", font=F("Bold", 62), fill="#ffffff")
     d.text((76, 510), f"{len(items)}개", font=F("Black", 230), fill=YEL)
-    d.text((80, 800), "이번 주 코스트코 할인", font=F("Bold", 62), fill="#ffffff")
+    d.text((80, 800), "이번 주 코스트코 할인", font=F("Black", 66), fill=YEL)
     d.text((80, 880), "한 번에 다 볼 수 있어요", font=F("Bold", 62), fill="#ffffff")
     d.text((80, 1030), "↓ 링크 눌러서 확인", font=F("Black", 60), fill=YEL)
     return im
