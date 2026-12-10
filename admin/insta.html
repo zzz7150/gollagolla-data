@@ -13,38 +13,63 @@ header{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-c
 main{max-width:900px;margin:0 auto;padding:16px}
 select,button{font:700 16px inherit;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
 button{background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.tabs{display:flex;gap:6px;margin:12px 0}.tabs button{flex:1;background:var(--paper);color:var(--ink);border:2px solid var(--line)}.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .imgs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.imgs a{flex:0 0 min(80%,320px);scroll-snap-align:start}.imgs img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.imgs a{flex:0 0 min(80%,320px);scroll-snap-align:start}.imgs.tall a{flex-basis:min(60%,240px)}.imgs img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+video{width:min(100%,300px);border-radius:10px;display:block;background:#000}
 pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.6 inherit}
-.hint{font-size:14px;color:var(--mute)}
+.hint{font-size:14px;color:var(--mute)}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><b>인스타 카드뉴스</b><a href="./">관리자 홈</a></header>
+<header><b>인스타 콘텐츠</b><a href="./">관리자 홈</a></header>
 <main>
-  <div class="row"><select id="day"></select><button id="share">한 번에 저장·공유</button><button id="copy">캡션 복사</button><span id="msg" class="hint"></span></div>
-  <p class="hint">폰: "한 번에 저장·공유" → 캡션 자동 복사 + 7장 공유창 → 인스타(또는 "이미지 저장") 선택 → 캡션 붙여넣기</p>
-  <div class="imgs" id="imgs"></div>
-  <pre id="cap"></pre>
+  <div class="row"><select id="day"></select><span id="msg" class="hint"></span></div>
+  <div class="tabs"><button data-t="feed" class="on">피드</button><button data-t="reel">릴스</button><button data-t="story">스토리</button></div>
+
+  <section id="feed">
+    <div class="row"><button data-share="feed">7장 한 번에 저장·공유</button><button data-copy="caption">캡션 복사</button></div>
+    <p class="hint">공유창 → 인스타(또는 "이미지 저장") → 01~07 순서로 선택, 비율 4:5 → 캡션 붙여넣기</p>
+    <div class="imgs" id="feedImgs"></div><pre id="caption"></pre>
+  </section>
+
+  <section id="reel" hidden>
+    <div class="row"><button data-share="reel">영상 저장·공유</button><button data-copy="reel_caption">릴스 캡션 복사</button></div>
+    <p class="hint">릴스 → 영상 선택 → <b>음악은 인스타에서 요즘 뜨는 곡으로 추가</b>(노출에 유리, 추정) → 캡션 붙여넣기. 영상 안 보이는 날은 피드만 올려도 돼.</p>
+    <video id="reelVid" controls playsinline muted></video><pre id="reel_caption"></pre>
+  </section>
+
+  <section id="story" hidden>
+    <div class="row"><button data-share="story">3장 저장·공유</button></div>
+    <p class="hint">한 장씩 스토리에 올리고, 아래 안내대로 스티커만 붙이면 돼.</p>
+    <div class="imgs tall" id="storyImgs"></div><pre id="story_guide"></pre>
+  </section>
 </main>
 <script>
-let D=[];const $=id=>document.getElementById(id);
-function show(i){const d=D[i];if(!d)return;
-  $("imgs").innerHTML=d.imgs.map(f=>`<a href="insta/${d.date}/${f}" download="${d.date}_${f}"><img src="insta/${d.date}/${f}?v=${d.date}" alt="${f}" loading="lazy"></a>`).join("");
-  $("cap").textContent=d.caption}
+let D=[],cur=0;const $=id=>document.getElementById(id);
+const src=(d,f)=>`insta/${d.date}/${f}`;
+const tiles=(d,fs)=>fs.map(f=>`<a href="${src(d,f)}" download="${d.date}_${f}"><img src="${src(d,f)}?v=${d.date}" alt="${f}" loading="lazy"></a>`).join("");
+function show(i){cur=i;const d=D[i];if(!d)return;
+  $("feedImgs").innerHTML=tiles(d,d.imgs);$("caption").textContent=d.caption;
+  $("reelVid").src=d.reel?src(d,d.reel)+"?v="+d.date:"";$("reelVid").hidden=!d.reel;$("reel_caption").textContent=d.reel_caption||"이 날은 릴스가 없어요.";
+  $("storyImgs").innerHTML=tiles(d,d.stories||[]);$("story_guide").textContent=d.story_guide||"이 날은 스토리가 없어요.";}
 fetch("insta/index.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;
   $("day").innerHTML=D.map((d,i)=>`<option value="${i}">${d.date} · ${d.title}</option>`).join("");show(0)})
- .catch(()=>{$("cap").textContent="아직 만든 카드가 없어요."});
+ .catch(()=>{$("caption").textContent="아직 만든 카드가 없어요."});
 $("day").onchange=e=>show(+e.target.value);
-let cur=0;$("day").addEventListener("change",e=>cur=+e.target.value);
-$("share").onclick=async()=>{const d=D[cur];if(!d)return;
-  try{await navigator.clipboard.writeText(d.caption)}catch(e){}
-  const files=await Promise.all(d.imgs.map(async f=>new File([await (await fetch(`insta/${d.date}/${f}`)).blob()],`${d.date}_${f}`,{type:"image/png"})));
-  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});$("msg").textContent="캡션 복사됨"}catch(e){}return}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["feed","reel","story"].forEach(t=>$(t).hidden=t!==b.dataset.t)});
+const copy=t=>navigator.clipboard.writeText(t).then(()=>$("msg").textContent="복사됨").catch(()=>{});
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent));
+document.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{const d=D[cur];if(!d)return;const t=b.dataset.share;
+  const fs=t==="feed"?d.imgs:t==="reel"?(d.reel?[d.reel]:[]):(d.stories||[]);if(!fs.length)return;
+  if(t==="feed")await copy(d.caption);if(t==="reel")await copy(d.reel_caption);
+  $("msg").textContent="불러오는 중…";
+  const files=await Promise.all(fs.map(async f=>{const bl=await (await fetch(src(d,f))).blob();return new File([bl],`${d.date}_${f}`,{type:f.endsWith(".mp4")?"video/mp4":"image/png"})}));
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});$("msg").textContent=t==="story"?"":"캡션 복사됨"}catch(e){$("msg").textContent=""}return}
   for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();await new Promise(r=>setTimeout(r,300))}
-  $("msg").textContent="7장 다운로드 + 캡션 복사됨"};
-$("copy").onclick=()=>navigator.clipboard.writeText($("cap").textContent).then(()=>{$("msg").textContent="복사됨"});
+  $("msg").textContent="다운로드 완료"});
 </script>
 </body>
 </html>

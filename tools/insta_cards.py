@@ -1,8 +1,10 @@
 # 골라골라 인스타 카드뉴스 생성기 (매일 1세트)
 # 사용: python3 tools/insta_cards.py [YYYY-MM-DD]   (저장소 루트, deals.json 기준. 날짜 없으면 오늘 KST)
-# 결과: admin/insta/<날짜>/01~07.png (1080x1350) + caption.txt + meta.json, admin/insta/index.json (admin/insta.html에서 보기)
+# 결과: admin/insta/<날짜>/ 피드 01~07.png(1080x1350)+caption.txt / 릴스 reel.mp4(1080x1920, 음악 없음)+reel.txt
+#       / 스토리 s1~s3.png(1080x1920)+story.txt / meta.json, admin/insta/index.json (admin/insta.html에서 보기)
+# 릴스 영상은 ffmpeg 필요(없으면 건너뜀)
 # 요일별 주제 고정, 최근 6일 안에 올린 상품은 빼고 고름. 14일 지난 폴더는 자동 삭제.
-import csv, glob, json, os, re, sys, shutil
+import csv, glob, json, os, re, sys, shutil, subprocess, tempfile
 from datetime import date, datetime, timedelta, timezone
 from PIL import Image, ImageDraw, ImageFont
 
@@ -86,8 +88,8 @@ def wrap(d, text, font, maxw, maxl):
         lines = lines[:maxl]; lines[-1] = lines[-1].rstrip()[:-1] + "…"
     return lines
 
-def base(bg):
-    im = Image.new("RGB", (W, H), bg); return im, ImageDraw.Draw(im)
+def base(bg, h=H):
+    im = Image.new("RGB", (W, h), bg); return im, ImageDraw.Draw(im)
 
 def foot(d, fg, n):
     d.text((80, H - 110), "@gollagollakr", font=F("Black", 34), fill=fg)
@@ -185,6 +187,148 @@ cap = "\n".join(lines)
 open(os.path.join(day, "caption.txt"), "w", encoding="utf-8").write(cap)
 json.dump({"date": TODAY.isoformat(), "title": title, "ids": [x["id"] for x in pick]}, open(os.path.join(day, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
+
+# ---------- 릴스(9:16 영상) · 스토리(9:16 이미지) ----------
+VH = 1920  # 위 250px·아래 420px은 인스타 버튼에 가려지니 글자는 그 사이에
+
+def price_block(d, x, y, big=170):
+    d.rounded_rectangle((80, y, 330, y + 110), 22, fill=RED)
+    d.text((205, y + 55), f"-{x['pc']}%", font=F("Black", 64), fill="#ffffff", anchor="mm")
+    ot = won(x["o"]); d.text((370, y + 30), ot, font=F("Regular", 50), fill=GRAY)
+    ow = d.textlength(ot, font=F("Regular", 50)); d.line((370, y + 60, 370 + ow, y + 60), fill=GRAY, width=4)
+    y += 140
+    d.text((76, y), f"{x['p']:,}", font=F("Black", big), fill=INK)
+    pw = d.textlength(f"{x['p']:,}", font=F("Black", big))
+    d.text((90 + pw, y + big * 0.48), "원", font=F("Black", 76), fill=INK)
+    return y + big + 40
+
+def r_hook():
+    im, d = base(YEL, VH)
+    d.rounded_rectangle((80, 480, 560, 560), 40, fill=INK)
+    d.text((320, 520), "코스트코 이번주 할인", font=F("Bold", 38), fill=YEL, anchor="mm")
+    y = 650
+    for ln in wrap(d, title, F("Black", 132), W - 160, 3):
+        d.text((76, y), ln, font=F("Black", 132), fill=INK); y += 165
+    d.text((80, y + 40), "딱 5개만 골랐어요", font=F("Bold", 60), fill=INK)
+    d.text((80, y + 130), f"{md(TODAY)} 기준 · 끝까지 보세요", font=F("Regular", 44), fill="#5a4a00")
+    return im
+
+def r_item(x, i):
+    im, d = base(CREAM, VH)
+    d.text((80, 400), f"{i} / 5", font=F("Black", 80), fill=YEL, stroke_width=3, stroke_fill=INK)
+    y = 560
+    for ln in wrap(d, x["n"], F("Black", 92), W - 160, 3):
+        d.text((80, y), ln, font=F("Black", 92), fill=INK); y += 118
+    tx = 80
+    for t in tags(x):
+        tw = d.textlength(t, font=F("Bold", 38)); bg = RED if t in ("NEW", "곧 마감") else YEL
+        d.rounded_rectangle((tx, y + 20, tx + tw + 48, y + 90), 35, fill=bg)
+        d.text((tx + (tw + 48) / 2, y + 55), t, font=F("Bold", 38), fill="#ffffff" if bg == RED else INK, anchor="mm"); tx += tw + 64
+    y = price_block(d, x, max(y + 170, 1000))
+    d.text((80, y), f"~{md(x['_e'])}까지  ·  상품번호 {x['id']}", font=F("Bold", 42), fill=GRAY)
+    return im
+
+def r_outro():
+    im, d = base(INK, VH)
+    d.text((80, 520), "이번주 할인", font=F("Bold", 64), fill="#ffffff")
+    d.text((76, 610), f"{len(items)}개", font=F("Black", 220), fill=YEL)
+    d.text((80, 890), "전체는 프로필 링크에서", font=F("Bold", 64), fill="#ffffff")
+    d.rounded_rectangle((80, 1020, W - 80, 1150), 65, fill=YEL)
+    d.text((W / 2, 1085), "gollagolla.kr", font=F("Black", 60), fill=INK, anchor="mm")
+    d.text((80, 1260), "팔로우하면 매일 5개씩", font=F("Bold", 52), fill="#cdc3b9")
+    d.text((80, 1340), "@gollagollakr", font=F("Black", 60), fill=YEL)
+    return im
+
+def make_reel(path):
+    if not shutil.which("ffmpeg"): print("ffmpeg 없음: 릴스 건너뜀"); return False
+    frames = [(r_hook(), 2.2)] + [(r_item(x, i + 1), 2.4) for i, x in enumerate(pick)] + [(r_outro(), 2.6)]
+    T = 0.3  # 넘김 효과 길이
+    with tempfile.TemporaryDirectory() as tmp:
+        args, flt, off, prev = [], [], 0.0, "0:v"
+        for k, (im, dur) in enumerate(frames):
+            f = os.path.join(tmp, f"{k}.png"); im.save(f)
+            args += ["-loop", "1", "-t", f"{dur + T:.2f}", "-i", f]
+        for k in range(1, len(frames)):
+            off += frames[k - 1][1]
+            out = f"v{k}"
+            flt.append(f"[{prev}][{k}:v]xfade=transition=slideleft:duration={T}:offset={off:.2f}[{out}]")
+            prev = out
+        flt.append(f"[{prev}]format=yuv420p,fps=30[o]")
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"] + args + ["-filter_complex", ";".join(flt), "-map", "[o]",
+               "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-tune", "stillimage", "-movflags", "+faststart", path]
+        subprocess.run(cmd, check=True)
+    return True
+
+def s_list():
+    im, d = base(YEL, VH)
+    d.text((80, 300), f"{md(TODAY)} 코스트코 할인", font=F("Bold", 48), fill=INK)
+    y = 380
+    for ln in wrap(d, title, F("Black", 100), W - 160, 2):
+        d.text((76, y), ln, font=F("Black", 100), fill=INK); y += 125
+    y += 40
+    for i, x in enumerate(pick, 1):
+        d.rounded_rectangle((60, y, W - 60, y + 170), 28, fill="#ffffff")
+        nm = wrap(d, x["n"], F("Bold", 46), 560, 1)[0]
+        d.text((100, y + 40), f"{i}. {nm}", font=F("Bold", 46), fill=INK)
+        d.text((100, y + 105), f"~{md(x['_e'])}까지", font=F("Regular", 34), fill=GRAY)
+        d.text((W - 100, y + 30), f"{x['p']:,}원", font=F("Black", 56), fill=INK, anchor="ra")
+        d.text((W - 100, y + 105), f"-{x['pc']}%", font=F("Black", 40), fill=RED, anchor="ra")
+        y += 195
+    return im
+
+quiz = pick[0]
+def quiz_opts(x):
+    r = lambda v: max(990, int(round(v / 1000.0)) * 1000 - 10)
+    o = sorted({x["p"], r(x["p"] * 0.82), r(x["p"] * 1.18), x["o"]})
+    while len(o) < 4: o = sorted(set(o) | {r(o[-1] * 1.1)})
+    return o[:4] if x["p"] in o[:4] else sorted(o[:3] + [x["p"]])
+def s_quiz():
+    im, d = base(CREAM, VH)
+    d.rounded_rectangle((80, 300, 470, 380), 40, fill=RED)
+    d.text((275, 340), "할인가 맞히기", font=F("Black", 44), fill="#ffffff", anchor="mm")
+    y = 450
+    for ln in wrap(d, quiz["n"], F("Black", 96), W - 160, 3):
+        d.text((80, y), ln, font=F("Black", 96), fill=INK); y += 122
+    y += 30
+    ot = f"정상가 {won(quiz['o'])}"; d.text((80, y), ot, font=F("Bold", 54), fill=GRAY)
+    d.text((80, y + 100), "이번 주 할인가는?", font=F("Black", 80), fill=INK)
+    d.text((80, y + 220), "↓ 아래 퀴즈에서 골라보세요", font=F("Bold", 44), fill=RED)
+    return im
+
+def s_link():
+    im, d = base(INK, VH)
+    d.text((80, 420), "오늘 고른 5개 말고도", font=F("Bold", 62), fill="#ffffff")
+    d.text((76, 510), f"{len(items)}개", font=F("Black", 230), fill=YEL)
+    d.text((80, 800), "이번 주 코스트코 할인", font=F("Bold", 62), fill="#ffffff")
+    d.text((80, 880), "한 번에 다 볼 수 있어요", font=F("Bold", 62), fill="#ffffff")
+    d.text((80, 1030), "↓ 링크 눌러서 확인", font=F("Black", 60), fill=YEL)
+    return im
+
+reel_ok = make_reel(os.path.join(day, "reel.mp4"))
+for n, im in enumerate([s_list(), s_quiz(), s_link()], 1):
+    im.save(os.path.join(day, f"s{n}.png"), optimize=True)
+
+HOOK = {0: "이번 주 코스트코 새 할인, 이거부터 보세요", 1: "코스트코 이번 주 장바구니에 담을 식품", 2: "코스트코 만원 이하로 건지는 할인템",
+        3: "코스트코 생활용품 지금 쟁여야 하는 이유", 4: "주말 전에 사두면 좋은 코스트코 간식", 5: "코스트코 이번 주 제일 많이 깎아주는 것",
+        6: "이번 주 끝나는 코스트코 할인, 놓치지 마세요"}
+reel = [HOOK[TODAY.weekday()], ""] + [f"{i}. {x['n']} {won(x['p'])} (-{x['pc']}%)" for i, x in enumerate(pick, 1)]
+reel += ["", f"전체 {len(items)}개는 프로필 링크에서 확인하세요.", "저장해두고 장볼 때 꺼내보세요 📌", "",
+         f"#코스트코 #코스트코할인 #코스트코추천템 #코스트코장보기 {HT[TODAY.weekday()]} #장보기 #살림 #골라골라"]
+open(os.path.join(day, "reel.txt"), "w", encoding="utf-8").write("\n".join(reel))
+opts = quiz_opts(quiz)
+story = ["[스토리 1] s1.png",
+         f"- 스티커 없이 그대로 올리기. 원하면 '@gollagollakr' 언급 스티커만.",
+         "", "[스토리 2] s2.png  ← 퀴즈 스티커",
+         f"- 퀴즈 질문: {quiz['n']} 할인가는?",
+         "- 보기: " + " / ".join(won(v) for v in opts),
+         f"- 정답: {won(quiz['p'])}",
+         "", "[스토리 3] s3.png  ← 링크 스티커",
+         "- 링크: https://gollagolla.kr",
+         "- 스티커 문구: 이번주 할인 전체 보기",
+         "- 위치: '↓ 링크 눌러서 확인' 바로 아래",
+         "", "※ 오늘 피드 올린 뒤 '게시물 공유 → 스토리'로 표지를 한 장 더 올리면 피드로 넘어오는 사람이 늘어요."]
+open(os.path.join(day, "story.txt"), "w", encoding="utf-8").write("\n".join(story))
+
 # 14일 지난 폴더 정리 + 목록
 idx = []
 for nm in sorted(os.listdir(OUT), reverse=True):
@@ -192,7 +336,11 @@ for nm in sorted(os.listdir(OUT), reverse=True):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", nm) or not os.path.isdir(p): continue
     if (TODAY - date.fromisoformat(nm)).days > 14: shutil.rmtree(p); continue
     m = json.load(open(os.path.join(p, "meta.json"), encoding="utf-8"))
-    idx.append({"date": nm, "title": m["title"], "caption": open(os.path.join(p, "caption.txt"), encoding="utf-8").read(),
-                "imgs": sorted(f for f in os.listdir(p) if f.endswith(".png"))})
+    rd = lambda f: open(os.path.join(p, f), encoding="utf-8").read() if os.path.exists(os.path.join(p, f)) else ""
+    fs = sorted(os.listdir(p))
+    idx.append({"date": nm, "title": m["title"], "caption": rd("caption.txt"),
+                "imgs": [f for f in fs if re.fullmatch(r"\d+\.png", f)],
+                "reel": "reel.mp4" if "reel.mp4" in fs else "", "reel_caption": rd("reel.txt"),
+                "stories": [f for f in fs if re.fullmatch(r"s\d\.png", f)], "story_guide": rd("story.txt")})
 json.dump(idx, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print(f"{TODAY} {title}: " + ", ".join(x["n"] for x in pick))

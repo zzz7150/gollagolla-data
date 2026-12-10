@@ -1,8 +1,8 @@
-# 매일 06:37 KST 인스타 카드 생성 → admin/insta 커밋 → Pages 재빌드
+# 매일 00:37 KST 인스타 카드 생성 → admin/insta 커밋 → Pages 재빌드
 name: insta-cards
 on:
   schedule:
-    - cron: "37 21 * * *"   # UTC 21:37 = KST 06:37
+    - cron: "37 15 * * *"   # UTC 15:37 = KST 00:37 (GitHub 예약은 몇 시간 밀릴 수 있어 아침 전에 끝나게 자정 직후)
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
+      - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - run: python3 tools/insta_cards.py
       - name: commit
         run: |
