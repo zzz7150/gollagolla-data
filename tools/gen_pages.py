@@ -119,6 +119,7 @@ CPP = os.path.join(ROOT, "coupang.json")   # 쿠팡 탭(12-12): tools/coupang_de
 CPD = json.load(open(CPP, encoding="utf-8")) if os.path.exists(CPP) else {"meta": {}, "items": []}
 CP = [x for x in CPD.get("items", []) if x.get("n") and x.get("url")]
 CSS += '.st[href="/coupang/"]{border-color:#d62b1f;color:#d62b1f}.st.on[href="/coupang/"]{background:#d62b1f;color:#fff;border-color:#d62b1f}'
+CSS += ".top{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}.top a{display:inline-flex;align-items:center;gap:8px}.top a small{font-weight:700;font-size:15px;background:#fff;color:var(--red);padding:2px 8px;border-radius:4px}.top .slg{font-size:15px;font-weight:600;opacity:.95}@media(max-width:700px){.top .slg{display:none}}"  # 머리줄 배지·멘트(12-12)
 STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [("ikea/", "이케아")] + ([("coupang/", "쿠팡")] if CP else [])  # 이마트는 emart.json(Aside 수집)에 행사 중 상품 있을 때만
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
@@ -140,7 +141,7 @@ def page(path, title, desc, h1, lead, rows, extra_nav=True):
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>/* 구매 버튼 클릭 집계(이동은 막지 않음) */document.addEventListener("click",e=>{{const a=e.target.closest("a.cp,a.gbtn");if(!a)return;const card=a.closest("article,.row,.it,.hot,.pick");const code=(card&&(card.dataset.id||(card.querySelector(".code")||{{}}).textContent)||"").replace(/[^\\d]/g,"");const who=a.classList.contains("naver")?"naver":"coupang";try{{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({{path:"click/"+who,event:true}}),window.goatcounter.count({{path:"click/"+who+(code?"/"+code:""),title:(card&&(card.querySelector("b,.nm,h3")||{{}}).textContent||"").trim().slice(0,60),event:true}})}}catch(_){{}}}},true);</script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}</style></head><body>
 <div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-<header class="top"><a href="/">골라골라</a></header>{stores("")}<main><h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p><nav class="nav">{nav}</nav>
+<header class="top"><a href="/">골라골라 <small>이번주 할인 전단</small></a><span class="slg">마트 가기 전, 시동 걸기 전에 1분만 보고 가세요</span></header>{stores("")}<main><h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p><nav class="nav">{nav}</nav>
 <p class="mt">가격은 코스트코 매장 행사가예요. 지점마다 행사·재고가 다를 수 있어요. ‘쿠팡’ 버튼은 제휴 링크이고 쿠팡 가격·용량은 다를 수 있어요.</p>
 <ol>{''.join(row(i+1, x) for i, x in enumerate(rows))}</ol>
 <a class="cta" href="/">이번 주 할인 {len(items)}개 전체 보기 →</a></main>
@@ -239,7 +240,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.cp");if(
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}{IK_CSS_ALL}{FLY_CSS}</style></head><body>
-<header class="top"><a href="/">골라골라</a></header>{stores("ikea/")}<main><h1>이케아 할인 모아보기</h1><p class="lead">{esc(lead)}</p>
+<header class="top"><a href="/">골라골라 <small>이번주 할인 전단</small></a><span class="slg">마트 가기 전, 시동 걸기 전에 1분만 보고 가세요</span></header>{stores("ikea/")}<main><h1>이케아 할인 모아보기</h1><p class="lead">{esc(lead)}</p>
 <p class="mt">이케아 코리아 온라인 기준 가격이에요. 매장·재고에 따라 다를 수 있고, 기간 한정 할인은 재고 소진 시 일찍 끝날 수 있어요.</p>
 {fly_box("지금 이케아 행사", IK_CHK, IK_PICS, "출처: IKEA", True)}{ctl}<ol id="ik_list">{''.join(irow(i+1, x) for i, x in enumerate(ik[:40]))}</ol><button type="button" class="more" id="ik_more">더 보기</button>
 <a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
@@ -258,7 +259,7 @@ def info(path, title, desc, h1, body_html):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{INFO_CSS}</style></head><body>
-<header class="top"><a href="/">골라골라</a></header><main><h1>{esc(h1)}</h1>
+<header class="top"><a href="/">골라골라 <small>이번주 할인 전단</small></a><span class="slg">마트 가기 전, 시동 걸기 전에 1분만 보고 가세요</span></header><main><h1>{esc(h1)}</h1>
 {body_html}
 <a class="cta" href="/">이번 주 코스트코 할인 보러 가기 →</a></main>
 <footer>{FOOT_LINKS}<br>골라골라는 코스트코 공식 사이트가 아니에요</footer></body></html>"""
@@ -320,7 +321,7 @@ open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE 
 <title>페이지를 찾을 수 없어요 | 골라골라</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}</style></head><body>
-<header class="top"><a href="/">골라골라</a></header><main><h1>앗, 없는 페이지예요</h1>
+<header class="top"><a href="/">골라골라 <small>이번주 할인 전단</small></a><span class="slg">마트 가기 전, 시동 걸기 전에 1분만 보고 가세요</span></header><main><h1>앗, 없는 페이지예요</h1>
 <p class="lead">주소가 바뀌었거나 지난 행사 페이지일 수 있어요. 이번 주 할인은 아래에서 골라보세요.</p>
 <a class="cta" href="/">이번 주 코스트코 할인 {len(items)}개 보기 →</a><nav class="nav">{nav404}</nav></main>
 <footer>{FOOT_LINKS}<br>골라골라는 코스트코 공식 사이트가 아니에요</footer></body></html>""")
@@ -364,7 +365,7 @@ fetch("/emart/data.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return 
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{IK_CSS_ALL}{FLY_CSS}</style></head><body>
-{'<div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>' if any(x.get("cp") for x in em) else ""}<header class="top"><a href="/">골라골라</a></header>{stores("emart/")}<main><h1>{"지난 이마트 전단" if EM_OLD else "이번 주 이마트 전단 할인"}</h1>{'<p class="old">⚠ 지난 전단이에요. 행사가 끝나서 지금 가격은 다를 수 있어요. 새 전단은 곧 올라와요.</p>' if EM_OLD else ""}<p class="lead" id="em_per">{esc(per)} 전단 · {esc(emm.get('updated',''))} 확인</p>
+{'<div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>' if any(x.get("cp") for x in em) else ""}<header class="top"><a href="/">골라골라 <small>이번주 할인 전단</small></a><span class="slg">마트 가기 전, 시동 걸기 전에 1분만 보고 가세요</span></header>{stores("emart/")}<main><h1>{"지난 이마트 전단" if EM_OLD else "이번 주 이마트 전단 할인"}</h1>{'<p class="old">⚠ 지난 전단이에요. 행사가 끝나서 지금 가격은 다를 수 있어요. 새 전단은 곧 올라와요.</p>' if EM_OLD else ""}<p class="lead" id="em_per">{esc(per)} 전단 · {esc(emm.get('updated',''))} 확인</p>
 <p class="mt">이마트 앱 전단 기준이에요. 지점마다 행사·재고가 다를 수 있고, 카드·포인트 같은 조건이 붙은 가격은 조건을 같이 적었어요.{' ‘쿠팡’ 버튼은 제휴 링크이고 쿠팡 가격·용량은 다를 수 있어요.' if any(x.get('cp') for x in em) else ''}</p>
 {fly_box("이번 주 이마트 전단", per, EM_PICS, "출처: 이마트 전단")}{ctl}<ol id="em_list">{''.join(erow(i+1, x) for i, x in enumerate(em[:60]))}</ol><button type="button" class="more" id="em_more">더 보기</button>
 <a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
@@ -399,7 +400,7 @@ if CP:
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{IK_CSS_ALL}{CP_CSS}</style></head><body>
-<div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div><header class="top"><a href="/">골라골라</a></header>{stores("coupang/")}<main><h1>오늘의 쿠팡 특가</h1><p class="lead">쿠팡 골드박스 · 매일 오전 7:30 바뀜 · {esc(cupd)} 확인</p>
+<div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div><header class="top"><a href="/">골라골라 <small>이번주 할인 전단</small></a><span class="slg">마트 가기 전, 시동 걸기 전에 1분만 보고 가세요</span></header>{stores("coupang/")}<main><h1>오늘의 쿠팡 특가</h1><p class="lead">쿠팡 골드박스 · 매일 오전 7:30 바뀜 · {esc(cupd)} 확인</p>
 <p class="mt">쿠팡이 매일 고르는 오늘의 특가 중 생활용품·식품처럼 자주 사는 상품을 먼저 골랐어요. 가격은 확인한 시각 기준이라 쿠팡에서 바뀔 수 있어요.</p>
 {sec_g}{sec_b}
 <a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
