@@ -48,14 +48,16 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
 </main>
 <script>
 let D=[],cur=0;const $=id=>document.getElementById(id);
-const src=(d,f)=>`insta/${d.date}/${f}`;
-const tiles=(d,fs)=>fs.map(f=>`<a href="${src(d,f)}" download="${d.date}_${f}"><img src="${src(d,f)}?v=${d.date}" alt="${f}" loading="lazy"></a>`).join("");
+const src=(d,f)=>`insta/${d.date}/${f}?v=${d.v||d.date}`;
+const tiles=(d,fs)=>fs.map(f=>`<a href="${src(d,f)}" download="${d.date}_${f}"><img src="${src(d,f)}" alt="${f}" loading="lazy"></a>`).join("");
 function show(i){cur=i;const d=D[i];if(!d)return;
   $("feedImgs").innerHTML=tiles(d,d.imgs);$("caption").textContent=d.caption;
-  $("reelVid").src=d.reel?src(d,d.reel)+"?v="+d.date:"";$("reelVid").hidden=!d.reel;$("reel_caption").textContent=d.reel_caption||"이 날은 릴스가 없어요.";
+  $("reelVid").src=d.reel?src(d,d.reel):"";$("reelVid").hidden=!d.reel;$("reel_caption").textContent=d.reel_caption||"이 날은 릴스가 없어요.";
   $("storyImgs").innerHTML=tiles(d,d.stories||[]);$("story_guide").textContent=d.story_guide||"이 날은 스토리가 없어요.";}
 fetch("insta/index.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;
-  $("day").innerHTML=D.map((d,i)=>`<option value="${i}">${d.date} · ${d.title}</option>`).join("");show(0)})
+  const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  $("day").innerHTML=D.map((d,i)=>`<option value="${i}">${d.date}${d.date===today?" (오늘)":d.date>today?" (내일 것 미리)":""} · ${d.title}</option>`).join("");
+  const t=Math.max(0,D.findIndex(d=>d.date<=today));$("day").value=t;show(t)})
  .catch(()=>{$("caption").textContent="아직 만든 카드가 없어요."});
 $("day").onchange=e=>show(+e.target.value);
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));

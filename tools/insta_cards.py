@@ -206,7 +206,7 @@ lines += ["", "📌 누구보다 빠른 코스트코 할인 전단, 매주 월�
           tags5()]
 cap = "\n".join(lines)
 open(os.path.join(day, "caption.txt"), "w", encoding="utf-8").write(cap)
-json.dump({"date": TODAY.isoformat(), "title": title, "ids": [x["id"] for x in pick]}, open(os.path.join(day, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
+json.dump({"date": TODAY.isoformat(), "title": title, "ids": [x["id"] for x in pick], "v": datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")}, open(os.path.join(day, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 
 # ---------- 릴스(9:16 영상) · 스토리(9:16 이미지) ----------
@@ -367,7 +367,7 @@ for nm in sorted(os.listdir(OUT), reverse=True):
     m = json.load(open(os.path.join(p, "meta.json"), encoding="utf-8"))
     rd = lambda f: open(os.path.join(p, f), encoding="utf-8").read() if os.path.exists(os.path.join(p, f)) else ""
     fs = sorted(os.listdir(p))
-    idx.append({"date": nm, "title": m["title"], "caption": rd("caption.txt"),
+    idx.append({"date": nm, "title": m["title"], "v": m.get("v", nm), "caption": rd("caption.txt"),
                 "imgs": [f for f in fs if re.fullmatch(r"\d+\.png", f)],
                 "reel": "reel.mp4" if "reel.mp4" in fs else "", "reel_caption": rd("reel.txt"),
                 "stories": [f for f in fs if re.fullmatch(r"s\d\.png", f)], "story_guide": rd("story.txt")})

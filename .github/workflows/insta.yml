@@ -1,12 +1,17 @@
-# 매일 인스타 카드 생성 → admin/insta 커밋 → Pages 재빌드
-# GitHub 예약은 몇 시간 밀리거나 빠질 때가 있어서 여러 번 걸어두고, 오늘 것이 이미 있으면 바로 끝냄
+# 인스타 카드(피드·릴스·스토리) 생성 → admin/insta 커밋 → Pages 재빌드
+# GitHub 예약은 10시간 넘게 밀릴 때가 많아서: 돌 때마다 '오늘 것'이 없으면 만들고, '내일 것'도 미리 만들어 둠
+# (월요일 것은 새 주간 전단이 들어와야 하니 미리 안 만들고, deals.json이 바뀌면 오늘 것을 다시 만듦)
 name: insta-cards
 on:
   schedule:
     - cron: "37 15 * * *"   # KST 00:37
-    - cron: "17 18 * * *"   # KST 03:17
     - cron: "47 20 * * *"   # KST 05:47
-    - cron: "23 22 * * *"   # KST 07:23
+    - cron: "7 0 * * *"     # KST 09:07
+    - cron: "37 4 * * *"    # KST 13:37
+    - cron: "17 10 * * *"   # KST 19:17
+  push:
+    branches: [main]
+    paths: [deals.json]
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,32 +22,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: already done today?
-        id: chk
+      - name: what to make
+        id: plan
         run: |
-          d=admin/insta/$(TZ=Asia/Seoul date +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "$d/reel.mp4" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          T=$(TZ=Asia/Seoul date +%F); N=$(TZ=Asia/Seoul date -d tomorrow +%F); NDOW=$(TZ=Asia/Seoul date -d tomorrow +%u)
+          todo=""
+          if [ "${{ github.event_name }}" != "schedule" ] || [ ! -f "admin/insta/$T/reel.mp4" ]; then todo="$T"; fi
+          if [ "$NDOW" != "1" ] && [ ! -f "admin/insta/$N/reel.mp4" ]; then todo="$todo $N"; fi
+          echo "todo=$todo" >> "$GITHUB_OUTPUT"; echo "만들 날짜: ${todo:-없음}"
       - uses: actions/setup-python@v5
-        if: steps.chk.outputs.skip != '1'
+        if: steps.plan.outputs.todo != ''
         with:
           python-version: "3.12"
       - run: pip install pillow
-        if: steps.chk.outputs.skip != '1'
+        if: steps.plan.outputs.todo != ''
       - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-        if: steps.chk.outputs.skip != '1'
-      - run: python3 tools/insta_cards.py
-        if: steps.chk.outputs.skip != '1'
+        if: steps.plan.outputs.todo != ''
+      - run: for d in ${{ steps.plan.outputs.todo }}; do python3 tools/insta_cards.py "$d"; done
+        if: steps.plan.outputs.todo != ''
       - name: commit
-        if: steps.chk.outputs.skip != '1'
+        if: steps.plan.outputs.todo != ''
         run: |
           git config user.name "gollagolla-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add admin/insta
           git diff --cached --quiet && exit 0
-          git commit -m "insta $(TZ=Asia/Seoul date +%F)"
+          git commit -m "insta ${{ steps.plan.outputs.todo }}"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
       - name: pages rebuild
-        if: steps.chk.outputs.skip != '1'
+        if: steps.plan.outputs.todo != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
