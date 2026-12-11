@@ -1,8 +1,12 @@
-# 매일 00:37 KST 인스타 카드 생성 → admin/insta 커밋 → Pages 재빌드
+# 매일 인스타 카드 생성 → admin/insta 커밋 → Pages 재빌드
+# GitHub 예약은 몇 시간 밀리거나 빠질 때가 있어서 여러 번 걸어두고, 오늘 것이 이미 있으면 바로 끝냄
 name: insta-cards
 on:
   schedule:
-    - cron: "37 15 * * *"   # UTC 15:37 = KST 00:37 (GitHub 예약은 몇 시간 밀릴 수 있어 아침 전에 끝나게 자정 직후)
+    - cron: "37 15 * * *"   # KST 00:37
+    - cron: "17 18 * * *"   # KST 03:17
+    - cron: "47 20 * * *"   # KST 05:47
+    - cron: "23 22 * * *"   # KST 07:23
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,13 +17,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: already done today?
+        id: chk
+        run: |
+          d=admin/insta/$(TZ=Asia/Seoul date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "$d/reel.mp4" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.chk.outputs.skip != '1'
         with:
           python-version: "3.12"
       - run: pip install pillow
+        if: steps.chk.outputs.skip != '1'
       - run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+        if: steps.chk.outputs.skip != '1'
       - run: python3 tools/insta_cards.py
+        if: steps.chk.outputs.skip != '1'
       - name: commit
+        if: steps.chk.outputs.skip != '1'
         run: |
           git config user.name "gollagolla-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -28,6 +42,7 @@ jobs:
           git commit -m "insta $(TZ=Asia/Seoul date +%F)"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
       - name: pages rebuild
+        if: steps.chk.outputs.skip != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
