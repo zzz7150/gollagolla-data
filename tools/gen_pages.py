@@ -115,7 +115,11 @@ for x in em:
     s_cons = LIQUOR_PT if LIQUOR.search(x["n"]) else (CONS_PT if CONS.search(x["n"]) else 0)
     s_price = 4 if x["p"] <= 10000 else 2 if x["p"] <= 30000 else -3 if x["p"] > 100000 else 0
     x["sc"] = round(s_new + s_cons + s_price + min(pc, 50) / 5 + (2 if x.get("o") else 0), 1)
-STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [("ikea/", "이케아")]  # 이마트는 emart.json(Aside 수집)에 행사 중 상품 있을 때만
+CPP = os.path.join(ROOT, "coupang.json")   # 쿠팡 탭(12-12): tools/coupang_deals.py가 매일 만듦
+CPD = json.load(open(CPP, encoding="utf-8")) if os.path.exists(CPP) else {"meta": {}, "items": []}
+CP = [x for x in CPD.get("items", []) if x.get("n") and x.get("url")]
+CSS += '.st[href="/coupang/"]{border-color:#d62b1f;color:#d62b1f}.st.on[href="/coupang/"]{background:#d62b1f;color:#fff;border-color:#d62b1f}'
+STORES = [("", "코스트코")] + ([("emart/", "이마트")] if em else []) + [("ikea/", "이케아")] + ([("coupang/", "쿠팡")] if CP else [])  # 이마트는 emart.json(Aside 수집)에 행사 중 상품 있을 때만
 def stores(active):
     return '<nav class="stores" aria-label="매장">' + "".join(
         f'<a class="st{" on" if p == active else ""}" href="/{p}"{" aria-current=page" if p == active else ""}>{t}</a>' for p, t in STORES) + \
@@ -369,6 +373,40 @@ fetch("/emart/data.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return 
     json.dump({"meta": emm, "items": em}, open(os.path.join(ROOT, "emart", "data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(ROOT, "emart", "index.html"), "w", encoding="utf-8").write(html_)
     PAGES.append("emart/")
+
+# 쿠팡: coupang.json(tools/coupang_deals.py, 매일 KST 07:47) → /coupang/ (12-12 사용자 요청: 쿠팡 탭)
+if CP:
+    cpm = CPD.get("meta", {})
+    def crow(x):
+        tg = ('<span class="tg">로켓배송</span>' if x.get("rk") else "") + ('<span class="tg">무료배송</span>' if x.get("fr") else "")
+        old = f'<s>{won(x["o"])}</s> ' if x.get("o") else ""
+        pct = f'<em>-{x["pc"]}%</em>' if x.get("pc") else ""
+        return (f'<li class="ci"><img src="{esc(x["img"])}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="cb"><h3>{esc(x["n"])}</h3>'
+                f'<p class="mt">{esc(x.get("c", ""))}</p>{f"<p class=tgs>{tg}</p>" if tg else ""}<p class="cpp">{old}<b>{won(x["p"])}</b>{pct}</p>'
+                f'<a class="cp" href="{esc(x["url"])}" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 ↗</a></div></li>')
+    cg = [x for x in CP if x.get("t") == "g"]; cb = [x for x in CP if x.get("t") == "b"]
+    CP_CSS = ".ci{display:flex;gap:12px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:12px;margin:0 0 10px;list-style:none}.ci img{flex:0 0 96px;width:96px;height:96px;object-fit:cover;border-radius:8px;background:#fff;border:1px solid var(--line)}.cb{flex:1;min-width:0}.cb h3{font-size:16px;margin:0;line-height:1.35}.cb .mt{margin:2px 0 0}.cpp{margin:4px 0 0}.cpp s{color:var(--mute);font-size:14px}.cpp b{color:var(--red);font-weight:800;font-size:21px}.cpp em{font-style:normal;font-weight:800;background:#ffd400;color:#16110f;padding:1px 6px;border-radius:4px;font-size:14px;margin-left:4px}.cb .cp{margin-top:8px}ol.cl{padding:0;margin:0}h2.cs{font-size:19px;margin:22px 0 6px}"
+    CP_JS = '<script>document.addEventListener("click",function(e){var a=e.target.closest("a.cp");if(!a)return;try{window.goatcounter&&goatcounter.count({path:"click/coupang-tab",event:true})}catch(_){}},true)</script>'
+    cupd = cpm.get("updated", "")
+    sec_g = '<h2 class="cs">오늘의 특가</h2><ol class="cl">' + "".join(crow(x) for x in cg) + "</ol>" if cg else ""
+    sec_b = '<h2 class="cs">많이 팔리는 생활·식품 베스트</h2><ol class="cl">' + "".join(crow(x) for x in cb) + "</ol>" if cb else ""
+    title = f"오늘의 쿠팡 특가 모아보기 ({TODAY.month}월 {TODAY.day}일) | 골라골라"
+    desc = "쿠팡 오늘의 특가(골드박스) 중 생활용품·식품처럼 자주 사는 상품과 카테고리별 베스트를 매일 아침 골라 정리."
+    url = f"{SITE}/coupang/"
+    html_ = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{IK_CSS_ALL}{CP_CSS}</style></head><body>
+<div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div><header class="top"><a href="/">골라골라</a></header>{stores("coupang/")}<main><h1>오늘의 쿠팡 특가</h1><p class="lead">쿠팡 골드박스 · 매일 오전 7:30 바뀜 · {esc(cupd)} 확인</p>
+<p class="mt">쿠팡이 매일 고르는 오늘의 특가 중 생활용품·식품처럼 자주 사는 상품을 먼저 골랐어요. 가격은 확인한 시각 기준이라 쿠팡에서 바뀔 수 있어요.</p>
+{sec_g}{sec_b}
+<a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
+<footer>{FOOT_LINKS}<br>골라골라는 쿠팡 공식 사이트가 아니에요 · 쿠팡 가격 {esc(cupd)} 확인</footer>{CP_JS}</body></html>"""
+    os.makedirs(os.path.join(ROOT, "coupang"), exist_ok=True)
+    open(os.path.join(ROOT, "coupang", "index.html"), "w", encoding="utf-8").write(html_)
+    PAGES.append("coupang/")
 
 # 홈 매장 탭도 같은 목록으로 맞추기
 _idx = os.path.join(ROOT, "index.html"); _s = open(_idx, encoding="utf-8").read()
