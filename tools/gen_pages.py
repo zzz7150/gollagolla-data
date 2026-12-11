@@ -176,17 +176,19 @@ def fly_box(title, sub, pics, note, sq=False):
     for i, (u, b, s) in enumerate(pics):
         cap = b + (" · " + s if s else "")
         br = "<br>" + esc(s) if s else ""
-        th += f'<button type="button" class="{k}" data-pg="{i + 1}" data-full="{esc(u)}" data-cap="{esc(cap)}"><img src="{esc(u)}" alt="{esc(b)}" loading="lazy"><small><b>{esc(b)}</b>{br}</small></button>'
+        th += f'<button type="button" class="{k}" data-pg="{i + 1}" data-full="{esc(u.replace("_s.jpg", ".jpg"))}" data-cap="{esc(cap)}"><img src="{esc(u)}" alt="{esc(b)}" loading="lazy"><small><b>{esc(b)}</b>{br}</small></button>'
     return (f'<section class="fly"><div class="fh"><b>{esc(title)}</b><span>{esc(sub)}</span></div><div class="strip">{th}</div><p class="hint">누르면 크게 볼 수 있어요 · {esc(note)}</p></section>'
             f'<div class="flb" id="flb" role="dialog" aria-modal="true" aria-label="크게 보기"><div class="bar"><span class="t"></span><button type="button" class="x">닫기 ✕</button></div><img alt=""><div class="nv"><button type="button" class="pv">‹ 이전</button><button type="button" class="nx">다음 ›</button></div><small>{esc(note)}</small></div>')
 def fmini(pg, u, label, sq=False):
     k = "fm sq" if sq else "fm"
     return f'<button type="button" class="{k}" data-pg="{pg}"><img src="{esc(u)}" alt="" loading="lazy"><small>{esc(label)}</small></button>'
+def _sfx(d, pre, i):
+    return "_s" if os.path.exists(os.path.join(ROOT, d, "flyer" if d == "emart" else "banner", f"{pre}{i + 1}_s.jpg")) else ""
 _ibp = os.path.join(ROOT, "ikea_banners.json")
 _ibj = json.load(open(_ibp, encoding="utf-8")) if os.path.exists(_ibp) else {}
 _ib = _ibj.get("items") or []
 _ibf = [os.path.join(ROOT, "ikea", "banner", f"b{i + 1}.jpg") for i in range(len(_ib))]
-IK_PICS = [(f"/ikea/banner/b{i + 1}.jpg?v={TODAY.isoformat()}", b.get("cap", ""), b.get("sub", "")) for i, b in enumerate(_ib)] if _ib and all(os.path.exists(f) for f in _ibf) else []
+IK_PICS = [(f"/ikea/banner/b{i + 1}{_sfx('ikea', 'b', i)}.jpg?v={TODAY.isoformat()}", b.get("cap", ""), b.get("sub", "")) for i, b in enumerate(_ib)] if _ib and all(os.path.exists(f) for f in _ibf) else []
 IK_KP = {b["k"]: [i + 1, IK_PICS[i][0], b.get("m") or b.get("cap", "")] for i, b in enumerate(_ib) if b.get("k")} if IK_PICS else {}
 IK_CHK = f'{md(to_d(_ibj["checked"]))} 확인' if _ibj.get("checked") else ""
 
@@ -324,7 +326,7 @@ if em:
     emm = EMD.get("meta", {})
     _efl = emm.get("flyer") or []
     _eff = [os.path.join(ROOT, "emart", "flyer", f"p{i + 1}.jpg") for i in range(len(_efl))]
-    EM_PICS = [(f"/emart/flyer/p{i + 1}.jpg?v={emm.get('s', '')}", f"{i + 1}면", f.get("cap", "")) for i, f in enumerate(_efl)] if _efl and all(os.path.exists(p) for p in _eff) else []
+    EM_PICS = [(f"/emart/flyer/p{i + 1}{_sfx('emart', 'p', i)}.jpg?v={emm.get('s', '')}", f"{i + 1}면", f.get("cap", "")) for i, f in enumerate(_efl)] if _efl and all(os.path.exists(p) for p in _eff) else []
     emm["pics"] = [p[0] for p in EM_PICS]
     def erow(i, x):
         pc = round((x["o"] - x["p"]) / x["o"] * 100) if x.get("o") else 0
