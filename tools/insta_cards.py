@@ -179,13 +179,14 @@ def card(x, i):
 
 def outro():
     im, d = base(INK)
-    d.text((80, 220), "이번주 코스트코 할인", font=F("Bold", 56), fill="#ffffff")
-    d.text((76, 300), f"{len(items)}개", font=F("Black", 190), fill=YEL)
-    d.text((80, 530), "전부 한 번에 보려면", font=F("Bold", 56), fill="#ffffff")
-    d.rounded_rectangle((80, 640, W - 80, 760), 60, fill=YEL)
-    d.text((W / 2, 700), "프로필 링크 → gollagolla.kr", font=F("Black", 50), fill=INK, anchor="mm")
-    for k, t in enumerate(["@gollagollakr 팔로우하면 매일 5개씩", "저장해두고 장보러 갈 때 꺼내보기", "매장마다 재고·가격 조금 다를 수 있어요"]):
-        d.text((80, 860 + k * 70), "·  " + t, font=F("Regular", 40), fill="#cdc3b9")
+    d.text((80, 140), "누구보다 빠른", font=F("Bold", 58), fill="#ffffff")
+    d.text((76, 215), "코스트코", font=F("Black", 150), fill=YEL)
+    d.text((80, 390), "온라인 전단", font=F("Black", 96), fill=YEL)
+    d.text((80, 530), f"매주 월요일 업데이트 · 이번주 할인 {len(items)}개", font=F("Bold", 44), fill="#ffffff")
+    d.rounded_rectangle((80, 630, W - 80, 750), 60, fill=YEL)
+    d.text((W / 2, 690), "프로필 링크 → gollagolla.kr", font=F("Black", 50), fill=INK, anchor="mm")
+    for k, t in enumerate(["@gollagollakr 팔로우하면 매일 5개씩", "매장 영상은 유튜브 @golla_golla", "저장해두고 장보러 갈 때 꺼내보기"]):
+        d.text((80, 840 + k * 70), "·  " + t, font=F("Regular", 40), fill="#cdc3b9")
     foot(d, "#cdc3b9", 7); return im
 
 day = os.path.join(OUT, TODAY.isoformat())
@@ -194,12 +195,15 @@ os.makedirs(day)
 for n, im in enumerate([cover()] + [card(x, i + 1) for i, x in enumerate(pick)] + [outro()], 1):
     im.save(os.path.join(day, f"{n:02d}.png"), optimize=True)
 
+# 해시태그는 인스타 제한 때문에 5개까지만
+def tags5(): return f"#코스트코 #코스트코할인 #코스트코전단 {HT[TODAY.weekday()]} #골라골라"
 HT = {0: "#이번주할인", 1: "#코스트코장보기", 2: "#만원의행복", 3: "#생활용품할인", 4: "#홈파티", 5: "#반값할인", 6: "#할인마감임박"}
 lines = [f"{title} 🛒", f"{sub}. 이번 주 코스트코 할인 중 5개만 골랐어요.", ""]
 lines += [f"{i}. {x['n']} {won(x['p'])} (-{x['pc']}%, ~{md(x['_e'])})" for i, x in enumerate(pick, 1)]
-lines += ["", f"이번 주 할인 {len(items)}개 전체는 프로필 링크(gollagolla.kr)에서 볼 수 있어요.", "저장해두고 장보러 갈 때 꺼내보세요 📌", "매일 할인 소식은 @gollagollakr 팔로우해두세요.",
+lines += ["", "📌 누구보다 빠른 코스트코 온라인 전단, 매주 월요일 업데이트해요.", f"이번 주 할인 {len(items)}개 전체는 프로필 링크(gollagolla.kr)에서 바로 확인하세요.",
+          "매일 5개씩 골라 올리니 @gollagollakr 팔로우해두시고, 매장 영상은 유튜브 @golla_golla 에서 보세요.",
           "※ 매장별 재고·가격은 다를 수 있어요.", "",
-          f"#코스트코 #코스트코할인 #코스트코추천템 #코스트코장보기 #코스트코할인정보 #장보기리스트 #살림템 {HT[TODAY.weekday()]} #골라골라"]
+          tags5()]
 cap = "\n".join(lines)
 open(os.path.join(day, "caption.txt"), "w", encoding="utf-8").write(cap)
 json.dump({"date": TODAY.isoformat(), "title": title, "ids": [x["id"] for x in pick]}, open(os.path.join(day, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -253,13 +257,14 @@ def r_item(x, i):
 
 def r_outro():
     im, d = base(INK, VH)
-    d.text((80, 520), "이번주 코스트코 할인", font=F("Bold", 64), fill="#ffffff")
-    d.text((76, 610), f"{len(items)}개", font=F("Black", 220), fill=YEL)
-    d.text((80, 890), "전체는 프로필 링크에서", font=F("Bold", 64), fill="#ffffff")
-    d.rounded_rectangle((80, 1020, W - 80, 1150), 65, fill=YEL)
-    d.text((W / 2, 1085), "gollagolla.kr", font=F("Black", 60), fill=INK, anchor="mm")
-    d.text((80, 1260), "팔로우하면 매일 5개씩", font=F("Bold", 52), fill="#cdc3b9")
-    d.text((80, 1340), "@gollagollakr", font=F("Black", 60), fill=YEL)
+    d.text((80, 400), "누구보다 빠른", font=F("Bold", 66), fill="#ffffff")
+    d.text((72, 480), "코스트코", font=F("Black", 180), fill=YEL)
+    d.text((80, 690), "온라인 전단", font=F("Black", 110), fill=YEL)
+    d.text((80, 850), f"매주 월요일 업데이트 · 할인 {len(items)}개", font=F("Bold", 50), fill="#ffffff")
+    d.rounded_rectangle((80, 960, W - 80, 1090), 65, fill=YEL)
+    d.text((W / 2, 1025), "프로필 링크 → gollagolla.kr", font=F("Black", 54), fill=INK, anchor="mm")
+    d.text((80, 1190), "팔로우하면 매일 5개씩  @gollagollakr", font=F("Bold", 46), fill="#cdc3b9")
+    d.text((80, 1270), "매장 영상은 유튜브  @golla_golla", font=F("Bold", 46), fill="#cdc3b9")
     return im
 
 def make_reel(path):
@@ -320,11 +325,12 @@ def s_quiz():
 
 def s_link():
     im, d = base(INK, VH)
-    d.text((80, 420), "오늘 고른 5개 말고도", font=F("Bold", 62), fill="#ffffff")
-    d.text((76, 510), f"{len(items)}개", font=F("Black", 230), fill=YEL)
-    d.text((80, 800), "이번 주 코스트코 할인", font=F("Black", 66), fill=YEL)
-    d.text((80, 880), "한 번에 다 볼 수 있어요", font=F("Bold", 62), fill="#ffffff")
-    d.text((80, 1030), "↓ 링크 눌러서 확인", font=F("Black", 60), fill=YEL)
+    d.text((80, 360), "누구보다 빠른", font=F("Bold", 66), fill="#ffffff")
+    d.text((72, 440), "코스트코", font=F("Black", 180), fill=YEL)
+    d.text((80, 650), "온라인 전단", font=F("Black", 110), fill=YEL)
+    d.text((80, 810), "매주 월요일 업데이트", font=F("Bold", 58), fill="#ffffff")
+    d.text((80, 890), f"이번 주 할인 {len(items)}개 한 번에 보기", font=F("Bold", 58), fill="#ffffff")
+    d.text((80, 1040), "↓ 링크 눌러서 확인", font=F("Black", 60), fill=YEL)
     return im
 
 reel_ok = make_reel(os.path.join(day, "reel.mp4"))
@@ -335,8 +341,8 @@ HOOK = {0: "이번 주 코스트코 새 할인, 이거부터 보세요", 1: "코
         3: "코스트코 생활용품 지금 쟁여야 하는 이유", 4: "주말 전에 사두면 좋은 코스트코 간식", 5: "코스트코 이번 주 제일 많이 깎아주는 것",
         6: "이번 주 끝나는 코스트코 할인, 놓치지 마세요"}
 reel = [HOOK[TODAY.weekday()], ""] + [f"{i}. {x['n']} {won(x['p'])} (-{x['pc']}%)" for i, x in enumerate(pick, 1)]
-reel += ["", f"전체 {len(items)}개는 프로필 링크에서 확인하세요.", "저장해두고 장볼 때 꺼내보세요 📌", "",
-         f"#코스트코 #코스트코할인 #코스트코추천템 #코스트코장보기 {HT[TODAY.weekday()]} #장보기 #살림 #골라골라"]
+reel += ["", f"누구보다 빠른 코스트코 온라인 전단, 매주 월요일 업데이트! 이번 주 할인 {len(items)}개 전체는 프로필 링크에서 확인하세요.",
+         "매일 5개씩 올라와요 👉 @gollagollakr  |  매장 영상 👉 유튜브 @golla_golla", "", tags5()]
 open(os.path.join(day, "reel.txt"), "w", encoding="utf-8").write("\n".join(reel))
 opts = quiz_opts(quiz)
 story = ["[스토리 1] s1.png",
@@ -347,7 +353,7 @@ story = ["[스토리 1] s1.png",
          f"- 정답: {won(quiz['p'])}",
          "", "[스토리 3] s3.png  ← 링크 스티커",
          "- 링크: https://gollagolla.kr",
-         "- 스티커 문구: 이번주 할인 전체 보기",
+         "- 스티커 문구: 코스트코 전단 전체 보기",
          "- 위치: '↓ 링크 눌러서 확인' 바로 아래",
          "", "※ 오늘 피드 올린 뒤 '게시물 공유 → 스토리'로 표지를 한 장 더 올리면 피드로 넘어오는 사람이 늘어요."]
 open(os.path.join(day, "story.txt"), "w", encoding="utf-8").write("\n".join(story))
