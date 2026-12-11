@@ -185,6 +185,7 @@ footer li{margin-bottom:4px}
   .nav nav a{font-size:18px}
   .st small{font-size:13px}
 }
+.slg{color:#fff;font-weight:600;font-size:15px;opacity:.95;margin-right:auto;white-space:nowrap}@media(max-width:700px){.slg{display:none}}
 </style>
 <script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>/* 구매 버튼 클릭 집계(이동은 막지 않음) */document.addEventListener("click",e=>{const a=e.target.closest("a.cp,a.gbtn");if(!a)return;const card=a.closest("article,.row,.it,.hot,.pick");const code=(card&&(card.dataset.id||(card.querySelector(".code")||{}).textContent)||"").replace(/[^\d]/g,"");const who=a.classList.contains("naver")?"naver":"coupang";try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"click/"+who,event:true}),window.goatcounter.count({path:"click/"+who+(code?"/"+code:""),title:(card&&(card.querySelector("b,.nm,h3")||{}).textContent||"").trim().slice(0,60),event:true})}catch(_){}},true);</script>
@@ -193,7 +194,7 @@ footer li{margin-bottom:4px}
 <div class="disc" id="disc" hidden>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
 <header class="top">
   <div class="nav">
-    <a class="logo" href="#top">골라골라 <small>이번주 할인 전단</small></a>
+    <a class="logo" href="#top">골라골라 <small>이번주 할인 전단</small></a><span class="slg">마트 가기 전, 시동 걸기 전에 1분만 보고 가세요</span>
     <nav><a href="#fresh" id="freshNav" hidden>새로 나온</a><a href="#rank">인기 순위</a><a href="#picks" id="pickNav" hidden>영상 픽</a><a href="#deals">전체 할인</a><a href="#about">출처</a></nav>
   </div>
 </header>
