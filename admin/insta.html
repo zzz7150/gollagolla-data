@@ -29,8 +29,8 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
   <div class="tabs"><button data-t="feed" class="on">피드</button><button data-t="reel">릴스</button><button data-t="story">스토리</button></div>
 
   <section id="feed">
-    <div class="row"><button data-share="feed">7장 한 번에 저장·공유</button><button data-copy="caption">캡션 복사</button></div>
-    <p class="hint">공유창 → 인스타(또는 "이미지 저장") → 01~07 순서로 선택, 비율 4:5 → 캡션 붙여넣기</p>
+    <div class="row"><button data-save="feed">7장 사진첩에 저장</button><button data-share="feed">공유</button><button data-copy="caption">캡션 복사</button></div>
+    <p class="hint"><b>피드는 저장 → 인스타 앱 ＋ → 게시물 → 여러 장 선택(01~07 순서)</b> → 비율 4:5 → 캡션 붙여넣기. (인스타 공유창은 여러 장이면 피드가 안 떠. 아이폰은 "공유" → "이미지 7개 저장"으로 사진첩에 넣어)</p>
     <div class="imgs" id="feedImgs"></div><pre id="caption"></pre>
   </section>
 
@@ -64,14 +64,14 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.que
   ["feed","reel","story"].forEach(t=>$(t).hidden=t!==b.dataset.t)});
 const copy=t=>navigator.clipboard.writeText(t).then(()=>$("msg").textContent="복사됨").catch(()=>{});
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent));
-document.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{const d=D[cur];if(!d)return;const t=b.dataset.share;
+document.querySelectorAll("[data-share],[data-save]").forEach(b=>b.onclick=async()=>{const d=D[cur];if(!d)return;const t=b.dataset.share||b.dataset.save,save=!!b.dataset.save;
   const fs=t==="feed"?d.imgs:t==="reel"?(d.reel?[d.reel]:[]):(d.stories||[]);if(!fs.length)return;
   if(t==="feed")await copy(d.caption);if(t==="reel")await copy(d.reel_caption);
   $("msg").textContent="불러오는 중…";
   const files=await Promise.all(fs.map(async f=>{const bl=await (await fetch(src(d,f))).blob();return new File([bl],`${d.date}_${f}`,{type:f.endsWith(".mp4")?"video/mp4":"image/png"})}));
-  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});$("msg").textContent=t==="story"?"":"캡션 복사됨"}catch(e){$("msg").textContent=""}return}
+  if(!save&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});$("msg").textContent=t==="story"?"":"캡션 복사됨"}catch(e){$("msg").textContent=""}return}
   for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();await new Promise(r=>setTimeout(r,300))}
-  $("msg").textContent="다운로드 완료"});
+  $("msg").textContent=t==="feed"?"저장 완료 · 캡션 복사됨":"다운로드 완료"});
 </script>
 </body>
 </html>
