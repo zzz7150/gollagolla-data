@@ -284,11 +284,11 @@ $("emCheck").addEventListener("click",()=>{EM=null;$("emSave").disabled=true;con
   const pd=j.period||{},okD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||""),bad=[],L=[];
   for(const x of (j.items||[])){const n=String(x.n||"").trim(),p=num(x.p),o=num(x.o);
     if(!n||!p||p<=0){bad.push(esc(n||"(이름 없음)")+": 가격 없음");continue}
-    L.push({n,p,o:o&&o>p?o:null,cond:String(x.cond||"").trim(),c:String(x.c||"").trim()||"기타",s:okD(x.s)?x.s:(okD(pd.s)?pd.s:""),e:okD(x.e)?x.e:(okD(pd.e)?pd.e:"")})}
+    const pg=Math.round(num(x.pg));L.push({n,p,o:o&&o>p?o:null,cond:String(x.cond||"").trim(),c:String(x.c||"").trim()||"기타",s:okD(x.s)?x.s:(okD(pd.s)?pd.s:""),e:okD(x.e)?x.e:(okD(pd.e)?pd.e:""),pg:pg>0&&pg<50?pg:undefined})}
   if(!okD(pd.s)||!okD(pd.e))bad.unshift("전단 기간(period.s/e, YYYY-MM-DD)이 없어요");
-  EM={meta:{updated:new Date(Date.now()+9*36e5).toISOString().slice(0,16).replace("T"," "),s:pd.s||"",e:pd.e||"",count:L.length,source:"이마트 앱 전단"},items:L};
+  EM={meta:{updated:new Date(Date.now()+9*36e5).toISOString().slice(0,16).replace("T"," "),s:pd.s||"",e:pd.e||"",count:L.length,source:"이마트 앱 전단",flyer:(Array.isArray(j.flyer)?j.flyer:[]).filter(f=>f&&/^https:\/\//.test(f.src||"")).slice(0,24).map(f=>({src:String(f.src),cap:String(f.cap||"").slice(0,40)}))},items:L};
   $("emSave").disabled=!L.length||!okD(pd.s)||!okD(pd.e);
-  $("emOut").innerHTML=`<b>${L.length}개 읽음</b> · 기간 ${esc(pd.s||"?")} ~ ${esc(pd.e||"?")}<br>${L.slice(0,8).map(x=>esc(x.n)+" "+won(x.p)+(x.o?` (정상 ${won(x.o)})`:"")+(x.cond?` · ${esc(x.cond)}`:"")).join("<br>")}${L.length>8?"<br>…":""}${bad.length?`<p>확인 필요:<br>${bad.join("<br>")}</p>`:""}`});
+  $("emOut").innerHTML=`<b>${L.length}개 읽음</b> · 기간 ${esc(pd.s||"?")} ~ ${esc(pd.e||"?")} · 전단 이미지 ${EM.meta.flyer.length}장 · 면 번호 ${L.filter(x=>x.pg).length}개<br>${L.slice(0,8).map(x=>esc(x.n)+" "+won(x.p)+(x.o?` (정상 ${won(x.o)})`:"")+(x.cond?` · ${esc(x.cond)}`:"")).join("<br>")}${L.length>8?"<br>…":""}${bad.length?`<p>확인 필요:<br>${bad.join("<br>")}</p>`:""}`});
 $("emSave").addEventListener("click",async()=>{if(!EM)return;if(!tok()){$("emOut").insertAdjacentHTML("beforeend","<p><b>토큰이 없어서 저장 못 했어요.</b></p>");return}
   $("emSave").disabled=true;msg("이마트 전단 저장 중…");
   try{await putFile("emart.json",JSON.stringify(EM),`이마트 전단 ${EM.meta.s}~${EM.meta.e} ${EM.items.length}개`);msg(`이마트 전단 ${EM.items.length}개 저장했어요. 페이지 반영은 몇 분 걸려요.`);EM=null}
