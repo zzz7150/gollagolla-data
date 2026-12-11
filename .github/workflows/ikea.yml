@@ -6,7 +6,7 @@ on:
     - cron: "43 20 * * *"   # UTC 20:43 = KST 05:43
   push:
     branches: [main]
-    paths: [emart.json]
+    paths: [emart.json, ikea_banners.json]
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,6 +22,7 @@ jobs:
           python-version: "3.12"
       - if: github.event_name != 'push'
         run: python3 tools/ikea.py
+      - run: python3 tools/flyers.py
       - run: python3 tools/gen_pages.py
       - name: commit
         run: |
