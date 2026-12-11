@@ -205,8 +205,10 @@
 .gb{font-size:13px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--line,#e3dbd0);color:var(--ink,#111)}.gb.warn{background:#d4211a;color:#fff}
 .gcond{grid-column:1/-1;font-size:13px;color:var(--ink,#111)}.gcond em{font-style:normal;color:var(--mute,#666)}
 .gmemo{font-size:15px;color:var(--mute,#666);margin:6px 0 0}
-.gbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gbtn{font-weight:700;font-size:16px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;color:#fff}
-.gbtn.coupang{background:#16110f}.gbtn.naver{background:#03a94d}.gbtn.toss{background:#0064ff}
+.gbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gbtn{font-weight:700;font-size:16px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;color:#fff;border:2px solid transparent}.gbtn::after{content:"↗";font-weight:800}
+/* 업체 고유색: 라이트·다크 둘 다 보이는 중간 밝기. 새 업체 추가 시 .gbtn.<key> 한 줄 */
+.gbtn.coupang{background:#d62b1f}.gbtn.naver{background:#00873c}.gbtn.toss{background:#0064ff}.gbtn.ohou{background:#35c5f0;color:#0d2530}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .gbtn{border-color:rgba(255,255,255,.55)}}:root[data-theme="dark"] .gbtn{border-color:rgba(255,255,255,.55)}
 .gaff{font-size:13px;color:var(--mute,#666);margin:6px 0 0}
 @media(max-width:600px){.gbtn{font-size:18px;font-weight:800;min-height:50px}.gm,.gn span,.gp>span,.gcond,.gaff,.gnotes{font-size:16px}.gn b{font-size:17px}}`;
 
