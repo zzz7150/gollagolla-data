@@ -22,6 +22,7 @@ jobs:
           python-version: "3.12"
       - if: github.event_name != 'push'
         run: python3 tools/ikea.py
+      - run: pip install pillow || true
       - run: python3 tools/flyers.py
       - run: python3 tools/gen_pages.py
       - name: commit
