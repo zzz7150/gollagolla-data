@@ -1,7 +1,7 @@
 """쿠팡 탭: 오늘의 특가(골드박스) + 카테고리 베스트 → 할인 크고 자주 사는 상품만 골라 coupang.json (12-12 사용자 요청)
 - 하루 1번(골드박스 07:30 갱신 뒤). 호출: 골드박스 1 + 베스트 카테고리 최대 7 = 8번 이하
 - 호출 기록은 coupang_links.py와 같은 tools/data/coupang_calls.json을 같이 써서 시간당 상한(15, 추정) 안 넘게
-- 고르는 기준: 할인율 + 생활 소모품·식품 + 베스트 순위 + 특가 여부, 고가·주류 감점 → 상위 20개(카테고리당 최대 6개)
+- 고르는 기준: 생활 소모품·식품 + 베스트 순위 + 특가 순서, 고가·주류·패션 감점 → 특가 16개(카테고리당 5) + 베스트 12개(카테고리당 3)
 - 응답 필드가 문서와 다를 수 있어 여러 이름을 같이 봄. 첫 2개 원본은 tools/data/coupang_raw_sample.json에 남김(확인용)
 사용: COUPANG_ACCESS_KEY=... COUPANG_SECRET_KEY=... python3 tools/coupang_deals.py"""
 import hashlib, hmac, json, os, re, sys, time, urllib.request
@@ -50,14 +50,15 @@ def norm(x, gold, cat=None, rank=None):
     return {"id": str(pick(x, "productId", "itemId") or ""), "n": str(pick(x, "productName", "name") or "").strip(), "p": p,
             "o": o if o > p else None, "pc": pc if 0 < pc < 95 else 0, "img": pick(x, "productImage", "image") or "",
             "url": pick(x, "productUrl", "url") or "", "rk": bool(x.get("isRocket")), "fr": bool(x.get("isFreeShipping")),
-            "c": cat or str(x.get("categoryName") or ""), "g": gold, "r": rank or num(x.get("rank")) or None}
+            "c": cat or str(x.get("categoryName") or ""), "g": gold, "r": rank, "gr": num(x.get("rank")) if gold else None}
 
 
 def score(x):
     s = min(x["pc"], 60) / 4                                   # 할인율(최대 15점)
     s += 6 if CONS.search(x["n"]) else 0                       # 자주 사는 생활 소모품·식품
     if x["r"]: s += 6 if x["r"] <= 10 else 3 if x["r"] <= 30 else 1   # 카테고리 베스트 순위(많이 팔림)
-    s += 4 if x["g"] else 0                                    # 오늘의 특가
+    if x["g"]: s += 4 + (2 if (x.get("gr") or 99) <= 10 else 0)   # 오늘의 특가(앞 순서면 더)
+    s -= 3 if re.search(r"패션|의류|뷰티|화장품", x["c"]) else 0
     s += 1 if x["rk"] else 0
     s -= 6 if x["p"] > 300000 else 0
     s -= 12 if LIQUOR.search(x["n"]) else 0
@@ -94,16 +95,21 @@ def main():
     json.dump(raw, open(RAW, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     L = list(items.values())
     for x in L: x["sc"] = score(x)
-    # 1순위: 할인 15% 이상 또는 오늘의 특가 / 모자라면 2순위: 베스트 상위(30위 안)로 채움
+    # 쿠팡 API는 정가·할인율을 안 줌(12-12 첫 실행 확인) → 두 묶음: 오늘의 특가(골드박스) / 많이 팔리는 베스트(20위 안)
     has_pc = any(x["pc"] for x in L)
-    L.sort(key=lambda x: -x["sc"]); out, per, seen = [], {}, set()
-    for tier in ([x for x in L if x["pc"] >= 15 or x["g"]], [x for x in L if x["r"] and x["r"] <= 30]):
-        for x in tier:
-            k = x["id"] or x["url"]
-            if k in seen or per.get(x["c"], 0) >= PER_CAT: continue
-            seen.add(k); per[x["c"]] = per.get(x["c"], 0) + 1; out.append(x)
-            if len(out) >= KEEP: break
-        if len(out) >= KEEP: break
+    L.sort(key=lambda x: -x["sc"])
+    def take(src, n, per_cat):
+        out, per = [], {}
+        for x in src:
+            if per.get(x["c"], 0) >= per_cat: continue
+            per[x["c"]] = per.get(x["c"], 0) + 1; out.append(x)
+            if len(out) >= n: break
+        return out
+    g = take([x for x in L if x["g"]], 16, 5); gid = {x["id"] for x in g}
+    b = take([x for x in L if not x["g"] and x["r"] and x["r"] <= 20 and x["id"] not in gid], 12, 3)
+    for x in g: x["t"] = "g"
+    for x in b: x["t"] = "b"
+    out = g + b
     if not out: sys.exit("받은 상품이 없어 저장 안 함(지난 데이터 유지)")
     meta = {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "calls": calls, "pool": len(items),
             "gold": sum(1 for x in items.values() if x["g"]), "has_discount": has_pc}
