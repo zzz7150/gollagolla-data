@@ -17,20 +17,34 @@ def fetch(url, referer):
     return data
 
 
+def shrink(files):
+    """원본(1MB 넘는 전단)을 폭 1200으로 줄이고, 목록용 작은 파일(_s, 폭 240)도 만듦. Pillow 없으면 원본 그대로"""
+    try:
+        import PIL.Image as Image
+    except Exception as e:
+        print("Pillow 없음 → 원본 그대로:", e); return
+    for f in files:
+        im = Image.open(f).convert("RGB")
+        if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)))
+        im.save(f, "JPEG", quality=80, optimize=True, progressive=True)
+        sm = im.copy(); sm.thumbnail((240, 4000)); sm.save(f[:-4] + "_s.jpg", "JPEG", quality=78, optimize=True)
+
+
 def sync(srcs, outdir, prefix, referer):
     os.makedirs(outdir, exist_ok=True)
     stamp = os.path.join(outdir, "src.json")
     files = [os.path.join(outdir, f"{prefix}{i + 1}.jpg") for i in range(len(srcs))]
     old = json.load(open(stamp, encoding="utf-8")) if os.path.exists(stamp) else []
-    if srcs and old == srcs and all(os.path.exists(f) for f in files):
+    if srcs and old == srcs and all(os.path.exists(f) and os.path.exists(f[:-4] + "_s.jpg") for f in files):
         print(outdir, "그대로", len(srcs)); return
     for f in glob.glob(os.path.join(outdir, f"{prefix}*.jpg")): os.remove(f)
     if os.path.exists(stamp): os.remove(stamp)
     try:
         for u, f in zip(srcs, files): open(f, "wb").write(fetch(u, referer))
+        shrink(files)
     except Exception as e:
         print(outdir, "실패 → 이번엔 이미지 없이:", e)
-        for f in files:
+        for f in files + [f[:-4] + "_s.jpg" for f in files]:
             if os.path.exists(f): os.remove(f)
         return
     if srcs: json.dump(srcs, open(stamp, "w", encoding="utf-8"), ensure_ascii=False)
