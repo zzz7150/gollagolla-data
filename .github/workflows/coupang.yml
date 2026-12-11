@@ -5,7 +5,7 @@ on:
     - cron: "47 22 * * *"   # UTC 22:47 = KST 07:47
   push:
     branches: [main]
-    paths: [tools/coupang_deals.py]
+    paths: [tools/coupang_deals.py, .github/workflows/coupang.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "gollagolla-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add coupang.json coupang tools/data/coupang_calls.json tools/data/coupang_raw_sample.json ikea emart data/emart index.html sitemap.xml this-week ending c 404.html about privacy contact 2>/dev/null || true
+          for p in coupang.json coupang tools/data/coupang_calls.json tools/data/coupang_raw_sample.json ikea emart data/emart index.html sitemap.xml this-week ending c 404.html about privacy contact; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet && exit 0
           git commit -m "coupang $(TZ=Asia/Seoul date +%F)"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
