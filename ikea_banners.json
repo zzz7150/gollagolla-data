@@ -1,0 +1,7 @@
+{"checked":"2026-12-12","note":"이케아 할인 페이지(ikea.com/kr/ko/offers) 행사 배너. 행사가 바뀌면 이 파일만 고치면 됨. k=그 할인 종류 상품 카드 옆에 붙일 배너, m=카드 옆 작은 글씨","items":[
+{"src":"https://www.ikea.com/images/80-11-26-12-22-ekorre-69-900-49-900-c5167f9767b4a005d1081574df3c7eb0.jpg?f=s","cap":"겨울세일 최대 80%","sub":"대부분 12.22까지","k":"기간 한정","m":"겨울세일"},
+{"src":"https://www.ikea.com/images/-3c7af5cad1fea83d1f13a54d3efd5dda.jpg?f=s","cap":"더 낮은 새로운 가격","sub":"160여 개 상시 인하","k":"가격 인하","m":"가격 인하"},
+{"src":"https://www.ikea.com/images/nlf-food-f5c38b7abdbae741f114dd017b94fb8e.jpg?f=s","cap":"이케아 푸드 할인","sub":"990원 조식 등"},
+{"src":"https://www.ikea.com/ext/ingkadam/m/42d31609623ab112/original/PH184840.jpg?f=s","cap":"IKEA Family 혜택","sub":"가입 무료"},
+{"src":"https://www.ikea.com/images/-e1653891500996c55d34d622d2053138.jpg?f=s","cap":"택배 무료배송","sub":"6만원 이상 구매 시"}
+]}
