@@ -181,7 +181,7 @@ def outro():
     im, d = base(INK)
     d.text((80, 140), "누구보다 빠른", font=F("Bold", 58), fill="#ffffff")
     d.text((76, 215), "코스트코", font=F("Black", 150), fill=YEL)
-    d.text((80, 390), "온라인 전단", font=F("Black", 96), fill=YEL)
+    d.text((80, 390), "할인 전단", font=F("Black", 96), fill=YEL)
     d.text((80, 530), f"매주 월요일 업데이트 · 이번주 할인 {len(items)}개", font=F("Bold", 44), fill="#ffffff")
     d.rounded_rectangle((80, 630, W - 80, 750), 60, fill=YEL)
     d.text((W / 2, 690), "프로필 링크 → gollagolla.kr", font=F("Black", 50), fill=INK, anchor="mm")
@@ -198,9 +198,9 @@ for n, im in enumerate([cover()] + [card(x, i + 1) for i, x in enumerate(pick)] 
 # 해시태그는 인스타 제한 때문에 5개까지만
 def tags5(): return f"#코스트코 #코스트코할인 #코스트코전단 {HT[TODAY.weekday()]} #골라골라"
 HT = {0: "#이번주할인", 1: "#코스트코장보기", 2: "#만원의행복", 3: "#생활용품할인", 4: "#홈파티", 5: "#반값할인", 6: "#할인마감임박"}
-lines = [f"{title} 🛒", f"{sub}. 이번 주 코스트코 할인 중 5개만 골랐어요.", ""]
+lines = [f"[코스트코 이번주 할인] {title} 🛒", f"{sub}. 이번 주 코스트코 할인 중 5개만 골랐어요.", ""]
 lines += [f"{i}. {x['n']} {won(x['p'])} (-{x['pc']}%, ~{md(x['_e'])})" for i, x in enumerate(pick, 1)]
-lines += ["", "📌 누구보다 빠른 코스트코 온라인 전단, 매주 월요일 업데이트해요.", f"이번 주 할인 {len(items)}개 전체는 프로필 링크(gollagolla.kr)에서 바로 확인하세요.",
+lines += ["", "📌 누구보다 빠른 코스트코 할인 전단, 매주 월요일 업데이트해요.", f"이번 주 할인 {len(items)}개 전체는 프로필 링크(gollagolla.kr)에서 바로 확인하세요.",
           "매일 5개씩 골라 올리니 @gollagollakr 팔로우해두시고, 매장 영상은 유튜브 @golla_golla 에서 보세요.",
           "※ 매장별 재고·가격은 다를 수 있어요.", "",
           tags5()]
@@ -259,7 +259,7 @@ def r_outro():
     im, d = base(INK, VH)
     d.text((80, 400), "누구보다 빠른", font=F("Bold", 66), fill="#ffffff")
     d.text((72, 480), "코스트코", font=F("Black", 180), fill=YEL)
-    d.text((80, 690), "온라인 전단", font=F("Black", 110), fill=YEL)
+    d.text((80, 690), "할인 전단", font=F("Black", 110), fill=YEL)
     d.text((80, 850), f"매주 월요일 업데이트 · 할인 {len(items)}개", font=F("Bold", 50), fill="#ffffff")
     d.rounded_rectangle((80, 960, W - 80, 1090), 65, fill=YEL)
     d.text((W / 2, 1025), "프로필 링크 → gollagolla.kr", font=F("Black", 54), fill=INK, anchor="mm")
@@ -327,7 +327,7 @@ def s_link():
     im, d = base(INK, VH)
     d.text((80, 360), "누구보다 빠른", font=F("Bold", 66), fill="#ffffff")
     d.text((72, 440), "코스트코", font=F("Black", 180), fill=YEL)
-    d.text((80, 650), "온라인 전단", font=F("Black", 110), fill=YEL)
+    d.text((80, 650), "할인 전단", font=F("Black", 110), fill=YEL)
     d.text((80, 810), "매주 월요일 업데이트", font=F("Bold", 58), fill="#ffffff")
     d.text((80, 890), f"이번 주 할인 {len(items)}개 한 번에 보기", font=F("Bold", 58), fill="#ffffff")
     d.text((80, 1040), "↓ 링크 눌러서 확인", font=F("Black", 60), fill=YEL)
@@ -341,7 +341,7 @@ HOOK = {0: "이번 주 코스트코 새 할인, 이거부터 보세요", 1: "코
         3: "코스트코 생활용품 지금 쟁여야 하는 이유", 4: "주말 전에 사두면 좋은 코스트코 간식", 5: "코스트코 이번 주 제일 많이 깎아주는 것",
         6: "이번 주 끝나는 코스트코 할인, 놓치지 마세요"}
 reel = [HOOK[TODAY.weekday()], ""] + [f"{i}. {x['n']} {won(x['p'])} (-{x['pc']}%)" for i, x in enumerate(pick, 1)]
-reel += ["", f"누구보다 빠른 코스트코 온라인 전단, 매주 월요일 업데이트! 이번 주 할인 {len(items)}개 전체는 프로필 링크에서 확인하세요.",
+reel += ["", f"누구보다 빠른 코스트코 할인 전단, 매주 월요일 업데이트! 이번 주 할인 {len(items)}개 전체는 프로필 링크에서 확인하세요.",
          "매일 5개씩 올라와요 👉 @gollagollakr  |  매장 영상 👉 유튜브 @golla_golla", "", tags5()]
 open(os.path.join(day, "reel.txt"), "w", encoding="utf-8").write("\n".join(reel))
 opts = quiz_opts(quiz)
