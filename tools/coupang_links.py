@@ -11,7 +11,7 @@ import argparse, hashlib, hmac, json, os, re, sys, time, unicodedata, urllib.par
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-DEALS = os.path.join(ROOT, "deals.json"); CACHE = os.path.join(HERE, "data", "link_cache.json")
+DEALS = os.path.join(ROOT, "deals.json"); EMART = os.path.join(ROOT, "emart.json"); CACHE = os.path.join(HERE, "data", "link_cache.json")
 CALLLOG = os.path.join(HERE, "data", "coupang_calls.json")   # 호출 시각 기록(커밋해서 클라우드·집 PC가 같이 봄)
 HOURLY_CAP = 15                                               # 최근 60분 합계 상한(클라우드+집 PC 합산)
 HOST = "https://api-gateway.coupang.com"; PATH = "/v2/providers/affiliate_open_api/apis/openapi/deeplink"
@@ -46,8 +46,10 @@ def main():
     a = ap.parse_args(); load_env()
     ak, sk = os.environ.get("COUPANG_ACCESS_KEY"), os.environ.get("COUPANG_SECRET_KEY")
     D = json.load(open(DEALS, encoding="utf-8")); cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
+    # 이마트 전단(emart.json)도 같이: 코스트코 먼저, 이마트는 그 다음(12-11 사용자 요청)
+    EM = json.load(open(EMART, encoding="utf-8")) if os.path.exists(EMART) else {"items": []}
     todo = {}
-    for x in D["items"]:
+    for x in D["items"] + EM.get("items", []):
         if x.get("cp"): continue
         u = "https://www.coupang.com/np/search?q=" + urllib.parse.quote(keyword(x["n"]))
         if u in cache: x["cp"] = cache[u]
@@ -59,7 +61,7 @@ def main():
     recent = [t for t in log if now - t < 3600]
     budget = max(0, min(a.max_calls, HOURLY_CAP - len(recent)))
     print(f"최근 1시간 호출 {len(recent)}번 → 이번에 쓸 수 있는 호출 {budget}번 (시간당 상한 {HOURLY_CAP})")
-    if urls and budget == 0:
+    if urls and budget == 0 and recent:
         wait_min = int((3600 - (now - min(recent))) / 60) + 1
         print(f"지금은 호출 안 함. 약 {wait_min}분 뒤 다시 돌리면 돼요.")
     if urls and not (ak and sk): sys.exit("COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 가 없어요 (.env 또는 환경변수)")
@@ -74,9 +76,11 @@ def main():
             for x in todo.get(u, []): x["cp"] = s
         time.sleep(a.wait)
     json.dump(D, open(DEALS, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if EM.get("items"): json.dump(EM, open(EMART, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump([round(t) for t in log], open(CALLLOG, "w", encoding="utf-8"))
-    print(f"API 호출 {calls}번 · 링크 있는 상품 {sum(1 for x in D['items'] if x.get('cp'))}/{len(D['items'])}")
+    print(f"API 호출 {calls}번 · 링크 있는 상품 {sum(1 for x in D['items'] if x.get('cp'))}/{len(D['items'])}"
+          + (f" · 이마트 {sum(1 for x in EM['items'] if x.get('cp'))}/{len(EM['items'])}" if EM.get("items") else ""))
 
 
 if __name__ == "__main__":
