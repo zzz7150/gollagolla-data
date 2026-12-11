@@ -29,8 +29,8 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
   <div class="tabs"><button data-t="feed" class="on">피드</button><button data-t="reel">릴스</button><button data-t="story">스토리</button></div>
 
   <section id="feed">
-    <div class="row"><button data-save="feed">7장 사진첩에 저장</button><button data-share="feed">공유</button><button data-copy="caption">캡션 복사</button></div>
-    <p class="hint"><b>피드는 저장 → 인스타 앱 ＋ → 게시물 → 여러 장 선택(01~07 순서)</b> → 비율 4:5 → 캡션 붙여넣기. (인스타 공유창은 여러 장이면 피드가 안 떠. 아이폰은 "공유" → "이미지 7개 저장"으로 사진첩에 넣어)</p>
+    <div class="row"><button id="saveBtn">사진 저장 1/7</button><button data-share="feed">공유</button><button data-copy="caption">캡션 복사</button></div>
+    <p class="hint"><b>피드는 "사진 저장" 버튼을 7번 눌러(누를 때마다 1장씩) → 인스타 앱 ＋ → 게시물 → 여러 장 선택(01~07 순서)</b> → 비율 4:5 → 캡션 붙여넣기. (인스타 공유창은 여러 장이면 피드가 안 떠. 아이폰은 "공유" → "이미지 7개 저장"으로 사진첩에 넣어)</p>
     <div class="imgs" id="feedImgs"></div><pre id="caption"></pre>
   </section>
 
@@ -50,7 +50,7 @@ pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);bo
 let D=[],cur=0;const $=id=>document.getElementById(id);
 const src=(d,f)=>`insta/${d.date}/${f}?v=${d.v||d.date}`;
 const tiles=(d,fs)=>fs.map(f=>`<a href="${src(d,f)}" download="${d.date}_${f}"><img src="${src(d,f)}" alt="${f}" loading="lazy"></a>`).join("");
-function show(i){cur=i;const d=D[i];if(!d)return;
+function show(i){cur=i;const d=D[i];if(!d)return;setTimeout(()=>window.svReset&&svReset());
   $("feedImgs").innerHTML=tiles(d,d.imgs);$("caption").textContent=d.caption;
   $("reelVid").src=d.reel?src(d,d.reel):"";$("reelVid").hidden=!d.reel;$("reel_caption").textContent=d.reel_caption||"이 날은 릴스가 없어요.";
   $("storyImgs").innerHTML=tiles(d,d.stories||[]);$("story_guide").textContent=d.story_guide||"이 날은 스토리가 없어요.";}
@@ -60,11 +60,18 @@ fetch("insta/index.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;
   const t=Math.max(0,D.findIndex(d=>d.date<=today));$("day").value=t;show(t)})
  .catch(()=>{$("caption").textContent="아직 만든 카드가 없어요."});
 $("day").onchange=e=>show(+e.target.value);
+// 폰 브라우저는 버튼 한 번에 1장만 저장 허용 → 누를 때마다 다음 장
+var sv=0,svBlobs={};const sb=$("saveBtn");
+var svReset=window.svReset=()=>{sv=0;const d=D[cur];if(d){sb.textContent=`사진 저장 1/${d.imgs.length}`;d.imgs.forEach(f=>{const k=src(d,f);if(!svBlobs[k])fetch(k).then(r=>r.blob()).then(b=>svBlobs[k]=b)})}};
+sb.onclick=async()=>{const d=D[cur];if(!d)return;if(sv===0)copy(d.caption);const f=d.imgs[sv],k=src(d,f);
+  const bl=svBlobs[k]||await (await fetch(k)).blob();const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=`${d.date}_${f}`;a.click();
+  sv++;if(sv>=d.imgs.length){$("msg").textContent="7장 저장 완료 · 캡션 복사됨";sv=0;sb.textContent=`다시 저장 1/${d.imgs.length}`}
+  else{sb.textContent=`다음 장 저장 ${sv+1}/${d.imgs.length}`;$("msg").textContent=`${sv}장 저장됨`}};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
   ["feed","reel","story"].forEach(t=>$(t).hidden=t!==b.dataset.t)});
-const copy=t=>navigator.clipboard.writeText(t).then(()=>$("msg").textContent="복사됨").catch(()=>{});
+const copy=t=>Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>$("msg").textContent="복사됨").catch(()=>{});
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent));
-document.querySelectorAll("[data-share],[data-save]").forEach(b=>b.onclick=async()=>{const d=D[cur];if(!d)return;const t=b.dataset.share||b.dataset.save,save=!!b.dataset.save;
+document.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{const d=D[cur];if(!d)return;const t=b.dataset.share,save=false;
   const fs=t==="feed"?d.imgs:t==="reel"?(d.reel?[d.reel]:[]):(d.stories||[]);if(!fs.length)return;
   if(t==="feed")await copy(d.caption);if(t==="reel")await copy(d.reel_caption);
   $("msg").textContent="불러오는 중…";

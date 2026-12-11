@@ -56,7 +56,7 @@ THEMES = {
     2: ("만원 이하 득템", "부담 없이 담기 좋은 것만", lambda x: x["p"] <= 10000, None),
     3: ("생활용품 쟁일 타이밍", "세제·휴지·주방템 할인", lambda x: x["c"] in LIFE and x["p"] <= 50000, None),
     4: ("주말 간식 쟁이기", "금요일 밤 장보기 리스트", lambda x: re.search(SNACK, x["n"]), None),
-    5: ("할인율 높은 순 TOP", "많이 깎아주는 것부터", lambda x: x["pc"] >= 20, lambda x: -x["pc"]),
+    5: ("20% 이상 할인 인기템", "많이 깎아주는 것 중 인기순", lambda x: x["pc"] >= 20, None),
     6: ("곧 끝나는 할인", "이번 주 일요일까지만", lambda x: (x["_e"] - TODAY).days <= 7, None),
 }
 title, sub, cond, key = THEMES[TODAY.weekday()]
