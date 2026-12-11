@@ -163,6 +163,33 @@ for slug, name, cs in CATS:
          f"이번 주 코스트코 {name} 할인", f"{WEEK} · {name} 할인 {len(L)}개 중 인기순", L[:30])
 
 IK_CSS_ALL = ".old{background:#ffd400;color:#16110f;font-weight:800;border-radius:10px;padding:10px 14px;margin:0 0 14px}.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.ctl select,.ctl input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.ctl input{flex:1 1 200px}.more{display:block;width:100%;font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;margin-top:6px}"
+# 전단·행사 이미지 줄 + 페이지 안에서 크게 보기(12-12 사용자 요청: 이마트·이케아로 내보내지 않고 머물게). 이미지는 tools/flyers.py가 미리 받아둠
+FLY_CSS = ".fly{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px;margin:0 0 16px}.fly .fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.fly .fh b{font-size:18px}.fly .fh span{font-size:13px;color:var(--mute);white-space:nowrap}.strip{display:flex;gap:8px;overflow-x:auto;margin:10px -14px 0;padding:0 14px 6px}.fth{flex:0 0 92px;background:none;border:0;padding:0;text-align:left;color:var(--ink);font:inherit;cursor:zoom-in}.fth img{width:92px;height:130px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);display:block;background:#fff}.fth.sq{flex-basis:120px}.fth.sq img{width:120px;height:120px}.fth small{display:block;font-size:12px;color:var(--mute);margin-top:3px;line-height:1.3}.fth small b{color:var(--ink)}.fly .hint{font-size:12px;color:var(--mute);margin:6px 0 0;text-align:center}.it .bd{display:flow-root}.fm{float:right;width:58px;margin:0 0 4px 10px;padding:0;border:0;background:none;cursor:zoom-in;text-align:center;font:inherit;color:var(--mute)}.fm img{width:58px;height:80px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);display:block;background:#fff}.fm.sq img{height:58px}.fm small{display:block;font-size:11px;line-height:1.3;margin-top:2px}.flb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:50}.flb.on{display:flex}.flb img{max-width:100%;max-height:76vh;border-radius:8px;background:#fff}.flb .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:760px;color:#fff;margin-bottom:10px;font-weight:700}.flb button{font:inherit;font-weight:800;cursor:pointer}.flb .x{background:#fff;color:#111;border:0;border-radius:20px;padding:6px 14px}.flb .nv{display:flex;gap:10px;margin-top:12px}.flb .nv button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:8px 18px}.flb small{color:#ddd;font-size:12px;margin-top:8px}"
+FLY_JS = """<script>(function(){var P=[].slice.call(document.querySelectorAll(".fth")).map(function(b){return{src:b.dataset.full,cap:b.dataset.cap}}),lb=document.getElementById("flb");if(!lb||!P.length)return;var im=lb.querySelector("img"),t=lb.querySelector(".t"),i=0;
+function show(k){i=(k+P.length)%P.length;im.src=P[i].src;im.alt=P[i].cap;t.textContent=P[i].cap;lb.classList.add("on");try{window.goatcounter&&goatcounter.count({path:"click/flyer",event:true})}catch(_){}}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(b){e.preventDefault();show(+b.dataset.pg-1);return}if(!lb.classList.contains("on"))return;if(e.target.closest(".x")||e.target===lb)lb.classList.remove("on");else if(e.target.closest(".pv"))show(i-1);else if(e.target.closest(".nx"))show(i+1)});
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");else if(e.key==="ArrowLeft")show(i-1);else if(e.key==="ArrowRight")show(i+1)})})();</script>"""
+def fly_box(title, sub, pics, note, sq=False):
+    if not pics: return ""
+    k = "fth sq" if sq else "fth"
+    th = ""
+    for i, (u, b, s) in enumerate(pics):
+        cap = b + (" · " + s if s else "")
+        br = "<br>" + esc(s) if s else ""
+        th += f'<button type="button" class="{k}" data-pg="{i + 1}" data-full="{esc(u)}" data-cap="{esc(cap)}"><img src="{esc(u)}" alt="{esc(b)}" loading="lazy"><small><b>{esc(b)}</b>{br}</small></button>'
+    return (f'<section class="fly"><div class="fh"><b>{esc(title)}</b><span>{esc(sub)}</span></div><div class="strip">{th}</div><p class="hint">누르면 크게 볼 수 있어요 · {esc(note)}</p></section>'
+            f'<div class="flb" id="flb" role="dialog" aria-modal="true" aria-label="크게 보기"><div class="bar"><span class="t"></span><button type="button" class="x">닫기 ✕</button></div><img alt=""><div class="nv"><button type="button" class="pv">‹ 이전</button><button type="button" class="nx">다음 ›</button></div><small>{esc(note)}</small></div>')
+def fmini(pg, u, label, sq=False):
+    k = "fm sq" if sq else "fm"
+    return f'<button type="button" class="{k}" data-pg="{pg}"><img src="{esc(u)}" alt="" loading="lazy"><small>{esc(label)}</small></button>'
+_ibp = os.path.join(ROOT, "ikea_banners.json")
+_ibj = json.load(open(_ibp, encoding="utf-8")) if os.path.exists(_ibp) else {}
+_ib = _ibj.get("items") or []
+_ibf = [os.path.join(ROOT, "ikea", "banner", f"b{i + 1}.jpg") for i in range(len(_ib))]
+IK_PICS = [(f"/ikea/banner/b{i + 1}.jpg?v={TODAY.isoformat()}", b.get("cap", ""), b.get("sub", "")) for i, b in enumerate(_ib)] if _ib and all(os.path.exists(f) for f in _ibf) else []
+IK_KP = {b["k"]: [i + 1, IK_PICS[i][0], b.get("m") or b.get("cap", "")] for i, b in enumerate(_ib) if b.get("k")} if IK_PICS else {}
+IK_CHK = f'{md(to_d(_ibj["checked"]))} 확인' if _ibj.get("checked") else ""
+
 # 이케아 할인: ikea.json(tools/ikea.py) → /ikea/ (앞 40개는 미리 그리고, 나머지·필터는 화면에서)
 IK_PATH = os.path.join(ROOT, "ikea.json")
 if os.path.exists(IK_PATH):
@@ -172,7 +199,8 @@ if os.path.exists(IK_PATH):
     def irow(i, x):
         end = f'{md(to_d(x["e"]))}까지' if x.get("e") else "상시 인하"
         tg = "".join(f'<span class="tg{c}">{esc(t)}</span>' for t, c in [(x["k"], ""), ("마지막 기회", "") if x.get("lc") else (None, None)] if t)
-        return (f'<li class="it"><span class="no">{i}</span><div class="bd"><h3>{esc(x["n"])}</h3><p class="mt">{esc(x["d"])} · {esc(x["c"])} · {end}</p>'
+        mi = fmini(IK_KP[x["k"]][0], IK_KP[x["k"]][1], IK_KP[x["k"]][2], True) if x["k"] in IK_KP else ""
+        return (f'<li class="it"><span class="no">{i}</span><div class="bd">{mi}<h3>{esc(x["n"])}</h3><p class="mt">{esc(x["d"])} · {esc(x["c"])} · {end}</p>'
                 f'<p class="tgs">{tg}</p></div><div class="pr"><span class="sl">이케아 가격</span><s>{won(x["o"])}</s> <b>{won(x["p"])}</b><em>-{x["pc"]}%</em>'
                 f'<a class="cp" href="{esc(x["url"])}" target="_blank" rel="noopener">이케아에서 보기</a></div></li>')
     ends = sorted({x["e"] for x in ik if x.get("e")})
@@ -186,7 +214,7 @@ if os.path.exists(IK_PATH):
     IK_JS = """<script>(function(){var $=function(i){return document.getElementById(i)},D=[],shown=40,
 won=function(n){return Number(n).toLocaleString("ko-KR")+"원"},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})},
 md=function(e){return e?(+e.slice(5,7))+"."+(+e.slice(8,10)):""};
-function row(i,x){var end=x.e?md(x.e)+"까지":"상시 인하";return '<li class="it"><span class="no">'+i+'</span><div class="bd"><h3>'+esc(x.n)+'</h3><p class="mt">'+esc(x.d)+' · '+esc(x.c)+' · '+end+'</p><p class="tgs"><span class="tg">'+esc(x.k)+'</span>'+(x.lc?'<span class="tg">마지막 기회</span>':'')+'</p></div><div class="pr"><span class="sl">이케아 가격</span><s>'+won(x.o)+'</s> <b>'+won(x.p)+'</b><em>-'+x.pc+'%</em><a class="cp" href="'+esc(x.url)+'" target="_blank" rel="noopener">이케아에서 보기</a></div></li>'}
+function row(i,x){var end=x.e?md(x.e)+"까지":"상시 인하",kp=(window.__ikkp||{})[x.k];return '<li class="it"><span class="no">'+i+'</span><div class="bd">'+(kp?'<button type="button" class="fm sq" data-pg="'+kp[0]+'"><img src="'+esc(kp[1])+'" alt="" loading="lazy"><small>'+esc(kp[2])+'</small></button>':'')+'<h3>'+esc(x.n)+'</h3><p class="mt">'+esc(x.d)+' · '+esc(x.c)+' · '+end+'</p><p class="tgs"><span class="tg">'+esc(x.k)+'</span>'+(x.lc?'<span class="tg">마지막 기회</span>':'')+'</p></div><div class="pr"><span class="sl">이케아 가격</span><s>'+won(x.o)+'</s> <b>'+won(x.p)+'</b><em>-'+x.pc+'%</em><a class="cp" href="'+esc(x.url)+'" target="_blank" rel="noopener">이케아에서 보기</a></div></li>'}
 function draw(){var k=$("ik_k").value,c=$("ik_c").value,q=$("ik_q").value.trim().toLowerCase(),so=$("ik_s").value,today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 var L=D.filter(function(x){return(!x.e||x.e>=today)&&(!k||x.k===k)&&(!c||x.c===c)&&(!q||(x.n+" "+x.d).toLowerCase().indexOf(q)>=0)});
 var f={sc:function(a,b){return(b.sc||0)-(a.sc||0)},pc:function(a,b){return b.pc-a.pc||b.rc-a.rc},amt:function(a,b){return(b.o-b.p)-(a.o-a.p)},low:function(a,b){return a.p-b.p},rev:function(a,b){return b.rc-a.rc},end:function(a,b){return(a.e||"9")<(b.e||"9")?-1:1}}[so];L.sort(f);
@@ -204,12 +232,12 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.cp");if(
 <meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}{IK_CSS_ALL}</style></head><body>
+<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{CSS}{IK_CSS_ALL}{FLY_CSS}</style></head><body>
 <header class="top"><a href="/">골라골라</a></header>{stores("ikea/")}<main><h1>이케아 할인 모아보기</h1><p class="lead">{esc(lead)}</p>
 <p class="mt">이케아 코리아 온라인 기준 가격이에요. 매장·재고에 따라 다를 수 있고, 기간 한정 할인은 재고 소진 시 일찍 끝날 수 있어요.</p>
-{ctl}<ol id="ik_list">{''.join(irow(i+1, x) for i, x in enumerate(ik[:40]))}</ol><button type="button" class="more" id="ik_more">더 보기</button>
+{fly_box("지금 이케아 행사", IK_CHK, IK_PICS, "출처: IKEA", True)}{ctl}<ol id="ik_list">{''.join(irow(i+1, x) for i, x in enumerate(ik[:40]))}</ol><button type="button" class="more" id="ik_more">더 보기</button>
 <a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
-<footer>{FOOT_LINKS}<br>골라골라는 이케아 공식 사이트가 아니에요 · 이케아 가격 {esc(ikm.get('updated',''))} 확인</footer>{IK_JS}</body></html>"""
+<footer>{FOOT_LINKS}<br>골라골라는 이케아 공식 사이트가 아니에요 · 이케아 가격 {esc(ikm.get('updated',''))} 확인</footer><script>window.__ikkp={json.dumps(IK_KP, ensure_ascii=False)};</script>{IK_JS}{FLY_JS}</body></html>"""
     os.makedirs(os.path.join(ROOT, "ikea"), exist_ok=True)
     open(os.path.join(ROOT, "ikea", "index.html"), "w", encoding="utf-8").write(html_)
     PAGES.append("ikea/")
@@ -294,10 +322,15 @@ open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(f"""<!DOCTYPE 
 # 이마트 전단: emart.json(Aside가 이마트 앱 전단에서 읽어 관리자 페이지로 저장) → /emart/
 if em:
     emm = EMD.get("meta", {})
+    _efl = emm.get("flyer") or []
+    _eff = [os.path.join(ROOT, "emart", "flyer", f"p{i + 1}.jpg") for i in range(len(_efl))]
+    EM_PICS = [(f"/emart/flyer/p{i + 1}.jpg?v={emm.get('s', '')}", f"{i + 1}면", f.get("cap", "")) for i, f in enumerate(_efl)] if _efl and all(os.path.exists(p) for p in _eff) else []
+    emm["pics"] = [p[0] for p in EM_PICS]
     def erow(i, x):
         pc = round((x["o"] - x["p"]) / x["o"] * 100) if x.get("o") else 0
         end = f'{md(to_d(x["e"]))}까지' if x.get("e") else ""
-        return (f'<li class="it"><span class="no">{i}</span><div class="bd"><h3>{esc(x["n"])}</h3><p class="mt">{" · ".join(t for t in [esc(x.get("c","")), end] if t)}</p>'
+        mi = fmini(x["pg"], EM_PICS[x["pg"] - 1][0], f'전단 {x["pg"]}면') if isinstance(x.get("pg"), int) and 0 < x["pg"] <= len(EM_PICS) else ""
+        return (f'<li class="it"><span class="no">{i}</span><div class="bd">{mi}<h3>{esc(x["n"])}</h3><p class="mt">{" · ".join(t for t in [esc(x.get("c","")), end] if t)}</p>'
                 f'{f"<p class=tgs><span class=tg>{esc(x[chr(99)+chr(111)+chr(110)+chr(100)])}</span></p>" if x.get("cond") else ""}</div>'
                 f'<div class="pr"><span class="sl">이마트 전단가</span>{f"<s>{won(x[chr(111)])}</s> " if x.get("o") else ""}<b>{won(x["p"])}</b>{f"<em>-{pc}%</em>" if pc else ""}{buy(x)}</div></li>')
     em.sort(key=lambda x: -x["sc"])
@@ -305,16 +338,16 @@ if em:
     ecats = sorted({x.get("c", "") for x in em if x.get("c")}, key=lambda c: -sum(1 for x in em if x.get("c") == c))
     title = f"{'지난 ' if EM_OLD else '이번 주 '}이마트 전단 할인 {len(em)}개 ({per}) | 골라골라"
     desc = f"이마트 이번 주 전단 행사 상품 {len(em)}개를 할인율순으로 정리. 행사가·정상가·행사 조건·기간."
-    EM_JS = """<script>(function(){var $=function(i){return document.getElementById(i)},D=[],shown=60,
+    EM_JS = """<script>(function(){var $=function(i){return document.getElementById(i)},D=[],PICS=[],shown=60,
 won=function(n){return Number(n).toLocaleString("ko-KR")+"원"},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})},
 md=function(e){return e?(+e.slice(5,7))+"."+(+e.slice(8,10)):""},pc=function(x){return x.o?Math.round((x.o-x.p)/x.o*100):0};
-function row(i,x){var m=[esc(x.c),x.e?md(x.e)+"까지":""].filter(Boolean).join(" · ");return '<li class="it"><span class="no">'+i+'</span><div class="bd"><h3>'+esc(x.n)+'</h3><p class="mt">'+m+'</p>'+(x.cond?'<p class="tgs"><span class="tg">'+esc(x.cond)+'</span></p>':'')+'</div><div class="pr"><span class="sl">이마트 전단가</span>'+(x.o?'<s>'+won(x.o)+'</s> ':'')+'<b>'+won(x.p)+'</b>'+(pc(x)?'<em>-'+pc(x)+'%</em>':'')+(x.cp?'<a class="cp" href="'+esc(x.cp)+'" target="_blank" rel="noopener sponsored">'+(/AFFSDP/.test(x.cp)?"쿠팡 같은 상품 보기":"쿠팡에서 검색")+'</a>':'')+'</div></li>'}
+function row(i,x){var m=[esc(x.c),x.e?md(x.e)+"까지":""].filter(Boolean).join(" · ");return '<li class="it"><span class="no">'+i+'</span><div class="bd">'+(x.pg&&PICS[x.pg-1]?'<button type="button" class="fm" data-pg="'+x.pg+'"><img src="'+esc(PICS[x.pg-1])+'" alt="" loading="lazy"><small>전단 '+x.pg+'면</small></button>':'')+'<h3>'+esc(x.n)+'</h3><p class="mt">'+m+'</p>'+(x.cond?'<p class="tgs"><span class="tg">'+esc(x.cond)+'</span></p>':'')+'</div><div class="pr"><span class="sl">이마트 전단가</span>'+(x.o?'<s>'+won(x.o)+'</s> ':'')+'<b>'+won(x.p)+'</b>'+(pc(x)?'<em>-'+pc(x)+'%</em>':'')+(x.cp?'<a class="cp" href="'+esc(x.cp)+'" target="_blank" rel="noopener sponsored">'+(/AFFSDP/.test(x.cp)?"쿠팡 같은 상품 보기":"쿠팡에서 검색")+'</a>':'')+'</div></li>'}
 function draw(){var c=$("em_c").value,q=$("em_q").value.trim().toLowerCase(),so=$("em_s").value,today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 var old=D.length&&D.every(function(x){return x.e&&x.e<today});var L=D.filter(function(x){return(old||!x.e||x.e>=today)&&(!c||x.c===c)&&(!q||x.n.toLowerCase().indexOf(q)>=0)});
 var f={sc:function(a,b){return(b.sc||0)-(a.sc||0)},pc:function(a,b){return pc(b)-pc(a)},amt:function(a,b){return((b.o||b.p)-b.p)-((a.o||a.p)-a.p)},low:function(a,b){return a.p-b.p}}[so];L.sort(f);
 $("em_n").textContent=L.length+"개";$("em_list").innerHTML=L.slice(0,shown).map(function(x,i){return row(i+1,x)}).join("")||'<li class="mt">조건에 맞는 상품이 없어요</li>';$("em_more").hidden=shown>=L.length}
 ["em_c","em_s","em_q"].forEach(function(i){$(i).addEventListener("input",function(){shown=60;draw()})});$("em_more").addEventListener("click",function(){shown+=60;draw()});
-fetch("/emart/data.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return r.json()}).then(function(j){D=j.items;var m=j.meta||{};if(m.s&&m.e)$("em_per").textContent=md(m.s)+"~"+md(m.e)+" 전단 · "+(m.updated||"")+" 확인";draw()}).catch(function(){})})();</script>"""
+fetch("/emart/data.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return r.json()}).then(function(j){D=j.items;var m=j.meta||{};PICS=m.pics||[];if(m.s&&m.e)$("em_per").textContent=md(m.s)+"~"+md(m.e)+" 전단 · "+(m.updated||"")+" 확인";draw()}).catch(function(){})})();</script>"""
     ctl = (f'<div class="ctl"><select id="em_c"><option value="">카테고리 전체</option>{"".join(f"<option>{esc(c)}</option>" for c in ecats)}</select>'
            '<select id="em_s"><option value="sc">추천순 (생활 소모품·새 행사 먼저)</option><option value="pc">할인율 높은 순</option><option value="amt">할인 금액 큰 순</option><option value="low">낮은 가격 순</option></select>'
            '<input id="em_q" type="search" placeholder="상품 이름 검색"><span class="mt" id="em_n"></span></div>')
@@ -324,12 +357,12 @@ fetch("/emart/data.json?v="+Math.floor(Date.now()/6e5)).then(function(r){return 
 <meta property="og:type" content="website"><meta property="og:site_name" content="골라골라"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{IK_CSS_ALL}</style></head><body>
+<script data-goatcounter="https://gollagolla.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>{CSS}{IK_CSS_ALL}{FLY_CSS}</style></head><body>
 {'<div class="disc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>' if any(x.get("cp") for x in em) else ""}<header class="top"><a href="/">골라골라</a></header>{stores("emart/")}<main><h1>{"지난 이마트 전단" if EM_OLD else "이번 주 이마트 전단 할인"}</h1>{'<p class="old">⚠ 지난 전단이에요. 행사가 끝나서 지금 가격은 다를 수 있어요. 새 전단은 곧 올라와요.</p>' if EM_OLD else ""}<p class="lead" id="em_per">{esc(per)} 전단 · {esc(emm.get('updated',''))} 확인</p>
 <p class="mt">이마트 앱 전단 기준이에요. 지점마다 행사·재고가 다를 수 있고, 카드·포인트 같은 조건이 붙은 가격은 조건을 같이 적었어요.{' ‘쿠팡’ 버튼은 제휴 링크이고 쿠팡 가격·용량은 다를 수 있어요.' if any(x.get('cp') for x in em) else ''}</p>
-{ctl}<ol id="em_list">{''.join(erow(i+1, x) for i, x in enumerate(em[:60]))}</ol><button type="button" class="more" id="em_more">더 보기</button>
+{fly_box("이번 주 이마트 전단", per, EM_PICS, "출처: 이마트 전단")}{ctl}<ol id="em_list">{''.join(erow(i+1, x) for i, x in enumerate(em[:60]))}</ol><button type="button" class="more" id="em_more">더 보기</button>
 <a class="cta" href="/">코스트코 이번 주 할인 보러 가기 →</a></main>
-<footer>{FOOT_LINKS}<br>골라골라는 이마트 공식 사이트가 아니에요</footer>{EM_JS}</body></html>"""
+<footer>{FOOT_LINKS}<br>골라골라는 이마트 공식 사이트가 아니에요</footer>{EM_JS}{FLY_JS}</body></html>"""
     os.makedirs(os.path.join(ROOT, "emart"), exist_ok=True)
     json.dump({"meta": emm, "items": em}, open(os.path.join(ROOT, "emart", "data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(ROOT, "emart", "index.html"), "w", encoding="utf-8").write(html_)
