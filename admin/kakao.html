@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>골라골라 카톡 소식</title>
+<script src="gate.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15110f);--paper:light-dark(#fff,#211b18);--ink:light-dark(#16110f,#f7f2ec);--mute:light-dark(#4f4741,#cdc3b9);--red:light-dark(#d4211a,#ff6a5e);--line:light-dark(#e3dbd0,#3d342f)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Malgun Gothic",system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}header b{font-size:20px}header a{color:#fff}
+main{max-width:900px;margin:0 auto;padding:16px}
+button{font:700 16px inherit;min-height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.tabs{display:flex;gap:6px;margin:12px 0}.tabs button{flex:1;background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:0 6px}.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#copy{background:#fee500;color:#191919;min-width:140px}
+textarea{width:100%;min-height:440px;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:15px/1.65 "Malgun Gothic",system-ui,sans-serif;resize:vertical}
+.hint{font-size:14px;color:var(--mute)}.warn{background:#ffd400;color:#16110f;font-weight:700;border-radius:8px;padding:10px 12px;margin:8px 0}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>카톡 소식</b><span><a href="insta.html">인스타</a> · <a href="./">관리자 홈</a></span></header>
+<main>
+  <p class="hint">요일 탭 → <b>복사</b> → 오픈채팅방에 붙여넣기. 글은 여기서 고쳐도 돼요(고친 글 그대로 복사돼요). 사이트 데이터로 매번 새로 만들어져요.</p>
+  <div class="tabs"><button data-t="mon">월 코스트코</button><button data-t="thu">목 이마트</button><button data-t="fri">금 쿠팡</button><button data-t="ikea">이케아</button></div>
+  <div class="row"><button id="copy">복사</button><button id="regen" class="ghost">다시 만들기</button><span id="msg" class="hint" role="status"></span></div>
+  <p id="warn" class="warn" hidden></p>
+  <textarea id="txt" spellcheck="false" aria-label="카톡에 올릴 글"></textarea>
+  <p id="src" class="hint"></p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var won=function(n){return Number(n).toLocaleString("ko-KR")};
+var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+var yr=function(e){e=String(e||"");return !e?"":(e.length===5?today.slice(0,4)+"-"+e:e.slice(0,10))};
+var md=function(d){d=yr(d);return d?(+d.slice(5,7))+"."+(+d.slice(8,10)):""};
+var mdw=function(d){d=yr(d);if(!d)return "";return md(d)+"("+"일월화수목금토"[new Date(d+"T12:00:00Z").getUTCDay()]+")"};
+var get=function(u){return fetch(u+(u.indexOf("?")>=0?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(u+" "+r.status);return r.json()})};
+var cut=function(s,k){s=String(s).replace(/\s+/g," ").trim();return s.length>k?s.slice(0,k-1)+"…":s};
+var clean=function(n){return String(n).replace(/^\s*\[[^\]]*\]\s*/,"").trim()};
+var mode=function(a){var m={},b=null;a.forEach(function(x){m[x]=(m[x]||0)+1;if(b===null||m[x]>m[b])b=x});return b};
+var LIQ=/와인|위스키|맥주|소주|막걸리|샴페인|보드카|사케|하이볼|리큐르/;
+var B={
+  mon:function(){return get("/deals.json").then(function(d){
+    var m=d.meta||{},live=d.items.filter(function(x){return !x.e||yr(x.e)>=today});
+    var ok=live.filter(function(x){return x.rk&&!(x.q!=null&&x.q<30)&&!/^[PI]$/.test(x.ss||"")&&!LIQ.test(x.n)}).sort(function(a,b){return a.rk-b.rk}).slice(0,5);
+    var e=mode(live.map(function(x){return yr(x.e)}).filter(Boolean)),s=mode(live.map(function(x){return yr(x.s)}).filter(Boolean));
+    var nw=live.filter(function(x){return x.nw}).length;
+    var old=m.today&&(Date.parse(today)-Date.parse(yr(m.today)))/864e5>6;
+    var L=["🛒 [골라골라] "+(m.week||"이번 주")+" 코스트코 할인 ("+md(s)+"~"+md(e)+")","","이번 주 할인 "+live.length+"개 중 골라골라 인기순 TOP5!",""];
+    ok.forEach(function(x,i){L.push((i+1)+". "+cut(x.n,24)+" "+(x.o?won(x.o)+" → ":"")+won(x.p)+"원")});
+    L.push("","⏰ 대부분 "+mdw(e)+"까지예요!","",(nw?"새로 들어온 할인 "+nw+"개, ":"")+"상품 검색, 마감 임박 모아보기는 여기서 👇","gollagolla.kr/?from=kakao","","※ 지점마다 행사·재고가 다를 수 있어요.");
+    return {text:L.join("\n"),warn:old?"코스트코 데이터가 "+md(m.today)+" 기준이에요. 이번 주 엑셀로 먼저 업데이트한 뒤 다시 만들기를 누르세요.":"",src:"코스트코 데이터: "+(m.week||"")+" · "+(m.today||"")+" 업데이트 · 행사 중 "+live.length+"개"};
+  })},
+  thu:function(){return get("/emart/data.json").then(function(d){
+    var m=d.meta||{},it=d.items.filter(function(x){return !x.e||x.e>=today});
+    var pc=function(x){return x.o?Math.round((x.o-x.p)/x.o*100):0};
+    var pick=it.filter(function(x){return x.o&&pc(x)>=20&&!LIQ.test(x.n)}).sort(function(a,b){return (b.sc||0)-(a.sc||0)});
+    var G={},order=[],n=0;
+    var lab=function(x){return (x.pg&&(m.pcap||[])[x.pg-1])||x.c};
+    pick.forEach(function(x){if(n>=4)return;var k=lab(x);if(!G[k]){if(order.length>=2)return;G[k]=[];order.push(k)}if(G[k].length<3){G[k].push(x);n++}});
+    var EM=["🔥","🍊"],used=[];
+    var blocks=order.map(function(c,i){var L=G[c];used=used.concat(L);var es=L.map(function(x){return x.e||m.e});var e=es.every(function(v){return v===es[0]})?es[0]:null;
+      return [EM[i]+" "+c+(e&&e!==m.e?" · "+mdw(e)+"까지":"")].concat(L.map(function(x){return "· "+cut(x.n,22)+"  "+won(x.o)+" → "+won(x.p)+"원"})).join("\n")});
+    var conds=used.map(function(x){return x.cond}).filter(Boolean),c=conds.length?mode(conds):"";
+    var cl=c?"("+(/신세계포인트/.test(c)?"신세계포인트 적립 시":c)+" 가격이에요)":"";
+    var pics=(m.pics||[]).length,old=m.e&&m.e<today;
+    var L=["🛒 [골라골라] 이마트 새 전단 나왔어요 ("+md(m.s)+"~"+md(m.e)+")","","이번 주 이마트 전단 할인 "+it.length+"개 정리했어요.",""].concat([blocks.join("\n\n")]);
+    if(cl)L.push("",cl);
+    L.push("",pics?"전단 "+pics+"면 크게 보기·상품 검색은 여기서 👇":"전체 목록·상품 검색은 여기서 👇","gollagolla.kr/emart/?from=kakao");
+    return {text:L.join("\n"),warn:old?"이마트 전단이 "+md(m.e)+"에 끝난 지난 전단이에요. 목요일 새 전단 저장 뒤 다시 만들기를 누르세요.":"",src:"이마트 데이터: "+md(m.s)+"~"+md(m.e)+" 전단 · "+(m.updated||"")+" 저장 · "+it.length+"개"};
+  })},
+  fri:function(){return get("/coupang.json").then(function(d){
+    var m=d.meta||{},up=String(m.updated||""),day=up.slice(0,10);
+    var g=d.items.filter(function(x){return x.t==="g"&&!/패션|의류|뷰티|화장품|자동차/.test(x.c||"")}).slice(0,3);
+    var when=day===today?"오늘 아침 "+(+up.slice(11,13))+"시":md(day)+" "+(+up.slice(11,13))+"시";
+    var L=["🛒 [골라골라] 금요일 쿠팡 특가, 생활용품만 골랐어요","","쿠팡 오늘의 특가 중 자주 사는 것만!",""];
+    g.forEach(function(x){L.push("· "+cut(clean(x.n),28)+"  "+won(x.p)+"원")});
+    L.push("","("+when+" 기준 가격이라 쿠팡에서 바뀔 수 있어요)","","오늘의 특가 + 많이 팔리는 베스트 모아보기 👇","gollagolla.kr/coupang/?from=kakao","","※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.");
+    return {text:L.join("\n"),warn:day!==today?"쿠팡 데이터가 "+md(day)+" 기준이에요(매일 아침 7시 47분 자동 갱신).":"",src:"쿠팡 데이터: "+up+" 확인 · 특가 "+d.items.filter(function(x){return x.t==="g"}).length+"개"};
+  })},
+  ikea:function(){return Promise.all([get("/ikea.json"),get("/ikea_banners.json").catch(function(){return {items:[]}})]).then(function(r){
+    var d=r[0],b=r[1],m=d.meta||{};
+    var it=d.items.filter(function(x){return x.k==="기간 한정"&&(!x.e||x.e>=today)});
+    var top=it.slice().sort(function(a,c){return (c.sc||0)-(a.sc||0)}).slice(0,3);
+    var e=mode(it.map(function(x){return x.e}).filter(Boolean));
+    var ban=(b.items||[]).filter(function(x){return x.k==="기간 한정"})[0];
+    var nm=function(x){var k=String(x.n).split(" ").filter(function(w){return /[가-힣]/.test(w)}).join(" ")||x.n;var t=String(x.d||"").split(" · ")[0];return cut(k+(t?" "+t:""),26)};
+    var L=["🛒 [골라골라] "+(ban?ban.cap:"이케아 기간 한정 할인")+" 중이에요"+(e?" · 대부분 "+mdw(e)+"까지":""),"","기간 한정 할인 "+it.length+"개 정리했어요.",""];
+    top.forEach(function(x){L.push("· "+nm(x)+"  "+won(x.o)+" → "+won(x.p)+"원")});
+    L.push("","할인율·마감 임박 순으로 골라보기 👇","gollagolla.kr/ikea/?from=kakao");
+    return {text:L.join("\n"),warn:"",src:"이케아 데이터: "+(m.updated||"")+" 확인 · 기간 한정 "+it.length+"개"};
+  })}
+};
+var cur="mon",cache={};
+function show(t,force){cur=t;try{localStorage.setItem("kk_tab",t)}catch(_){}
+  [].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.classList.toggle("on",b.dataset.t===t)});
+  $("msg").textContent="";
+  if(cache[t]&&!force){$("txt").value=cache[t].text;$("warn").textContent=cache[t].warn;$("warn").hidden=!cache[t].warn;$("src").textContent=cache[t].src;return}
+  $("txt").value="만드는 중…";$("warn").hidden=true;$("src").textContent="";
+  B[t]().then(function(r){cache[t]=r;if(cur===t)show(t)}).catch(function(e){$("txt").value="";$("warn").textContent="데이터를 못 불러왔어요: "+e.message;$("warn").hidden=false});
+}
+$("txt").addEventListener("input",function(){if(cache[cur])cache[cur].text=$("txt").value});
+[].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.addEventListener("click",function(){show(b.dataset.t)})});
+$("regen").addEventListener("click",function(){show(cur,true)});
+$("copy").addEventListener("click",function(){var v=$("txt").value,ok=function(){$("msg").textContent="복사했어요. 카톡에 붙여넣기 하세요"};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,fb);else fb();
+  function fb(){$("txt").select();try{document.execCommand("copy");ok()}catch(_){$("msg").textContent="길게 눌러 직접 복사해 주세요"}}});
+var wd=new Date(Date.now()+9*36e5).getUTCDay(),saved=null;try{saved=localStorage.getItem("kk_tab")}catch(_){}
+show(wd===4?"thu":wd===5?"fri":wd===1?"mon":(saved&&B[saved]?saved:"mon"));
+})();
+</script>
+</body>
+</html>
