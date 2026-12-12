@@ -58,6 +58,7 @@ mark,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit
 .front h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--yel) 58%);padding:0 4px}
 .front p{margin:0 0 18px;max-width:34em}
 .stores{display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}.st{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 16px;border-radius:20px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--paper)}.st.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.st.off{color:var(--mute);border-style:dashed}.st small{font-size:12px;font-weight:700}.st.yt{border-color:#ff0033;color:#ff0033}@media(max-width:600px){.stores{gap:6px;overflow:visible}.stores .st{flex:1 1 0;justify-content:center;padding:0 4px!important;font-size:17px!important;white-space:nowrap}}
+.okc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:440px;padding:12px 18px;margin:0 0 12px;border-radius:16px;background:#fee500;color:#191919!important;text-decoration:none}.okc b{font-size:17px;font-weight:800}.okc small{font-size:14px;color:#3a3a3a}.okc:hover{filter:brightness(.96)}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}.shr{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.shr.kakao{background:#fee500;border-color:#fee500;color:#191919}.shmsg{font-size:16px;font-weight:700;color:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
 .stat{border:2px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
@@ -207,6 +208,7 @@ footer li{margin-bottom:4px}
       <span class="week" id="weekLabel">이번주 전단</span>
       <h1>골라골라, 이번주는<br><em>이거</em>부터 담으세요</h1>
       <p>매주 월요일 업데이트되는 코스트코 할인 전단. 매장 할인 600여 개를 한 장에 모아 카테고리·시즌별로 정리했어요. 지점마다 행사가 다를 수 있으니 방문 전 꼭 확인!</p>
+      <a class="okc" href="https://open.kakao.com/o/p0dtK40i" target="_blank" rel="noopener" onclick="try{window.goatcounter&&goatcounter.count({path:'click/openchat',event:true})}catch(_){}"><b>💬 카카오톡 오픈채팅방 참여하기</b><small>할인 소식 가장 빨리 아는 방법</small></a>
       <div class="share"><button type="button" class="shr kakao" id="shareBtn">카카오톡·문자로 공유</button><button type="button" class="shr" id="copyBtn">링크 복사</button><span class="shmsg" id="shareMsg" role="status"></span></div>
       <div class="stats" id="stats"></div>
     </div>
