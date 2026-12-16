@@ -60,7 +60,7 @@
      "per": 42,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -70,21 +70,21 @@
     },
     "naver": {
      "price": 20150,
-     "ship": null,
+     "ship": 4000,
      "qty": 17,
      "per": 42,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "https://naver.me/5p0zEjSF",
      "aff": true,
-     "condPrice": null,
-     "cond": "",
+     "condPrice": 18130,
+     "cond": "쿠폰",
      "multiOk": false,
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.398Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "CJ 유기농 맛밤"
   },
   "617031": {
@@ -204,13 +204,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 20980,
+     "price": 20790,
      "ship": 0,
      "qty": 1,
      "per": 950,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -219,7 +219,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.399Z",
+   "updatedAt": "2026-12-16T03:04:49.940Z",
    "name": "가염 아몬드"
   },
   "643409": {
@@ -237,7 +237,7 @@
      "per": 210,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -246,7 +246,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.394Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "햇반쌀눈가득"
   },
   "656405": {
@@ -264,7 +264,7 @@
      "per": 340,
      "kind": "g",
      "match": "qty",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -274,21 +274,21 @@
     },
     "naver": {
      "price": 41970,
-     "ship": null,
+     "ship": 5000,
      "qty": 10,
      "per": 340,
      "kind": "g",
      "match": "qty",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "https://naver.me/xM5phir2",
      "aff": true,
-     "condPrice": null,
-     "cond": "",
+     "condPrice": 38970,
+     "cond": "쿠폰",
      "multiOk": false,
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.394Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "스팸 라이트"
   },
   "660780": {
@@ -301,12 +301,12 @@
    "offers": {
     "naver": {
      "price": 14900,
-     "ship": null,
+     "ship": 3900,
      "qty": 10,
      "per": 17,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "https://naver.me/5p0zEjAK",
      "aff": true,
      "condPrice": null,
@@ -315,7 +315,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.397Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "곱창돌김 17GX10"
   },
   "663973": {
@@ -360,7 +360,7 @@
      "per": 1925,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -369,7 +369,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.396Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "비비고왕교자 1925"
   },
   "674546": {
@@ -381,13 +381,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 16950,
+     "price": 17570,
      "ship": 0,
      "qty": 60,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -397,12 +397,12 @@
     },
     "naver": {
      "price": 18400,
-     "ship": null,
+     "ship": 4000,
      "qty": 60,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "https://naver.me/5dhHyO95",
      "aff": true,
      "condPrice": null,
@@ -411,7 +411,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.393Z",
+   "updatedAt": "2026-12-16T03:04:49.938Z",
    "name": "IRIS 포켓핫팩 60EA"
   },
   "688221": {
@@ -450,13 +450,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 24970,
+     "price": 21500,
      "ship": 0,
      "qty": 6,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -466,21 +466,21 @@
     },
     "naver": {
      "price": 21000,
-     "ship": null,
+     "ship": 3500,
      "qty": 6,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "https://naver.me/5t7w4hpy",
      "aff": true,
-     "condPrice": null,
-     "cond": "",
+     "condPrice": 18900,
+     "cond": "쿠폰",
      "multiOk": false,
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.396Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "GAP 울양말 6PR"
   },
   "698835": {
@@ -534,13 +534,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 27040,
-     "ship": 0,
+     "price": 22300,
+     "ship": 5000,
      "qty": 28,
      "per": 11.6,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -549,7 +549,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.398Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "링티 쿨가드"
   },
   "713160": {
@@ -690,7 +690,7 @@
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-14T03:05:00.000Z",
+     "checkedAt": "2026-12-16T03:04:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -699,7 +699,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-14T03:05:27.395Z",
+   "updatedAt": "2026-12-16T03:04:49.939Z",
    "name": "트라이엄프스타킹"
   },
   "796389": {
