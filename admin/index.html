@@ -314,7 +314,7 @@ async function stats(){
   const now=new Date(),T=kst(),mon=new Date(T);mon.setDate(T.getDate()-((T.getDay()+6)%7));const m30=new Date(T);m30.setDate(T.getDate()-29);
   const [d,w,m,c]=await Promise.all([cnt("TOTAL",ymd(now)),cnt("TOTAL",ymd(mon)),cnt("TOTAL",ymd(m30)),cnt("click/coupang",ymd(mon))]);
   const f=v=>v===null?"?":v.toLocaleString("ko-KR");$("k_today").textContent=f(d);$("k_week").textContent=f(w);$("k_month").textContent=f(m);$("k_click").textContent=f(c);
-  if([d,w,m].every(v=>v===null)){$("statMsg").innerHTML="방문자 숫자를 못 불러왔어요. GoatCounter 가입 후 설정에서 <b>‘Allow adding visitor counts on your website’</b>를 켜야 여기 보여요.";$("pages").textContent="";return}
+  if([d,w,m].every(v=>v===null)){$("statMsg").innerHTML="방문자 숫자를 못 불러왔어요. 이 브라우저가 GoatCounter(통계 사이트) 연결을 막는 것 같아요(광고·추적 차단). <b>크롬이나 폰</b>에서 열거나, <a href='https://gollagolla.goatcounter.com' target='_blank'>GoatCounter에서 직접 보기</a>";$("pages").textContent="";return}
   $("statMsg").textContent="숫자는 대략적인 방문 수예요. 유입 경로·기기 같은 자세한 내용은 ‘자세히 보기’에서 확인하세요.";
   const P=[["/","홈 (전체 할인)"],["/this-week/","이번 주 TOP 50"],["/ending/","마감 임박"],["/c/food/","식품"],["/c/living/","생활용품"],["/c/kitchen/","주방·홈"],["/c/health/","건강·영양제"],["/c/fashion/","의류·잡화"],["/c/digital/","가전·디지털"]];
   const v=await Promise.all(P.map(([p])=>cnt(p,ymd(mon))));
