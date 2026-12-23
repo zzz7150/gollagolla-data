@@ -312,13 +312,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 18900,
+     "price": 18860,
      "ship": 0,
      "qty": 7,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -327,7 +327,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.054Z",
+   "updatedAt": "2026-12-23T03:04:08.140Z",
    "name": "오랄비 칫솔 7"
   },
   "656405": {
@@ -365,21 +365,6 @@
     "branch": ""
    },
    "offers": {
-    "coupang": {
-     "price": 14410,
-     "ship": 3000,
-     "qty": 1,
-     "per": 1800,
-     "kind": "ml",
-     "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
-     "url": "",
-     "aff": true,
-     "condPrice": null,
-     "cond": "",
-     "multiOk": false,
-     "multiShip": null
-    },
     "naver": {
      "price": 19800,
      "ship": null,
@@ -387,7 +372,7 @@
      "per": 1800,
      "kind": "ml",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "https://naver.me/GxrMAR20",
      "aff": true,
      "condPrice": null,
@@ -396,7 +381,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.055Z",
+   "updatedAt": "2026-12-23T03:04:08.140Z",
    "name": "H&S 샴푸"
   },
   "660780": {
@@ -504,13 +489,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 18830,
+     "price": 19500,
      "ship": 0,
      "qty": 1,
      "per": 1925,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -519,7 +504,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.053Z",
+   "updatedAt": "2026-12-23T03:04:08.139Z",
    "name": "비비고왕교자 1925"
   },
   "672251": {
@@ -531,13 +516,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 55140,
+     "price": 55380,
      "ship": 0,
      "qty": 14,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -546,7 +531,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.056Z",
+   "updatedAt": "2026-12-23T03:04:08.141Z",
    "name": "프로쉴드면도날 14"
   },
   "672981": {
@@ -648,7 +633,7 @@
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -658,12 +643,12 @@
     },
     "naver": {
      "price": 18400,
-     "ship": 4000,
+     "ship": null,
      "qty": 60,
      "per": null,
      "kind": "ea",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "https://naver.me/5dhHyO95",
      "aff": true,
      "condPrice": null,
@@ -672,7 +657,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.051Z",
+   "updatedAt": "2026-12-23T03:04:08.138Z",
    "name": "IRIS 포켓핫팩 60EA"
   },
   "681422": {
@@ -780,13 +765,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 28380,
+     "price": 27990,
      "ship": 0,
      "qty": 1,
      "per": 900,
      "kind": "g",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -795,7 +780,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.053Z",
+   "updatedAt": "2026-12-23T03:04:08.139Z",
    "name": "하리보 캘린더"
   },
   "698547": {
@@ -807,13 +792,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 25970,
+     "price": 10970,
      "ship": 0,
-     "qty": 2,
+     "qty": 1,
      "per": 920,
      "kind": "ml",
-     "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "match": "qty",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -822,7 +807,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.050Z",
+   "updatedAt": "2026-12-23T03:04:08.137Z",
    "name": "다우니 스프레이"
   },
   "698835": {
@@ -1134,13 +1119,13 @@
    },
    "offers": {
     "coupang": {
-     "price": 16240,
-     "ship": 5000,
+     "price": 19300,
+     "ship": 0,
      "qty": 1,
      "per": 1130,
      "kind": "ml",
      "match": "same",
-     "checkedAt": "2026-12-21T03:05:00.000Z",
+     "checkedAt": "2026-12-23T03:03:00.000Z",
      "url": "",
      "aff": true,
      "condPrice": null,
@@ -1149,7 +1134,7 @@
      "multiShip": null
     }
    },
-   "updatedAt": "2026-12-21T03:05:26.056Z",
+   "updatedAt": "2026-12-23T03:04:08.140Z",
    "name": "팬틴 컨디셔너"
   }
  }
